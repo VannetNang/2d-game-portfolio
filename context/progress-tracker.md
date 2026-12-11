@@ -4,32 +4,40 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- [e.g. Not started / In progress / Complete]
+- In progress — Unit 01: Foundation, Layout Shell & Routing
 
 ## Current Goal
 
-- [What you are building right now]
+- Create branch `feat/unit-01-foundation` and implement Increment 1A (self-hosted Fontsource fonts and Growtopia CSS tokens in `src/routes/layout.css` with strict `100dvh` non-scrolling lock).
 
 ## Completed
 
-- None yet.
+- Project scaffolding (SvelteKit, Svelte 5, TypeScript, Tailwind CSS v4).
+- Core documentation (`GEMINI.md`, `project-overview.md`, `ui-context.md`, `code-standards.md`, `ai-workflow-rules.md`).
+- Route directory structure (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`).
+- Unit 01 spec finalized (`context/specs/01-foundation-project.md`).
 
 ## In Progress
 
-- None yet.
+- **Unit 01 — Increment 1A:** Installing `@fontsource/outfit` and `@fontsource/m-plus-rounded-1c`, and configuring `src/routes/layout.css`.
 
 ## Next Up
 
-- [First unit to build]
+- **Unit 01 — Increment 1B:** `src/lib/stores/i18n.svelte.ts` (`en` default, `ja`, `t(key)`).
+- **Unit 01 — Increment 1C:** `src/routes/+layout.svelte` (`15dvh` header placeholder + `85dvh` `<main>`) and route placeholders.
+- **Unit 02:** Persistent Topbar HUD (`Topbar.svelte`) & Web Audio SFX (`soundEngine.ts`).
 
 ## Open Questions
 
-- [Any unresolved product or technical decisions]
+- None.
 
 ## Architecture Decisions
 
-- [Decisions made that affect the system design or data model — include why the decision was made]
+- **Skills in `/about`:** Kept skills (Frontend, Backend, Database & Deployment, AI Usage) inside `/about` rather than adding a 6th door or extra Topbar link.
+- **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
+- **Data format:** Using TypeScript (`en.ts` / `ja.ts`) instead of JSON for compile-time type safety on bilingual content.
+- **Deferred scope:** `gameState.svelte.ts`, `WarpOverlay.svelte`, and full `Topbar.svelte` UI are deferred to Unit 02+ to keep Unit 01 small and verifiable.
 
 ## Session Notes
 
-- [Context needed to resume work in the next session]
+- Ready to run `git checkout -b feat/unit-01-foundation` and `npm install @fontsource/outfit @fontsource/m-plus-rounded-1c`.
