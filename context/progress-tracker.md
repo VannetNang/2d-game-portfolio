@@ -8,7 +8,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Create branch `feat/unit-01-foundation` and implement Increment 1A (self-hosted Fontsource fonts and Growtopia CSS tokens in `src/routes/layout.css` with strict `100dvh` non-scrolling lock).
+- Implement Increment 1B (`src/lib/stores/i18n.svelte.ts` with `en` default, `ja`, `toggleLang()`, and `t(key)`).
 
 ## Completed
 
@@ -16,14 +16,14 @@ Update this file after every meaningful implementation change.
 - Core documentation (`GEMINI.md`, `project-overview.md`, `ui-context.md`, `code-standards.md`, `ai-workflow-rules.md`).
 - Route directory structure (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`).
 - Unit 01 spec finalized (`context/specs/01-foundation-project.md`).
+- **Unit 01 — Increment 1A:** Created `feat/unit-01-foundation` branch, installed `@fontsource/outfit` and `@fontsource/m-plus-rounded-1c`, and configured `src/routes/layout.css` with Growtopia CSS tokens and `100dvh` non-scrolling lock.
 
 ## In Progress
 
-- **Unit 01 — Increment 1A:** Installing `@fontsource/outfit` and `@fontsource/m-plus-rounded-1c`, and configuring `src/routes/layout.css`.
+- **Unit 01 — Increment 1B:** `src/lib/stores/i18n.svelte.ts` (`en` default, `ja`, `t(key)`).
 
 ## Next Up
 
-- **Unit 01 — Increment 1B:** `src/lib/stores/i18n.svelte.ts` (`en` default, `ja`, `t(key)`).
 - **Unit 01 — Increment 1C:** `src/routes/+layout.svelte` (`15dvh` header placeholder + `85dvh` `<main>`) and route placeholders.
 - **Unit 02:** Persistent Topbar HUD (`Topbar.svelte`) & Web Audio SFX (`soundEngine.ts`).
 
