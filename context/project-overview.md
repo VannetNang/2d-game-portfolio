@@ -12,8 +12,8 @@
 - `src/lib/stores` — Owns global reactive state (Svelte 5 runes) for language selection, active warp transitions, sound mute/unmute state, and route navigation helpers.
 - `src/lib/utils` — Owns pure logic and browser-API helpers, including no-jump platformer/ladder physics and the Web Audio API sound effects engine.
 - `src/lib/vitest-examples` — Owns unit and component test suites for verifying physics calculations, state stores, and UI behavior.
-- `src/routes/about` — Owns the `/about` route, rendering the `INFO_WORLD` stage populated with background, education, and resume download details.
-- `src/routes/contact` — Owns the `/contact` route, rendering the `INFO_WORLD` stage populated with contact links and direct outreach options.
+- `src/routes/about` — Owns the `/about` route, rendering the `INFO_WORLD` stage populated with background info, education, and technical skills (Frontend, Backend, Database & Deployment, and AI Usage).
+- `src/routes/contact` — Owns the `/contact` route, rendering the `INFO_WORLD` stage populated with direct social link buttons (Telegram, GitHub, Email, LinkedIn) and a resume download button.
 - `src/routes/experiences` — Owns the `/experiences` route, rendering the `INFO_WORLD` stage populated with work history (Vital Premium Water, One More Restaurant).
 - `src/routes/projects` — Owns the `/projects` route, rendering the `INFO_WORLD` stage populated with featured engineering projects (Khmer Living Festivals Archive, Course Management REST API, Online Shopping System).
 - `src/routes/worlds` — Owns the `/worlds` route (`WORLD_SELECT`), providing a searchable lobby directory to jump to any portfolio world.
