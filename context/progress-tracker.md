@@ -8,7 +8,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Implement Increment 1B (`src/lib/stores/i18n.svelte.ts` with `en` default, `ja`, `toggleLang()`, and `t(key)`).
+- Implement Increment 1C (`src/routes/+layout.svelte` `15dvh` header placeholder + `85dvh` `<main>` and route placeholders).
 
 ## Completed
 
@@ -17,14 +17,14 @@ Update this file after every meaningful implementation change.
 - Route directory structure (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`).
 - Unit 01 spec finalized (`context/specs/01-foundation-project.md`).
 - **Unit 01 — Increment 1A:** Created `feat/unit-01-foundation` branch, installed `@fontsource/outfit` and `@fontsource/m-plus-rounded-1c`, and configured `src/routes/layout.css` with Growtopia CSS tokens and `100dvh` non-scrolling lock.
+- **Unit 01 — Increment 1B:** Created `src/lib/stores/i18n.svelte.ts` with Svelte 5 runes (`'en'` default, `'ja'`, `toggleLang()`, `t(key)` Topbar dictionary) and verified with `npm run check`.
 
 ## In Progress
 
-- **Unit 01 — Increment 1B:** `src/lib/stores/i18n.svelte.ts` (`en` default, `ja`, `t(key)`).
+- **Unit 01 — Increment 1C:** `src/routes/+layout.svelte` (`15dvh` header placeholder + `85dvh` `<main>`) and route placeholders.
 
 ## Next Up
 
-- **Unit 01 — Increment 1C:** `src/routes/+layout.svelte` (`15dvh` header placeholder + `85dvh` `<main>`) and route placeholders.
 - **Unit 02:** Persistent Topbar HUD (`Topbar.svelte`) & Web Audio SFX (`soundEngine.ts`).
 
 ## Open Questions
