@@ -4,11 +4,12 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- In progress — Unit 01: Foundation, Layout Shell & Routing
+- Completed — Unit 01: Foundation, Layout Shell & Routing
+- In progress — Unit 02: Persistent Topbar HUD & Audio Engine
 
 ## Current Goal
 
-- Create branch `feat/unit-01-foundation` and implement Increment 1A (self-hosted Fontsource fonts and Growtopia CSS tokens in `src/routes/layout.css` with strict `100dvh` non-scrolling lock).
+- Implement Increment 2A (`src/lib/utils/soundEngine.svelte.ts` wired to `/audios/button-click.mp3`, `/audios/exit-sound.mp3`, and `/audios/main-world-bgm-chill.mp3`).
 
 ## Completed
 
@@ -16,16 +17,21 @@ Update this file after every meaningful implementation change.
 - Core documentation (`GEMINI.md`, `project-overview.md`, `ui-context.md`, `code-standards.md`, `ai-workflow-rules.md`).
 - Route directory structure (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`).
 - Unit 01 spec finalized (`context/specs/01-foundation-project.md`).
+- **Unit 01 — Increment 1A:** Created `feat/unit-01-foundation` branch, installed `@fontsource/outfit` and `@fontsource/m-plus-rounded-1c`, and configured `src/routes/layout.css` with Growtopia CSS tokens and `100dvh` non-scrolling lock.
+- **Unit 01 — Increment 1B:** Created `src/lib/stores/i18n.svelte.ts` with Svelte 5 runes (`'en'` default, `'ja'`, `toggleLang()`, `t(key)` Topbar dictionary) and verified with `npm run check`.
+- **Unit 01 — Increment 1C:** Updated `src/routes/+layout.svelte` (`15dvh` header placeholder + `85dvh` `<main>` inside `100dvh` `overflow-hidden` shell) and all 6 route placeholders (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`); verified with `npm run check`, `npm run build`, and `npm run preview`.
+- **Unit 01 Complete.**
+- Unit 02 spec finalized (`context/specs/02-topbar-hud.md`) and audio assets added to `static/audios/`.
 
 ## In Progress
 
-- **Unit 01 — Increment 1A:** Installing `@fontsource/outfit` and `@fontsource/m-plus-rounded-1c`, and configuring `src/routes/layout.css`.
+- **Unit 02 — Increment 2A:** Create `feat/unit-02-topbar-hud` branch and implement `src/lib/utils/soundEngine.svelte.ts`.
 
 ## Next Up
 
-- **Unit 01 — Increment 1B:** `src/lib/stores/i18n.svelte.ts` (`en` default, `ja`, `t(key)`).
-- **Unit 01 — Increment 1C:** `src/routes/+layout.svelte` (`15dvh` header placeholder + `85dvh` `<main>`) and route placeholders.
-- **Unit 02:** Persistent Topbar HUD (`Topbar.svelte`) & Web Audio SFX (`soundEngine.ts`).
+- **Unit 02 — Increment 2B:** Add `role` key to `src/lib/stores/i18n.svelte.ts` and build responsive, layout-locked `src/lib/components/Topbar.svelte` (static square portrait placeholder + `Nang Vannet` / `Software Developer` left block, zero-shift EN/JA nav links, sound toggle, and `Exit` button).
+- **Unit 02 — Increment 2C:** Replace `<header>` placeholder in `src/routes/+layout.svelte` with `<Topbar />` and sync `playBgmWorld()` across routes.
+- **Unit 03:** World Selection Lobby (`/worlds`) with `world-lobby-*.mp3` audio integration.
 
 ## Open Questions
 
@@ -36,8 +42,9 @@ Update this file after every meaningful implementation change.
 - **Skills in `/about`:** Kept skills (Frontend, Backend, Database & Deployment, AI Usage) inside `/about` rather than adding a 6th door or extra Topbar link.
 - **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
 - **Data format:** Using TypeScript (`en.ts` / `ja.ts`) instead of JSON for compile-time type safety on bilingual content.
-- **Deferred scope:** `gameState.svelte.ts`, `WarpOverlay.svelte`, and full `Topbar.svelte` UI are deferred to Unit 02+ to keep Unit 01 small and verifiable.
+- **Audio architecture:** Using `.mp3` assets in `static/audios/` (`button-click.mp3` shared across UI interactions, `exit-sound.mp3` for leaving a world, `main-world-bgm-chill.mp3` for in-world routes, and `world-lobby-*.mp3` deferred to `/worlds`).
+- **Topbar identity & layout lock:** Left profile block is static (non-clickable, no click sound) with a square portrait placeholder and fixed-width containers across nav/controls so toggling `EN | 日本語` causes zero layout shift.
 
 ## Session Notes
 
-- Ready to run `git checkout -b feat/unit-01-foundation` and `npm install @fontsource/outfit @fontsource/m-plus-rounded-1c`.
+- Ready to run `git checkout -b feat/unit-02-topbar-hud` and begin Increment 2A.

@@ -1,1 +1,31 @@
 @import 'tailwindcss';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+@import '@fontsource/m-plus-rounded-1c/400.css';
+@import '@fontsource/m-plus-rounded-1c/700.css';
+
+@theme {
+	--color-base: #0d253f;
+	--color-surface: #16385c;
+	--color-primary: #f8f9fa;
+	--color-muted: #cbd5e1;
+	--color-accent-primary: #4cc9f0;
+	--color-accent-gold: #ffd166;
+	--color-action-secondary: #0096c7;
+	--color-border-default: #4cc9f0;
+	--color-state-error: #d90429;
+	--color-state-success: #38b000;
+
+	--font-sans: 'Outfit', sans-serif;
+	--font-jp: 'M PLUS Rounded 1c', sans-serif;
+}
+
+html,
+body {
+	height: 100dvh;
+	overflow: hidden;
+	background-color: var(--color-base);
+	color: var(--color-primary);
+	font-family: var(--font-sans);
+}
