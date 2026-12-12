@@ -6,11 +6,12 @@ Update this file after every meaningful implementation change.
 
 - Completed — Unit 01: Foundation, Layout Shell & Routing
 - Completed — Unit 02: Persistent Topbar HUD, Audio Engine & Orientation Gate
-- In progress — Unit 03: World Selection Lobby (`/worlds`)
+- Completed — Unit 03: World Selection Lobby (`/worlds`)
+- Ready for — Unit 04: 2D `START` Temple World & Physics
 
 ## Current Goal
 
-- Execute **Unit 03 — Increment 3C** (`src/routes/worlds/+page.svelte` World Selection Lobby UI with uppercase world search input, inline validation error handling, and tappable 5-world grid) per `context/specs/03-world-selection-lobby.md`.
+- Await confirmation to begin **Unit 04** (`StartWorld.svelte`, `platformerPhysics.ts`, `startWorldMap.ts`).
 
 ## Completed
 
@@ -30,10 +31,12 @@ Update this file after every meaningful implementation change.
 - Unit 03 spec finalized (`context/specs/03-world-selection-lobby.md`) and structured into three incremental slices (`3A`, `3B`, `3C`).
 - **Unit 03 — Increment 3A:** Created `feat/unit-03-world-lobby` branch, updated `src/lib/utils/soundEngine.svelte.ts` (keeping cookie-only `voki_sfx` persistence) with `/audios/world-lobby-chill.mp3`, immediate stop/switch on `/worlds`, and 500ms delayed transition back to `/audios/main-world-bgm-chill.mp3`, and hid the Exit button in `src/lib/components/Topbar.svelte` when `page.url.pathname === '/worlds'`; verified with `npm run check`.
 - **Unit 03 — Increment 3B:** Created `src/lib/utils/worldMatcher.ts` (`AVAILABLE_WORLDS` and `resolveWorldInput` with exact + Levenshtein fuzzy matching) and added the 12 bilingual (`en` and `ja`) lobby localization keys to `src/lib/stores/i18n.svelte.ts`; verified with `npm run check`.
+- **Unit 03 — Increment 3C:** Built `src/routes/worlds/+page.svelte` with responsive desktop/tablet/mobile-landscape layout, uppercase world search form powered by `resolveWorldInput`, inline validation error clearing on input, and tappable 5-world grid (`HOME`, `ABOUT`, `PROJECTS`, `EXPERIENCES`, `CONTACT`); verified with `npm run check` and `npm run build`.
+- **Unit 03 Complete.**
 
 ## In Progress
 
-- **Unit 03 — Increment 3C:** Build the Growtopia-inspired `/worlds` World Selection Lobby UI (`src/routes/worlds/+page.svelte`) with uppercase world search input, inline validation error handling, and tappable world cards.
+- None.
 
 ## Next Up
 
