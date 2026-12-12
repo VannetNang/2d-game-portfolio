@@ -5,11 +5,12 @@ Update this file after every meaningful implementation change.
 ## Current Phase
 
 - Completed — Unit 01: Foundation, Layout Shell & Routing
-- In progress — Unit 02: Persistent Topbar HUD & Audio Engine
+- Completed — Unit 02: Persistent Topbar HUD & Audio Engine
+- Ready for — Unit 03: World Selection Lobby (`/worlds`)
 
 ## Current Goal
 
-- Verify the fixed-pixel Topbar (`h-14` / `md:h-18` + `flex-1` `<main>`) in browser, then implement Increment 2C (mobile landscape orientation gate + compact landscape Topbar for `shortSide < 768px`).
+- Await confirmation to begin Unit 03 (`WORLD_SELECT` lobby at `/worlds` with `world-lobby-*.mp3` audio integration).
 
 ## Completed
 
@@ -24,10 +25,12 @@ Update this file after every meaningful implementation change.
 - Unit 02 spec finalized (`context/specs/02-topbar-hud.md`) and audio assets added to `static/audios/`.
 - **Unit 02 — Increment 2A:** Created `feat/unit-02-topbar-hud` branch and implemented `src/lib/utils/soundEngine.svelte.ts` wired to `/audios/button-click.mp3`, `/audios/exit-sound.mp3`, and `/audios/main-world-bgm-chill.mp3` using a plain `Record` SFX cache; verified with `npm run check`.
 - **Unit 02 — Increment 2B:** Renamed `--color-base` to `--color-canvas` in `src/routes/layout.css`, added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`, built `src/lib/components/Topbar.svelte` with fixed pixel height (`h-14 md:h-18`) for desktop (`>= 1440px` inline nav) and tablet (`768px–1439px` hamburger popover) with fixed-width zero-shift buttons (`w-36`, `w-16`, `w-32`, `w-24`), and integrated `<Topbar />`, `flex-1 min-h-0` `<main>`, and `$effect(() => syncBgm(page.url.pathname))` into `src/routes/+layout.svelte`.
+- **Unit 02 — Increment 2C:** Added zero-flash SSR language & sound persistence via `voki_lang` and `voki_sfx` cookies (`src/hooks.server.ts`, `src/app.d.ts`, `src/routes/+layout.server.ts`, `initLang(data.lang)` in `src/lib/stores/i18n.svelte.ts`, `initSound(data.soundEnabled)` + `voki_sfx` `localStorage` & cookie persistence in `src/lib/utils/soundEngine.svelte.ts`), persistent capture-phase first-gesture BGM auto-unlock (`pointerdown`, `touchstart`, `keydown`, `click` on `window` and `document`, removed only once `bgmAudio.play()` resolves), `src/lib/components/OrientationGate.svelte` with bilingual iOS/Android rotation instructions, portrait-phone content blocking in `src/routes/+layout.svelte` (`shortSide < 768 && innerHeight > innerWidth`), and compact `h-14` landscape Topbar + `grid-cols-2` 2×2 mobile popover in `src/lib/components/Topbar.svelte`; verified with `npm run check`, `npm run build`, and SSR `curl` checks (`voki_lang=ja` and `voki_sfx=true`).
+- **Unit 02 Complete.**
 
 ## In Progress
 
-- **Unit 02 — Increment 2C:** Mobile landscape orientation check/gate (`shortSide < 768px`) + compact landscape Topbar styling (`56px` locked even when rotated horizontally to `844 × 390`).
+- None.
 
 ## Next Up
 

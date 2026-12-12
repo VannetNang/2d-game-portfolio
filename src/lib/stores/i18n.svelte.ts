@@ -1,5 +1,7 @@
 export type Lang = 'en' | 'ja';
 
+const LANG_COOKIE_NAME = 'voki_lang';
+
 const dictionary = {
 	en: {
 		role: 'Software Developer',
@@ -9,7 +11,17 @@ const dictionary = {
 		contact: 'Contact',
 		exit: 'Exit',
 		soundOn: 'Sound ON',
-		soundOff: 'Sound OFF'
+		soundOff: 'Sound OFF',
+		rotateTitle: 'Please Rotate Your Phone',
+		rotateSubtitle:
+			'This project is made for landscape mode. Please turn your phone sideways to enter.',
+		rotateStepsLabel: 'How to rotate:',
+		rotateIosStep1: 'Swipe down from the top-right corner.',
+		rotateIosStep2: 'Tap the Rotation Lock icon to turn it off.',
+		rotateIosStep3: 'Turn your phone sideways.',
+		rotateAndroidStep1: 'Swipe down from the top of your screen.',
+		rotateAndroidStep2: 'Tap Auto-rotate to turn it on.',
+		rotateAndroidStep3: 'Turn your phone sideways.'
 	},
 	ja: {
 		role: 'ソフトウェア開発者',
@@ -19,19 +31,43 @@ const dictionary = {
 		contact: '連絡先',
 		exit: '出る',
 		soundOn: '音 ON',
-		soundOff: '音 OFF'
+		soundOff: '音 OFF',
+		rotateTitle: 'スマホを横向きにしてください',
+		rotateSubtitle: 'このプロジェクトは横画面専用です。スマホを横向きにして入ってください。',
+		rotateStepsLabel: '横画面にする方法：',
+		rotateIosStep1: '画面の右上から下にスワイプします。',
+		rotateIosStep2: '回転ロックのアイコンをタップしてオフにします。',
+		rotateIosStep3: 'スマホを横向きにします。',
+		rotateAndroidStep1: '画面の上から下にスワイプします。',
+		rotateAndroidStep2: '「自動回転」をタップしてオンにします。',
+		rotateAndroidStep3: 'スマホを横向きにします。'
 	}
 } as const;
 
 export type TranslationKey = keyof typeof dictionary.en;
 
+function persistLangCookie(value: Lang): void {
+	if (typeof document === 'undefined') return;
+
+	document.documentElement.lang = value;
+	document.cookie = `${LANG_COOKIE_NAME}=${value}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
 let currentLang = $state<Lang>('en');
 
 /**
- * Toggles the active UI language between English ('en') and Japanese ('ja').
+ * Initializes the reactive language state from SSR/layout data without persisting a cookie.
+ */
+export function initLang(lang: Lang): void {
+	currentLang = lang;
+}
+
+/**
+ * Toggles the active UI language between English ('en') and Japanese ('ja') and persists the cookie.
  */
 export function toggleLang(): void {
 	currentLang = currentLang === 'en' ? 'ja' : 'en';
+	persistLangCookie(currentLang);
 }
 
 /**
@@ -47,7 +83,9 @@ export const i18n = {
 	},
 	set lang(value: Lang) {
 		currentLang = value;
+		persistLangCookie(value);
 	},
+	initLang,
 	toggleLang,
 	t
 };

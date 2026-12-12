@@ -1,3 +1,5 @@
+const SOUND_COOKIE_KEY = 'voki_sfx';
+
 const SFX_CLICK_SRC = '/audios/button-click.mp3';
 const SFX_EXIT_SRC = '/audios/exit-sound.mp3';
 const BGM_WORLD_SRC = '/audios/main-world-bgm-chill.mp3';
@@ -6,10 +8,54 @@ const SFX_CLICK_VOLUME = 0.45;
 const SFX_EXIT_VOLUME = 0.55;
 const BGM_WORLD_VOLUME = 0.25;
 
-let soundEnabledState = $state(false);
+const UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'click'] as const;
+
+function readCookieSoundEnabled(): boolean {
+	if (typeof document === 'undefined') return false;
+
+	const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${SOUND_COOKIE_KEY}=([^;]*)`));
+	return match?.[1] === 'true';
+}
+
+function persistSoundEnabled(enabled: boolean): void {
+	if (typeof document === 'undefined') return;
+
+	document.cookie = `${SOUND_COOKIE_KEY}=${enabled}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
+let soundEnabledState = $state(readCookieSoundEnabled());
 let bgmAudio: HTMLAudioElement | null = null;
 let activePathname: string | null = null;
+let unlockAttached = false;
 const sfxCache: Record<string, HTMLAudioElement> = {};
+
+function removeUnlockListeners(): void {
+	if (typeof window === 'undefined' || !unlockAttached) return;
+
+	for (const eventName of UNLOCK_EVENTS) {
+		window.removeEventListener(eventName, handleFirstInteraction, true);
+		document.removeEventListener(eventName, handleFirstInteraction, true);
+	}
+	unlockAttached = false;
+}
+
+function handleFirstInteraction(): void {
+	const currentPath =
+		activePathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+	if (soundEnabledState && currentPath !== '/worlds') {
+		playBgmWorld();
+	}
+}
+
+function attachUnlockListeners(): void {
+	if (typeof window === 'undefined' || unlockAttached) return;
+
+	unlockAttached = true;
+	for (const eventName of UNLOCK_EVENTS) {
+		window.addEventListener(eventName, handleFirstInteraction, true);
+		document.addEventListener(eventName, handleFirstInteraction, true);
+	}
+}
 
 function playSfx(src: string, volume: number): void {
 	if (typeof window === 'undefined' || !soundEnabledState) return;
@@ -28,6 +74,13 @@ function playSfx(src: string, volume: number): void {
 	} catch {
 		// Ignore playback errors when blocked by browser autoplay policy
 	}
+}
+
+/**
+ * Initializes reactive sound state from SSR/layout data so server HTML and client hydration match.
+ */
+export function initSound(enabled: boolean): void {
+	soundEnabledState = enabled;
 }
 
 /**
@@ -66,9 +119,20 @@ export function playBgmWorld(): void {
 
 		if (!bgmAudio.paused) return;
 
-		void bgmAudio.play().catch(() => {});
+		void bgmAudio
+			.play()
+			.then(() => {
+				removeUnlockListeners();
+			})
+			.catch(() => {
+				if (soundEnabledState) {
+					attachUnlockListeners();
+				}
+			});
 	} catch {
-		// Ignore playback errors when blocked by browser autoplay policy
+		if (soundEnabledState) {
+			attachUnlockListeners();
+		}
 	}
 }
 
@@ -76,6 +140,8 @@ export function playBgmWorld(): void {
  * Pauses and resets the background music track.
  */
 export function stopBgm(): void {
+	removeUnlockListeners();
+
 	if (typeof window === 'undefined' || !bgmAudio) return;
 
 	bgmAudio.pause();
@@ -101,6 +167,7 @@ export function syncBgm(pathname: string): void {
  */
 export function toggleSound(): void {
 	soundEnabledState = !soundEnabledState;
+	persistSoundEnabled(soundEnabledState);
 
 	if (!soundEnabledState) {
 		stopBgm();
@@ -120,6 +187,7 @@ export const soundEngine = {
 	get soundEnabled(): boolean {
 		return soundEnabledState;
 	},
+	initSound,
 	toggleSound,
 	playNext,
 	playExit,
