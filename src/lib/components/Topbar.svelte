@@ -26,6 +26,7 @@
 	let menuOpen = $state(false);
 	let soundOn = $derived(getSoundEnabled());
 	let isJapanese = $derived(i18n.lang === 'ja');
+	let isLobby = $derived(page.url.pathname === '/worlds');
 
 	function handleToggleLang(targetLang: 'en' | 'ja'): void {
 		if (i18n.lang === targetLang) return;
@@ -165,16 +166,18 @@
 			{soundOn ? t('soundOn') : t('soundOff')}
 		</button>
 
-		<!-- Exit Button -->
-		<button
-			type="button"
-			onclick={handleExit}
-			class="box-border flex shrink-0 cursor-pointer items-center justify-center rounded-lg bg-state-error leading-none font-bold whitespace-nowrap text-primary transition-colors hover:bg-state-error/90 {isMobileLandscape
-				? 'h-8 w-16 px-2.5 text-sm'
-				: 'h-10 w-24 px-3.5 text-base'}"
-		>
-			{t('exit')}
-		</button>
+		<!-- Exit Button (Hidden in /worlds Lobby) -->
+		{#if !isLobby}
+			<button
+				type="button"
+				onclick={handleExit}
+				class="box-border flex shrink-0 cursor-pointer items-center justify-center rounded-lg bg-state-error leading-none font-bold whitespace-nowrap text-primary transition-colors hover:bg-state-error/90 {isMobileLandscape
+					? 'h-8 w-16 px-2.5 text-sm'
+					: 'h-10 w-24 px-3.5 text-base'}"
+			>
+				{t('exit')}
+			</button>
+		{/if}
 
 		<!-- Menu Toggle (< 1440px) -->
 		<button

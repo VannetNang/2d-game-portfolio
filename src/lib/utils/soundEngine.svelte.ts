@@ -3,10 +3,13 @@ const SOUND_COOKIE_KEY = 'voki_sfx';
 const SFX_CLICK_SRC = '/audios/button-click.mp3';
 const SFX_EXIT_SRC = '/audios/exit-sound.mp3';
 const BGM_WORLD_SRC = '/audios/main-world-bgm-chill.mp3';
+const BGM_LOBBY_SRC = '/audios/world-lobby-chill.mp3';
 
 const SFX_CLICK_VOLUME = 0.45;
 const SFX_EXIT_VOLUME = 0.55;
 const BGM_WORLD_VOLUME = 0.25;
+const BGM_LOBBY_VOLUME = 0.45;
+const BGM_ENTRY_DELAY_MS = 500;
 
 const UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'click'] as const;
 
@@ -24,10 +27,27 @@ function persistSoundEnabled(enabled: boolean): void {
 }
 
 let soundEnabledState = $state(readCookieSoundEnabled());
-let bgmAudio: HTMLAudioElement | null = null;
+let ssrHydrated = false;
+let worldBgmAudio: HTMLAudioElement | null = null;
+let lobbyBgmAudio: HTMLAudioElement | null = null;
 let activePathname: string | null = null;
+let bgmDelayTimer: ReturnType<typeof setTimeout> | null = null;
 let unlockAttached = false;
 const sfxCache: Record<string, HTMLAudioElement> = {};
+
+function clearBgmDelayTimer(): void {
+	if (bgmDelayTimer !== null) {
+		clearTimeout(bgmDelayTimer);
+		bgmDelayTimer = null;
+	}
+}
+
+function stopAudioElement(audio: HTMLAudioElement | null): void {
+	if (typeof window === 'undefined' || !audio) return;
+
+	audio.pause();
+	audio.currentTime = 0;
+}
 
 function removeUnlockListeners(): void {
 	if (typeof window === 'undefined' || !unlockAttached) return;
@@ -40,9 +60,13 @@ function removeUnlockListeners(): void {
 }
 
 function handleFirstInteraction(): void {
+	if (!soundEnabledState || bgmDelayTimer !== null) return;
+
 	const currentPath =
 		activePathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
-	if (soundEnabledState && currentPath !== '/worlds') {
+	if (currentPath === '/worlds') {
+		playBgmLobby();
+	} else {
 		playBgmWorld();
 	}
 }
@@ -76,11 +100,56 @@ function playSfx(src: string, volume: number): void {
 	}
 }
 
+function startBgmTrack(kind: 'world' | 'lobby'): void {
+	if (typeof window === 'undefined' || !soundEnabledState) return;
+
+	try {
+		let audio: HTMLAudioElement;
+		if (kind === 'world') {
+			if (!worldBgmAudio) {
+				worldBgmAudio = new Audio(BGM_WORLD_SRC);
+				worldBgmAudio.loop = true;
+				worldBgmAudio.volume = BGM_WORLD_VOLUME;
+			}
+			audio = worldBgmAudio;
+		} else {
+			if (!lobbyBgmAudio) {
+				lobbyBgmAudio = new Audio(BGM_LOBBY_SRC);
+				lobbyBgmAudio.loop = true;
+				lobbyBgmAudio.volume = BGM_LOBBY_VOLUME;
+			}
+			audio = lobbyBgmAudio;
+		}
+
+		if (!audio.paused) return;
+
+		void audio
+			.play()
+			.then(() => {
+				removeUnlockListeners();
+			})
+			.catch(() => {
+				if (soundEnabledState) {
+					attachUnlockListeners();
+				}
+			});
+	} catch {
+		if (soundEnabledState) {
+			attachUnlockListeners();
+		}
+	}
+}
+
 /**
- * Initializes reactive sound state from SSR/layout data so server HTML and client hydration match.
+ * Hydrates reactive sound state from initial SSR data once so subsequent client navigations never overwrite live user toggles.
  */
 export function initSound(enabled: boolean): void {
+	if (ssrHydrated) return;
+	ssrHydrated = true;
 	soundEnabledState = enabled;
+	if (!enabled) {
+		stopBgm();
+	}
 }
 
 /**
@@ -108,54 +177,57 @@ export function playExit(): void {
  * Starts looping the in-world background music if sound is enabled and not already playing.
  */
 export function playBgmWorld(): void {
-	if (typeof window === 'undefined' || !soundEnabledState) return;
-
-	try {
-		if (!bgmAudio) {
-			bgmAudio = new Audio(BGM_WORLD_SRC);
-			bgmAudio.loop = true;
-			bgmAudio.volume = BGM_WORLD_VOLUME;
-		}
-
-		if (!bgmAudio.paused) return;
-
-		void bgmAudio
-			.play()
-			.then(() => {
-				removeUnlockListeners();
-			})
-			.catch(() => {
-				if (soundEnabledState) {
-					attachUnlockListeners();
-				}
-			});
-	} catch {
-		if (soundEnabledState) {
-			attachUnlockListeners();
-		}
-	}
+	stopAudioElement(lobbyBgmAudio);
+	startBgmTrack('world');
 }
 
 /**
- * Pauses and resets the background music track.
+ * Starts looping the /worlds lobby background music if sound is enabled and not already playing.
+ */
+export function playBgmLobby(): void {
+	stopAudioElement(worldBgmAudio);
+	startBgmTrack('lobby');
+}
+
+/**
+ * Stops all background music tracks and clears pending transition timers.
  */
 export function stopBgm(): void {
+	clearBgmDelayTimer();
 	removeUnlockListeners();
-
-	if (typeof window === 'undefined' || !bgmAudio) return;
-
-	bgmAudio.pause();
-	bgmAudio.currentTime = 0;
+	stopAudioElement(worldBgmAudio);
+	stopAudioElement(lobbyBgmAudio);
 }
 
 /**
  * Synchronizes background music playback with the current route pathname.
+ * Entering /worlds switches immediately to lobby BGM; leaving /worlds delays world BGM by 500ms.
  */
 export function syncBgm(pathname: string): void {
+	const wasInLobby = activePathname === '/worlds';
 	activePathname = pathname;
+	clearBgmDelayTimer();
 
-	if (pathname === '/worlds' || !soundEnabledState) {
+	if (!soundEnabledState) {
 		stopBgm();
+		return;
+	}
+
+	if (pathname === '/worlds') {
+		stopAudioElement(worldBgmAudio);
+		playBgmLobby();
+		return;
+	}
+
+	stopAudioElement(lobbyBgmAudio);
+
+	if (wasInLobby) {
+		bgmDelayTimer = setTimeout(() => {
+			bgmDelayTimer = null;
+			if (soundEnabledState && activePathname !== '/worlds') {
+				playBgmWorld();
+			}
+		}, BGM_ENTRY_DELAY_MS);
 		return;
 	}
 
@@ -163,10 +235,11 @@ export function syncBgm(pathname: string): void {
 }
 
 /**
- * Toggles global audio on/off, immediately playing click SFX and starting world BGM when turned on.
+ * Single global audio toggle: persists voki_sfx cookie and immediately starts or stops all audio across every route.
  */
 export function toggleSound(): void {
 	soundEnabledState = !soundEnabledState;
+	ssrHydrated = true;
 	persistSoundEnabled(soundEnabledState);
 
 	if (!soundEnabledState) {
@@ -174,11 +247,14 @@ export function toggleSound(): void {
 		return;
 	}
 
+	clearBgmDelayTimer();
 	playNext();
 
 	const currentPath =
 		activePathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
-	if (currentPath !== '/worlds') {
+	if (currentPath === '/worlds') {
+		playBgmLobby();
+	} else {
 		playBgmWorld();
 	}
 }
@@ -192,6 +268,7 @@ export const soundEngine = {
 	playNext,
 	playExit,
 	playBgmWorld,
+	playBgmLobby,
 	stopBgm,
 	syncBgm
 };
