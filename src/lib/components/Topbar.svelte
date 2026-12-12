@@ -48,7 +48,7 @@
 <svelte:window onkeydown={handleMenuKeydown} />
 
 <header
-	class="relative z-40 flex h-[10dvh] w-full shrink-0 items-center justify-between border-b-2 border-border-default/30 bg-surface px-4 sm:px-6 lg:px-8 {isJapanese
+	class="relative z-40 flex h-14 w-full shrink-0 items-center justify-between border-b-2 border-border-default/30 bg-surface px-4 sm:px-6 md:h-18 lg:px-8 {isJapanese
 		? 'font-jp'
 		: ''}"
 >
@@ -159,7 +159,7 @@
 	<!-- Compact Navigation Popover (< 1440px) -->
 	{#if menuOpen}
 		<nav
-			class="absolute top-full right-4 left-4 z-50 mt-3 flex flex-col gap-1.5 rounded-xl border-2 border-border-default bg-surface p-2.5 shadow-lg min-[1440px]:hidden"
+			class="absolute top-full right-4 left-4 z-50 mt-1.5 flex flex-col gap-1.5 rounded-xl border-2 border-border-default bg-surface p-2.5 shadow-lg min-[1440px]:hidden sm:right-6 sm:left-auto sm:w-64"
 			aria-label="Mobile and tablet navigation"
 		>
 			{#each navLinks as link (link.href)}

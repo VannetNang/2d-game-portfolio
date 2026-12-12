@@ -9,7 +9,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Implement Increment 2C (Mobile `< 768px` landscape orientation gate + fixed-pixel compact Topbar height so horizontal mobile screens render cleanly without breaking `10dvh`).
+- Verify the fixed-pixel Topbar (`h-14` / `md:h-18` + `flex-1` `<main>`) in browser, then implement Increment 2C (mobile landscape orientation gate + compact landscape Topbar for `shortSide < 768px`).
 
 ## Completed
 
@@ -23,11 +23,11 @@ Update this file after every meaningful implementation change.
 - **Unit 01 Complete.**
 - Unit 02 spec finalized (`context/specs/02-topbar-hud.md`) and audio assets added to `static/audios/`.
 - **Unit 02 — Increment 2A:** Created `feat/unit-02-topbar-hud` branch and implemented `src/lib/utils/soundEngine.svelte.ts` wired to `/audios/button-click.mp3`, `/audios/exit-sound.mp3`, and `/audios/main-world-bgm-chill.mp3` using a plain `Record` SFX cache; verified with `npm run check`.
-- **Unit 02 — Increment 2B:** Renamed `--color-base` to `--color-canvas` in `src/routes/layout.css`, added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`, built `src/lib/components/Topbar.svelte` (`h-[10dvh]`) for desktop (`>= 1440px` inline nav) and tablet (`768px–1439px` hamburger popover) with fixed-width zero-shift buttons (`w-36`, `w-16`, `w-32`, `w-24`), and integrated `<Topbar />`, `h-[90dvh]` `<main>`, and `$effect(() => syncBgm(page.url.pathname))` into `src/routes/+layout.svelte`; verified with `npm run check` and `npm run build`.
+- **Unit 02 — Increment 2B:** Renamed `--color-base` to `--color-canvas` in `src/routes/layout.css`, added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`, built `src/lib/components/Topbar.svelte` with fixed pixel height (`h-14 md:h-18`) for desktop (`>= 1440px` inline nav) and tablet (`768px–1439px` hamburger popover) with fixed-width zero-shift buttons (`w-36`, `w-16`, `w-32`, `w-24`), and integrated `<Topbar />`, `flex-1 min-h-0` `<main>`, and `$effect(() => syncBgm(page.url.pathname))` into `src/routes/+layout.svelte`.
 
 ## In Progress
 
-- **Unit 02 — Increment 2C:** Mobile (`< 768px` down to `320px`) landscape orientation check/gate + fixed-pixel compact Topbar height (`h-14` / `56px` + `flex-1` `<main>`) in `Topbar.svelte` and `+layout.svelte`.
+- **Unit 02 — Increment 2C:** Mobile landscape orientation check/gate (`shortSide < 768px`) + compact landscape Topbar styling (`56px` locked even when rotated horizontally to `844 × 390`).
 
 ## Next Up
 
@@ -43,10 +43,10 @@ Update this file after every meaningful implementation change.
 - **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
 - **Data format:** Using TypeScript (`en.ts` / `ja.ts`) instead of JSON for compile-time type safety on bilingual content.
 - **Audio architecture:** Using `.mp3` assets in `static/audios/` (`button-click.mp3` shared across UI interactions, `exit-sound.mp3` for leaving a world, `main-world-bgm-chill.mp3` for in-world routes, and `world-lobby-*.mp3` deferred to `/worlds`).
-- **Topbar identity & layout lock:** `10dvh` Topbar above `90dvh` `<main>` on desktop/tablet (`>= 768px`, switching to hamburger popover `< 1440px`); left profile block is static (non-clickable, no click sound) with a square portrait placeholder and fixed-width containers across nav/controls so toggling `EN | 日本語` causes zero layout shift.
-- **Mobile landscape strategy (`< 768px`):** Handheld phones (`320px–767px`) require horizontal (landscape) orientation like Growtopia, paired with a fixed-pixel Topbar height (`h-14` / `56px`) and `flex-1` `<main>` so short landscape screens never crush `10dvh`.
+- **Fixed-pixel Topbar & flexible stage:** Topbar uses fixed pixel heights (`h-14` / `56px` mobile landscape, `h-18` / `72px` tablet & desktop) paired with `flex-1 min-h-0` on `<main>` inside `h-dvh flex flex-col overflow-hidden` so HUD controls never clip on short windows and `<main>` automatically claims the exact remaining height.
+- **Mobile landscape strategy (`shortSide < 768px`):** Handheld phones (`Math.min(innerWidth, innerHeight) < 768`) require horizontal (landscape) orientation like Growtopia, keeping the compact `56px` Topbar height even when rotated horizontally (`844 × 390`).
 - **Theme token naming:** `--color-canvas` (`bg-canvas`) is used for the `#0D253F` background so Tailwind's `text-base` font-size utility can be used without CSS property collisions.
 
 ## Session Notes
 
-- Increments 2A and 2B committed on `feat/unit-02-topbar-hud`; ready to design and implement Increment 2C (mobile `< 768px` landscape gate + fixed-px compact Topbar).
+- Ready to commit the fixed-pixel Topbar (`h-14 md:h-18`) + `flex-1` layout, verify in browser, and proceed to Increment 2C.

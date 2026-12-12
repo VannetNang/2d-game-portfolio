@@ -10,7 +10,7 @@ git checkout -b feat/unit-02-topbar-hud
 
 ## Goal
 
-Build the audio engine (`soundEngine.svelte.ts`) wired to `static/audios/` and the responsive Topbar HUD (`Topbar.svelte`) with a static portrait identity block, layout-locked bilingual navigation, audio toggle, and `Exit` button, integrated into `src/routes/+layout.svelte` across desktop (`>= 1440px`), tablet (`768px–1439px`), and landscape mobile (`< 768px`).
+Build the audio engine (`soundEngine.svelte.ts`) wired to `static/audios/` and the fixed-height responsive Topbar HUD (`Topbar.svelte`) with a static portrait identity block, layout-locked bilingual navigation, audio toggle, and `Exit` button, integrated into `src/routes/+layout.svelte` (`h-14` / `md:h-18` Topbar + `flex-1` main stage) alongside a mobile landscape orientation gate (`< 768px`).
 
 ---
 
@@ -32,40 +32,40 @@ Build the audio engine (`soundEngine.svelte.ts`) wired to `static/audios/` and t
 
 ---
 
-## Increment 2B: Desktop & Tablet Topbar HUD (`Topbar.svelte`) + Layout BGM Sync — COMPLETED
+## Increment 2B: Fixed-Height Desktop & Tablet Topbar HUD (`Topbar.svelte`) + Layout BGM Sync — COMPLETED
 
 - **Files:** `src/routes/layout.css`, `src/lib/stores/i18n.svelte.ts`, `src/lib/components/Topbar.svelte`, `src/routes/+layout.svelte`
 - **Requirements:**
   1. **Theme & i18n:**
      - Rename `--color-base` to `--color-canvas` (`#0d253f`) in `src/routes/layout.css`.
      - Add `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`.
-  2. **Left (Static Identity Block — Non-Clickable, No Click Sound):**
+  2. **Fixed Pixel Topbar + `flex-1` Main Stage:**
+     - Lock Topbar height in pixels (`h-14` / `56px` base, `md:h-18` / `72px` tablet & desktop) so HUD elements never clip on short viewports.
+     - Set `<main>` in `src/routes/+layout.svelte` to `class="relative min-h-0 w-full flex-1 overflow-hidden"` inside `h-dvh flex flex-col overflow-hidden` so `<main>` automatically claims 100% of the remaining screen height.
+  3. **Left (Static Identity Block — Non-Clickable, No Click Sound):**
      - Square portrait placeholder (`aspect-square h-10 w-10 md:h-11 md:w-11 rounded-md border-2 border-accent-gold/70 bg-canvas`) + `pl-3.5` two-line stack (`Nang Vannet` on top in English + `t('role')` below).
-  3. **Center & Right (Zero-Shift Fixed-Width Controls):**
+  4. **Center & Right (Zero-Shift Fixed-Width Controls):**
      - Desktop (`>= 1440px`): Inline 1-click links (`About`, `Projects`, `Experiences`, `Contact`) using `resolve()` + `t()`, fixed width `w-36 px-4 text-base` so `EN` and `日本語` keep identical dimensions.
      - Tablet (`768px–1439px`): Compact right-aligned hamburger dropdown (`min-[1440px]:hidden`, `sm:w-64`).
      - Right controls: Spacious fixed-width `EN | 日本語` segmented toggle (`w-14 sm:w-16`, `gap-1 p-1`), Sound `ON / OFF` (`w-28 sm:w-32`), and `Exit` (`w-22 sm:w-24`).
-  4. **Layout Integration (`src/routes/+layout.svelte`):**
-     - Replace placeholder `<header>` with `<Topbar />` (`h-[10dvh]`), set `<main>` to `h-[90dvh]` inside `bg-canvas` `100dvh` `overflow-hidden` shell, and wire `$effect(() => { syncBgm(page.url.pathname); })`.
+  5. **Layout BGM Sync (`src/routes/+layout.svelte`):**
+     - Wire `$effect(() => { syncBgm(page.url.pathname); })`.
 - **Verify:** `npm run check` and `npm run build` pass with zero errors.
 
 ---
 
-## Increment 2C: Mobile Landscape Gate & Fixed-Pixel Compact Topbar (`< 768px`)
+## Increment 2C: Mobile Landscape Orientation Gate & Compact Landscape Topbar (`shortSide < 768px`)
 
-- **Files:** `src/lib/components/OrientationGate.svelte` (or device check utility), `src/lib/components/Topbar.svelte`, `src/routes/+layout.svelte`, `src/lib/stores/i18n.svelte.ts`
+- **Files:** `src/lib/components/OrientationGate.svelte`, `src/lib/components/Topbar.svelte`, `src/routes/+layout.svelte`, `src/lib/stores/i18n.svelte.ts`
 - **Requirements:**
-  1. **Mobile Landscape Orientation Check (`< 768px`):**
-     - Detect handheld mobile viewports (`max-width: 767px` / pointer coarse or screen width `< 768px`) in portrait orientation (`height > width`).
-     - When a mobile user is in portrait orientation, display a clean Growtopia-styled full-screen overlay prompting them to rotate their phone horizontally to landscape mode (`Rotate your device to landscape` / `画面を横向きにしてください`), automatically dismissing as soon as the device rotates to landscape (`width > height`).
-     - Desktop and tablet screens (`>= 768px`) bypass this overlay completely.
-  2. **Fixed-Pixel Topbar Height on Mobile Landscape (`< 768px`):**
-     - Because landscape mobile viewports are short (`~360px–430px` tall), `10dvh` (`~36px`) is too short for the Topbar.
-     - On mobile (`< 768px`), lock `Topbar.svelte` to a fixed pixel height (`h-14` / `56px`) and switch to `md:h-[10dvh]` on tablet/desktop (`>= 768px`).
-     - Update `<main>` in `src/routes/+layout.svelte` to `flex-1` (`class="relative min-h-0 flex-1 w-full overflow-hidden"`) so `<main>` automatically takes the exact remaining height (`100dvh - 56px` on mobile, `90dvh` on `>= 768px`) with zero overflow or scroll.
-  3. **Compact Mobile Landscape Topbar Spacing (`320px–767px`):**
-     - Scale down Topbar horizontal padding, portrait badge (`h-8 w-8`), and control button widths (`w-12` lang pills, `w-22` sound button, `w-16` exit button, `h-8 w-8` hamburger button) below `md:` (`768px`) so all elements fit cleanly in one horizontal row from `480px` to `767px` landscape without overflow.
+  1. **Mobile Landscape Orientation Check (`Math.min(innerWidth, innerHeight) < 768`):**
+     - Detect handheld phones via short-side viewport measurement (`shortSide < 768`) rather than `innerWidth` alone, so rotated landscape phones (`844 × 390`) stay classified as mobile rather than tablet.
+     - When `shortSide < 768` and `innerHeight > innerWidth` (portrait orientation), render a Growtopia-styled full-screen overlay prompting the user to rotate their device horizontally (`Rotate your device to landscape` / `画面を横向きにしてください`), automatically dismissing on rotation to landscape.
+     - Tablet and desktop screens (`shortSide >= 768`) bypass the overlay completely.
+  2. **Landscape Mobile Topbar (`h-14` / `56px` locked even when `innerWidth >= 768` in landscape):**
+     - Keep `Topbar.svelte` at `h-14` (`56px`) whenever `shortSide < 768` (even when rotated horizontally to `844 × 390`), scaling up to `h-18` (`72px`) only when `shortSide >= 768`.
+     - Compact mobile landscape sizing (`h-8 w-8` portrait, `w-12` lang pills, `w-24` sound button, `w-18` exit button, `h-8 w-8` hamburger button) so every control fits cleanly in one horizontal row from `480px` to `932px` landscape width with zero overflow.
 - **Verify:**
-  - Rotating a simulated phone (`375×812` / `390×844` / `320×568`) to portrait shows the bilingual rotate-device overlay; rotating to landscape (`812×375` / `844×390` / `568×320`) immediately reveals the `56px` Topbar + remaining-height `<main>` with zero clipping or horizontal scroll.
-  - Tablet (`768px–1439px`) and desktop (`>= 1440px`) retain `10dvh` Topbar + `90dvh` `<main>` untouched.
+  - Portrait phone (`375×812` / `390×844` / `320×568`) displays the bilingual rotate-device overlay; rotating to landscape (`812×375` / `844×390` / `568×320`) immediately dismisses the overlay and renders the `56px` Topbar + remaining-height `<main>` cleanly.
+  - Tablet (`768px–1439px`) and desktop (`>= 1440px`) render the `72px` (`h-18`) Topbar + `flex-1` `<main>` untouched.
   - `npm run check` and `npm run build` pass with zero errors.
