@@ -48,40 +48,40 @@
 <svelte:window onkeydown={handleMenuKeydown} />
 
 <header
-	class="relative z-40 flex h-[10dvh] w-full shrink-0 items-center justify-between border-b-2 border-border-default/30 bg-surface px-3 sm:px-5 lg:px-8 {isJapanese
+	class="relative z-40 flex h-[10dvh] w-full shrink-0 items-center justify-between border-b-2 border-border-default/30 bg-surface px-4 sm:px-6 lg:px-8 {isJapanese
 		? 'font-jp'
 		: ''}"
 >
 	<!-- Left: Static Identity Block (Non-Clickable, No Sound) -->
 	<div class="flex shrink-0 items-center select-none">
 		<div
-			class="flex aspect-square h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 border-accent-gold/70 bg-base md:h-12 md:w-12"
+			class="flex aspect-square h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 border-accent-gold/70 bg-canvas md:h-11 md:w-11"
 			aria-hidden="true"
 		>
-			<span class="font-sans text-xs font-bold tracking-wider text-accent-gold">NV</span>
+			<span class="font-sans text-sm font-bold tracking-wider text-accent-gold">NV</span>
 		</div>
-		<div class="min-w-36 pl-3">
+		<div class="w-44 pl-3.5 sm:w-48">
 			<p
-				class="font-sans text-sm leading-tight font-bold whitespace-nowrap text-primary sm:text-base"
+				class="font-sans text-base leading-tight font-bold whitespace-nowrap text-primary sm:text-lg"
 			>
 				Nang Vannet
 			</p>
-			<p class="text-xs leading-tight whitespace-nowrap text-accent-primary">
+			<p class="text-xs leading-tight whitespace-nowrap text-accent-primary sm:text-sm">
 				{t('role')}
 			</p>
 		</div>
 	</div>
 
-	<!-- Center: Zero-Shift Desktop Navigation Links -->
-	<nav class="hidden items-center gap-1.5 md:flex lg:gap-3" aria-label="Primary navigation">
+	<!-- Center: Fixed-Width Zero-Shift Desktop Navigation Links -->
+	<nav class="hidden items-center gap-2 md:flex lg:gap-3" aria-label="Primary navigation">
 		{#each navLinks as link (link.href)}
 			{@const active = page.url.pathname === link.href}
 			<a
 				href={resolve(link.href)}
 				onclick={() => playNext()}
-				class="min-w-24 rounded-lg border px-3 py-1.5 text-center text-sm leading-tight font-semibold whitespace-nowrap transition-colors {active
+				class="w-32 rounded-lg border px-4 py-2 text-center text-sm leading-tight font-semibold whitespace-nowrap transition-colors lg:w-36 lg:text-base {active
 					? 'border-accent-primary bg-accent-primary/20 text-accent-gold'
-					: 'border-transparent text-primary hover:border-border-default/40 hover:bg-base/60 hover:text-accent-primary'}"
+					: 'border-transparent text-primary hover:border-border-default/40 hover:bg-canvas/60 hover:text-accent-primary'}"
 				aria-current={active ? 'page' : undefined}
 			>
 				{t(link.key)}
@@ -89,18 +89,18 @@
 		{/each}
 	</nav>
 
-	<!-- Right: Zero-Shift Controls -->
-	<div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+	<!-- Right: Spacious Fixed-Width Controls -->
+	<div class="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
 		<!-- EN | 日本語 Segmented Toggle -->
 		<div
-			class="flex shrink-0 items-center rounded-lg border border-border-default/40 bg-base p-0.5"
+			class="flex shrink-0 items-center gap-1 rounded-lg border border-border-default/40 bg-canvas p-1"
 			role="group"
 			aria-label="Language selector"
 		>
 			<button
 				type="button"
 				onclick={() => handleToggleLang('en')}
-				class="w-11 cursor-pointer rounded-md py-1 text-center text-xs leading-tight font-semibold whitespace-nowrap transition-colors {!isJapanese
+				class="w-14 cursor-pointer rounded-md px-2 py-1.5 text-center text-xs leading-tight font-semibold whitespace-nowrap transition-colors sm:w-16 sm:text-sm {!isJapanese
 					? 'bg-action-secondary text-primary'
 					: 'text-muted hover:text-primary'}"
 				aria-pressed={!isJapanese}
@@ -110,7 +110,7 @@
 			<button
 				type="button"
 				onclick={() => handleToggleLang('ja')}
-				class="w-11 cursor-pointer rounded-md py-1 text-center text-xs leading-tight font-semibold whitespace-nowrap transition-colors {isJapanese
+				class="w-14 cursor-pointer rounded-md px-2 py-1.5 text-center text-xs leading-tight font-semibold whitespace-nowrap transition-colors sm:w-16 sm:text-sm {isJapanese
 					? 'bg-action-secondary text-primary'
 					: 'text-muted hover:text-primary'}"
 				aria-pressed={isJapanese}
@@ -123,9 +123,9 @@
 		<button
 			type="button"
 			onclick={() => toggleSound()}
-			class="flex min-w-22 cursor-pointer items-center justify-center rounded-lg border px-2.5 py-1.5 text-xs leading-tight font-semibold whitespace-nowrap transition-colors {soundOn
+			class="flex w-28 cursor-pointer items-center justify-center rounded-lg border px-3.5 py-2 text-xs leading-tight font-semibold whitespace-nowrap transition-colors sm:w-32 sm:text-sm {soundOn
 				? 'border-state-success bg-state-success/20 text-primary'
-				: 'border-border-default/40 bg-base text-muted hover:text-primary'}"
+				: 'border-border-default/40 bg-canvas text-muted hover:text-primary'}"
 			aria-pressed={soundOn}
 		>
 			{soundOn ? t('soundOn') : t('soundOff')}
@@ -135,7 +135,7 @@
 		<a
 			href={resolve('/worlds')}
 			onclick={() => playExit()}
-			class="flex min-w-20 items-center justify-center rounded-lg border border-state-error bg-state-error/90 px-3 py-1.5 text-xs leading-tight font-bold whitespace-nowrap text-primary transition-colors hover:bg-state-error"
+			class="flex w-22 items-center justify-center rounded-lg border border-state-error bg-state-error/90 px-4 py-2 text-xs leading-tight font-bold whitespace-nowrap text-primary transition-colors hover:bg-state-error sm:w-24 sm:text-sm"
 		>
 			{t('exit')}
 		</a>
@@ -144,14 +144,14 @@
 		<button
 			type="button"
 			onclick={handleToggleMenu}
-			class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border-default/40 bg-base text-primary transition-colors hover:border-accent-primary md:hidden"
+			class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-default/40 bg-canvas text-primary transition-colors hover:border-accent-primary md:hidden"
 			aria-expanded={menuOpen}
 			aria-label="Toggle navigation menu"
 		>
 			{#if menuOpen}
-				<span class="text-sm leading-none font-bold">✕</span>
+				<span class="text-base leading-none font-bold">✕</span>
 			{:else}
-				<span class="text-sm leading-none font-bold">☰</span>
+				<span class="text-base leading-none font-bold">☰</span>
 			{/if}
 		</button>
 	</div>
@@ -159,7 +159,7 @@
 	<!-- Mobile Navigation Popover (< md) -->
 	{#if menuOpen}
 		<nav
-			class="absolute top-full right-3 left-3 z-50 mt-1 flex flex-col gap-1 rounded-xl border-2 border-border-default bg-surface p-2 shadow-lg md:hidden"
+			class="absolute top-full right-3 left-3 z-50 mt-1 flex flex-col gap-1.5 rounded-xl border-2 border-border-default bg-surface p-2.5 shadow-lg md:hidden"
 			aria-label="Mobile navigation"
 		>
 			{#each navLinks as link (link.href)}
@@ -167,9 +167,9 @@
 				<a
 					href={resolve(link.href)}
 					onclick={handleMobileNavClick}
-					class="w-full rounded-lg border px-3 py-2 text-center text-sm leading-tight font-semibold whitespace-nowrap transition-colors {active
+					class="w-full rounded-lg border px-4 py-2.5 text-center text-base leading-tight font-semibold whitespace-nowrap transition-colors {active
 						? 'border-accent-primary bg-accent-primary/20 text-accent-gold'
-						: 'border-transparent text-primary hover:border-border-default/40 hover:bg-base/60 hover:text-accent-primary'}"
+						: 'border-transparent text-primary hover:border-border-default/40 hover:bg-canvas/60 hover:text-accent-primary'}"
 					aria-current={active ? 'page' : undefined}
 				>
 					{t(link.key)}

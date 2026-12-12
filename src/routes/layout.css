@@ -6,7 +6,7 @@
 @import '@fontsource/m-plus-rounded-1c/700.css';
 
 @theme {
-	--color-base: #0d253f;
+	--color-canvas: #0d253f;
 	--color-surface: #16385c;
 	--color-primary: #f8f9fa;
 	--color-muted: #cbd5e1;
@@ -25,7 +25,7 @@ html,
 body {
 	height: 100dvh;
 	overflow: hidden;
-	background-color: var(--color-base);
+	background-color: var(--color-canvas);
 	color: var(--color-primary);
 	font-family: var(--font-sans);
 }

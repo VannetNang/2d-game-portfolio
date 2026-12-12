@@ -24,6 +24,7 @@ Update this file after every meaningful implementation change.
 - Unit 02 spec finalized (`context/specs/02-topbar-hud.md`) and audio assets added to `static/audios/`.
 - **Unit 02 — Increment 2A:** Created `feat/unit-02-topbar-hud` branch and implemented `src/lib/utils/soundEngine.svelte.ts` wired to `/audios/button-click.mp3`, `/audios/exit-sound.mp3`, and `/audios/main-world-bgm-chill.mp3`; verified with `npm run check`.
 - **Unit 02 — Increment 2B:** Added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts` and built `src/lib/components/Topbar.svelte` with Svelte 5 runes, Tailwind v4 `@theme` tokens, static portrait identity block, zero-shift nav/controls, and mobile menu popover; verified with `npm run check`.
+- **Unit 02 — Increment 2B:** Renamed `--color-base` to `--color-canvas` in `src/routes/layout.css` to avoid colliding with Tailwind's `text-base` utility, added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`, and built `src/lib/components/Topbar.svelte` (`h-[10dvh]`) with Svelte 5 runes, `$app/paths` `resolve()`, bumped typography, static portrait identity block, widened zero-shift nav/controls (`min-w-44`, `min-w-28`, `min-w-26`, `min-w-22`), and mobile menu popover; verified with `npm run check`.
 
 ## In Progress
 
@@ -43,8 +44,9 @@ Update this file after every meaningful implementation change.
 - **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
 - **Data format:** Using TypeScript (`en.ts` / `ja.ts`) instead of JSON for compile-time type safety on bilingual content.
 - **Audio architecture:** Using `.mp3` assets in `static/audios/` (`button-click.mp3` shared across UI interactions, `exit-sound.mp3` for leaving a world, `main-world-bgm-chill.mp3` for in-world routes, and `world-lobby-*.mp3` deferred to `/worlds`).
-- **Topbar identity & layout lock:** Left profile block is static (non-clickable, no click sound) with a square portrait placeholder and fixed-width containers across nav/controls so toggling `EN | 日本語` causes zero layout shift.
+- **Topbar identity & layout lock:** `10dvh` Topbar above `90dvh` `<main>` inside a locked `100dvh` viewport; left profile block is static (non-clickable, no click sound) with a square portrait placeholder and fixed-width containers across nav/controls so toggling `EN | 日本語` causes zero layout shift.
+- **Theme token naming:** `--color-canvas` (`bg-canvas`) is used for the `#0D253F` background so Tailwind's `text-base` font-size utility can be used without CSS property collisions.
 
 ## Session Notes
 
-- Ready to run `git checkout -b feat/unit-02-topbar-hud` and begin Increment 2A.
+- Increment 2A and 2B complete; ready to implement Increment 2C in `src/routes/+layout.svelte`.
