@@ -10,7 +10,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Execute **Unit 03 — Increment 3B** (`src/lib/utils/worldMatcher.ts` and bilingual lobby keys in `src/lib/stores/i18n.svelte.ts`) per `context/specs/03-world-selection-lobby.md`.
+- Execute **Unit 03 — Increment 3C** (`src/routes/worlds/+page.svelte` World Selection Lobby UI with uppercase world search input, inline validation error handling, and tappable 5-world grid) per `context/specs/03-world-selection-lobby.md`.
 
 ## Completed
 
@@ -29,14 +29,15 @@ Update this file after every meaningful implementation change.
 - **Unit 02 Complete.**
 - Unit 03 spec finalized (`context/specs/03-world-selection-lobby.md`) and structured into three incremental slices (`3A`, `3B`, `3C`).
 - **Unit 03 — Increment 3A:** Created `feat/unit-03-world-lobby` branch, updated `src/lib/utils/soundEngine.svelte.ts` (keeping cookie-only `voki_sfx` persistence) with `/audios/world-lobby-chill.mp3`, immediate stop/switch on `/worlds`, and 500ms delayed transition back to `/audios/main-world-bgm-chill.mp3`, and hid the Exit button in `src/lib/components/Topbar.svelte` when `page.url.pathname === '/worlds'`; verified with `npm run check`.
+- **Unit 03 — Increment 3B:** Created `src/lib/utils/worldMatcher.ts` (`AVAILABLE_WORLDS` and `resolveWorldInput` with exact + Levenshtein fuzzy matching) and added the 12 bilingual (`en` and `ja`) lobby localization keys to `src/lib/stores/i18n.svelte.ts`; verified with `npm run check`.
 
 ## In Progress
 
-- **Unit 03 — Increment 3B:** Create `src/lib/utils/worldMatcher.ts` (`>= 85%` / typo-tolerant Levenshtein fuzzy matcher for `HOME`, `ABOUT`, `PROJECTS`, `EXPERIENCES`, `CONTACT`) and add bilingual lobby keys to `src/lib/stores/i18n.svelte.ts`.
+- **Unit 03 — Increment 3C:** Build the Growtopia-inspired `/worlds` World Selection Lobby UI (`src/routes/worlds/+page.svelte`) with uppercase world search input, inline validation error handling, and tappable world cards.
 
 ## Next Up
 
-- **Unit 03 — Increment 3C:** Build the Growtopia-inspired `/worlds` World Selection Lobby UI (`src/routes/worlds/+page.svelte`) with uppercase world search input, inline validation error handling, and tappable world cards.
+- **Unit 04:** 2D `START` Temple World & Physics (`StartWorld.svelte`, `platformerPhysics.ts`, `startWorldMap.ts`).
 
 ## Open Questions
 
