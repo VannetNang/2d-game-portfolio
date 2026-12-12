@@ -6,11 +6,12 @@ Update this file after every meaningful implementation change.
 
 - Completed — Unit 01: Foundation, Layout Shell & Routing
 - Completed — Unit 02: Persistent Topbar HUD, Audio Engine & Orientation Gate
-- Ready for — Unit 03: World Selection Lobby (`/worlds`)
+- Completed — Unit 03: World Selection Lobby (`/worlds`)
+- Ready for — Unit 04: 2D `START` Temple World & Physics
 
 ## Current Goal
 
-- Execute **Unit 03 — Increment 3A** (`feat/unit-03-world-lobby` branch, `/audios/world-lobby-chill.mp3` BGM switching with 500ms in-world transition delay, and hiding the Topbar Exit button on `/worlds`) per `context/specs/03-world-selection-lobby.md`.
+- Await confirmation to begin **Unit 04** (`StartWorld.svelte`, `platformerPhysics.ts`, `startWorldMap.ts`).
 
 ## Completed
 
@@ -28,15 +29,18 @@ Update this file after every meaningful implementation change.
 - **Unit 02 — Increment 2C & HUD Polish:** Added zero-flash SSR language & sound persistence via cookie-only `voki_lang` and `voki_sfx` (`src/hooks.server.ts`, `src/app.d.ts`, `src/routes/+layout.server.ts`, `initLang(data.lang)`, `initSound(data.soundEnabled)`), capture-phase first-gesture BGM auto-unlock (`pointerdown`, `touchstart`, `keydown`, `click` on `window` and `document`), unified Topbar right-side control heights (`h-8` / `h-10`), spacing, and font sizes (`text-sm` / `text-base`) with `<button>` Exit navigation (`goto(resolve('/worlds'))`), and polished `src/lib/components/OrientationGate.svelte` with a looping portrait-to-landscape phone SVG animation, `my-auto` vertical centering, and zero-shift bilingual iOS/Android steps; verified with `npm run check`, `npm run build`, and SSR `curl` checks.
 - **Unit 02 Complete.**
 - Unit 03 spec finalized (`context/specs/03-world-selection-lobby.md`) and structured into three incremental slices (`3A`, `3B`, `3C`).
+- **Unit 03 — Increment 3A:** Created `feat/unit-03-world-lobby` branch, updated `src/lib/utils/soundEngine.svelte.ts` (keeping cookie-only `voki_sfx` persistence) with `/audios/world-lobby-chill.mp3`, immediate stop/switch on `/worlds`, and 500ms delayed transition back to `/audios/main-world-bgm-chill.mp3`, and hid the Exit button in `src/lib/components/Topbar.svelte` when `page.url.pathname === '/worlds'`; verified with `npm run check`.
+- **Unit 03 — Increment 3B:** Created `src/lib/utils/worldMatcher.ts` (`AVAILABLE_WORLDS` and `resolveWorldInput` with exact + Levenshtein fuzzy matching) and added the 12 bilingual (`en` and `ja`) lobby localization keys to `src/lib/stores/i18n.svelte.ts`; verified with `npm run check`.
+- **Unit 03 — Increment 3C:** Built `src/routes/worlds/+page.svelte` with responsive desktop/tablet/mobile-landscape layout, uppercase world search form powered by `resolveWorldInput`, inline validation error clearing on input, and tappable 5-world grid (`HOME`, `ABOUT`, `PROJECTS`, `EXPERIENCES`, `CONTACT`); verified with `npm run check` and `npm run build`.
+- **Unit 03 Complete.**
 
 ## In Progress
 
-- **Unit 03 — Increment 3A:** Checkout `feat/unit-03-world-lobby`, integrate `/audios/world-lobby-chill.mp3` with 500ms delay back to `/audios/main-world-bgm-chill.mp3` in `soundEngine.svelte.ts`, and hide the Exit button on `/worlds` in `Topbar.svelte`.
+- None.
 
 ## Next Up
 
-- **Unit 03 — Increment 3B:** Create `src/lib/utils/worldMatcher.ts` (`>= 80%` Levenshtein fuzzy matcher for `HOME`, `ABOUT`, `PROJECTS`, `EXPERIENCES`, `CONTACT`) and add bilingual lobby keys to `src/lib/stores/i18n.svelte.ts`.
-- **Unit 03 — Increment 3C:** Build the Growtopia-inspired `/worlds` World Selection Lobby UI (`src/routes/worlds/+page.svelte`) with uppercase world search input, inline validation error handling, and tappable world cards.
+- **Unit 04:** 2D `START` Temple World & Physics (`StartWorld.svelte`, `platformerPhysics.ts`, `startWorldMap.ts`).
 
 ## Open Questions
 

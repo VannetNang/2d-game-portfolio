@@ -40,14 +40,14 @@
 	<!-- Top Right Language Toggle (Matches Topbar Dimensions) -->
 	<div class="flex w-full max-w-sm justify-end">
 		<div
-			class="box-border flex h-10 shrink-0 items-center gap-1 rounded-lg border border-border-default/50 bg-surface p-1"
+			class="box-border flex h-10 shrink-0 items-center gap-1 rounded-lg border border-border-default/50 bg-surface"
 			role="group"
 			aria-label="Language selector"
 		>
 			<button
 				type="button"
 				onclick={() => handleToggleLang('en')}
-				class="flex h-full w-16 cursor-pointer items-center justify-center rounded-md text-sm leading-none font-semibold whitespace-nowrap transition-colors {!isJapanese
+				class="flex h-full w-20 cursor-pointer items-center justify-center rounded-md text-sm leading-none font-semibold whitespace-nowrap transition-colors {!isJapanese
 					? 'bg-action-secondary text-primary'
 					: 'text-muted hover:text-primary'}"
 				aria-pressed={!isJapanese}
@@ -57,7 +57,7 @@
 			<button
 				type="button"
 				onclick={() => handleToggleLang('ja')}
-				class="flex h-full w-16 cursor-pointer items-center justify-center rounded-md text-sm leading-none font-semibold whitespace-nowrap transition-colors {isJapanese
+				class="flex h-full w-20 cursor-pointer items-center justify-center rounded-md text-sm leading-none font-semibold whitespace-nowrap transition-colors {isJapanese
 					? 'bg-action-secondary text-primary'
 					: 'text-muted hover:text-primary'}"
 				aria-pressed={isJapanese}
