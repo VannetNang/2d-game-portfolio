@@ -7,11 +7,11 @@ Update this file after every meaningful implementation change.
 - Completed — Unit 01: Foundation, Layout Shell & Routing
 - Completed — Unit 02: Persistent Topbar HUD, Audio Engine & Orientation Gate
 - Completed — Unit 03: World Selection Lobby (`/worlds`) & Zero-Shift HUD Polish
-- Ready for — Unit 04: 2D `START` Temple World Map & Hitbox Debug Stage
+- Completed — Unit 04: 2D `START` Temple World Map & Hitbox Debug Stage
 
 ## Current Goal
 
-- Commit `progress-tracker.md`, create branch `feat/unit-04-start-world`, and execute **Unit 04** (`StartWorld.svelte`, `startWorldMap.ts`, `src/routes/+page.svelte` — background map + hitbox debug overlay only; character sprite, physics loop, and touch joysticks deferred to the next unit).
+- Verify hitbox alignment on `/` with `SHOW_HITBOX_DEBUG = true`, then await confirmation to begin **Unit 05** (Player Sprite, Physics Engine & Controls).
 
 ## Completed
 
@@ -33,6 +33,8 @@ Update this file after every meaningful implementation change.
 - **Unit 03 — Increment 3B:** Created `src/lib/utils/worldMatcher.ts` (`AVAILABLE_WORLDS` and `resolveWorldInput` with exact + `>= 75%` Levenshtein fuzzy matching for `query.length >= 3`) and added the 12 bilingual (`en` and `ja`) lobby localization keys to `src/lib/stores/i18n.svelte.ts`; verified with `npm run check`.
 - **Unit 03 — Increment 3C & Lobby/Topbar Polish:** Built `src/routes/worlds/+page.svelte` with full-stage desktop/tablet/mobile-landscape layout, uppercase world search form with inline clear (`✕`) button, pre-reserved zero-shift validation error slot, tappable 5-world grid (`HOME`, `ABOUT`, `PROJECTS`, `EXPERIENCES`, `CONTACT`), and pure CSS `@custom-variant mobile-landscape` scaling (`src/routes/layout.css`) eliminating SSR hydration resize flashes across both `/worlds` and `Topbar.svelte`; added fixed desktop right-container width (`min-[1440px]:w-114` with `justify-end`) in `Topbar.svelte` so center navigation tabs stay locked when `Exit` hides in `/worlds`; verified with `npm run check` and `npm run build`.
 - **Unit 03 Complete.**
+- **Unit 04:** Created `feat/unit-04-start-world` branch, defined the `1600 × 900` logical coordinate grid (`SHOW_HITBOX_DEBUG = true`, `PLAYER_SPAWN`, `PLATFORMS`, `LADDERS`, `PORTALS`) in `src/lib/data/startWorldMap.ts`, built `src/lib/components/StartWorld.svelte` (`16:9` `aspect-video` stage with `world-bg.jpeg` and isolated `{#if SHOW_HITBOX_DEBUG}` overlay), and mounted `<StartWorld />` in `src/routes/+page.svelte`; verified with `npm run check` and `npm run build`.
+- **Unit 04 Complete.**
 
 ## In Progress
 
