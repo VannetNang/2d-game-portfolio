@@ -72,14 +72,14 @@
 		</div>
 	</div>
 
-	<!-- Center: Fixed-Width Zero-Shift Desktop Navigation Links -->
-	<nav class="hidden items-center gap-2 md:flex lg:gap-3" aria-label="Primary navigation">
+	<!-- Center: Fixed-Width Zero-Shift Desktop Navigation Links (>= 1440px) -->
+	<nav class="hidden items-center gap-3 min-[1440px]:flex" aria-label="Primary navigation">
 		{#each navLinks as link (link.href)}
 			{@const active = page.url.pathname === link.href}
 			<a
 				href={resolve(link.href)}
 				onclick={() => playNext()}
-				class="w-32 rounded-lg border px-4 py-2 text-center text-sm leading-tight font-semibold whitespace-nowrap transition-colors lg:w-36 lg:text-base {active
+				class="w-36 rounded-lg border px-4 py-2 text-center text-base leading-tight font-semibold whitespace-nowrap transition-colors {active
 					? 'border-accent-primary bg-accent-primary/20 text-accent-gold'
 					: 'border-transparent text-primary hover:border-border-default/40 hover:bg-canvas/60 hover:text-accent-primary'}"
 				aria-current={active ? 'page' : undefined}
@@ -140,11 +140,11 @@
 			{t('exit')}
 		</a>
 
-		<!-- Mobile Menu Toggle (< md) -->
+		<!-- Menu Toggle (< 1440px) -->
 		<button
 			type="button"
 			onclick={handleToggleMenu}
-			class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-default/40 bg-canvas text-primary transition-colors hover:border-accent-primary md:hidden"
+			class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border-default/40 bg-canvas text-primary transition-colors hover:border-accent-primary min-[1440px]:hidden"
 			aria-expanded={menuOpen}
 			aria-label="Toggle navigation menu"
 		>
@@ -156,11 +156,11 @@
 		</button>
 	</div>
 
-	<!-- Mobile Navigation Popover (< md) -->
+	<!-- Compact Navigation Popover (< 1440px) -->
 	{#if menuOpen}
 		<nav
-			class="absolute top-full right-3 left-3 z-50 mt-1 flex flex-col gap-1.5 rounded-xl border-2 border-border-default bg-surface p-2.5 shadow-lg md:hidden"
-			aria-label="Mobile navigation"
+			class="absolute top-full right-4 left-4 z-50 mt-3 flex flex-col gap-1.5 rounded-xl border-2 border-border-default bg-surface p-2.5 shadow-lg min-[1440px]:hidden"
+			aria-label="Mobile and tablet navigation"
 		>
 			{#each navLinks as link (link.href)}
 				{@const active = page.url.pathname === link.href}

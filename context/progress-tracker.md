@@ -9,7 +9,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Implement Increment 2C (replace `<header>` placeholder in `src/routes/+layout.svelte` with `<Topbar />` and sync `playBgmWorld()` across routes).
+- Implement Increment 2C (Mobile `< 768px` landscape orientation gate + fixed-pixel compact Topbar height so horizontal mobile screens render cleanly without breaking `10dvh`).
 
 ## Completed
 
@@ -22,13 +22,12 @@ Update this file after every meaningful implementation change.
 - **Unit 01 — Increment 1C:** Updated `src/routes/+layout.svelte` (`15dvh` header placeholder + `85dvh` `<main>` inside `100dvh` `overflow-hidden` shell) and all 6 route placeholders (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`); verified with `npm run check`, `npm run build`, and `npm run preview`.
 - **Unit 01 Complete.**
 - Unit 02 spec finalized (`context/specs/02-topbar-hud.md`) and audio assets added to `static/audios/`.
-- **Unit 02 — Increment 2A:** Created `feat/unit-02-topbar-hud` branch and implemented `src/lib/utils/soundEngine.svelte.ts` wired to `/audios/button-click.mp3`, `/audios/exit-sound.mp3`, and `/audios/main-world-bgm-chill.mp3`; verified with `npm run check`.
-- **Unit 02 — Increment 2B:** Added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts` and built `src/lib/components/Topbar.svelte` with Svelte 5 runes, Tailwind v4 `@theme` tokens, static portrait identity block, zero-shift nav/controls, and mobile menu popover; verified with `npm run check`.
-- **Unit 02 — Increment 2B:** Renamed `--color-base` to `--color-canvas` in `src/routes/layout.css` to avoid colliding with Tailwind's `text-base` utility, added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`, and built `src/lib/components/Topbar.svelte` (`h-[10dvh]`) with Svelte 5 runes, `$app/paths` `resolve()`, bumped typography, static portrait identity block, widened zero-shift nav/controls (`min-w-44`, `min-w-28`, `min-w-26`, `min-w-22`), and mobile menu popover; verified with `npm run check`.
+- **Unit 02 — Increment 2A:** Created `feat/unit-02-topbar-hud` branch and implemented `src/lib/utils/soundEngine.svelte.ts` wired to `/audios/button-click.mp3`, `/audios/exit-sound.mp3`, and `/audios/main-world-bgm-chill.mp3` using a plain `Record` SFX cache; verified with `npm run check`.
+- **Unit 02 — Increment 2B:** Renamed `--color-base` to `--color-canvas` in `src/routes/layout.css`, added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`, built `src/lib/components/Topbar.svelte` (`h-[10dvh]`) for desktop (`>= 1440px` inline nav) and tablet (`768px–1439px` hamburger popover) with fixed-width zero-shift buttons (`w-36`, `w-16`, `w-32`, `w-24`), and integrated `<Topbar />`, `h-[90dvh]` `<main>`, and `$effect(() => syncBgm(page.url.pathname))` into `src/routes/+layout.svelte`; verified with `npm run check` and `npm run build`.
 
 ## In Progress
 
-- **Unit 02 — Increment 2C:** Replace `<header>` placeholder in `src/routes/+layout.svelte` with `<Topbar />` and sync `playBgmWorld()` across routes.
+- **Unit 02 — Increment 2C:** Mobile (`< 768px` down to `320px`) landscape orientation check/gate + fixed-pixel compact Topbar height (`h-14` / `56px` + `flex-1` `<main>`) in `Topbar.svelte` and `+layout.svelte`.
 
 ## Next Up
 
@@ -44,9 +43,10 @@ Update this file after every meaningful implementation change.
 - **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
 - **Data format:** Using TypeScript (`en.ts` / `ja.ts`) instead of JSON for compile-time type safety on bilingual content.
 - **Audio architecture:** Using `.mp3` assets in `static/audios/` (`button-click.mp3` shared across UI interactions, `exit-sound.mp3` for leaving a world, `main-world-bgm-chill.mp3` for in-world routes, and `world-lobby-*.mp3` deferred to `/worlds`).
-- **Topbar identity & layout lock:** `10dvh` Topbar above `90dvh` `<main>` inside a locked `100dvh` viewport; left profile block is static (non-clickable, no click sound) with a square portrait placeholder and fixed-width containers across nav/controls so toggling `EN | 日本語` causes zero layout shift.
+- **Topbar identity & layout lock:** `10dvh` Topbar above `90dvh` `<main>` on desktop/tablet (`>= 768px`, switching to hamburger popover `< 1440px`); left profile block is static (non-clickable, no click sound) with a square portrait placeholder and fixed-width containers across nav/controls so toggling `EN | 日本語` causes zero layout shift.
+- **Mobile landscape strategy (`< 768px`):** Handheld phones (`320px–767px`) require horizontal (landscape) orientation like Growtopia, paired with a fixed-pixel Topbar height (`h-14` / `56px`) and `flex-1` `<main>` so short landscape screens never crush `10dvh`.
 - **Theme token naming:** `--color-canvas` (`bg-canvas`) is used for the `#0D253F` background so Tailwind's `text-base` font-size utility can be used without CSS property collisions.
 
 ## Session Notes
 
-- Increment 2A and 2B complete; ready to implement Increment 2C in `src/routes/+layout.svelte`.
+- Increments 2A and 2B committed on `feat/unit-02-topbar-hud`; ready to design and implement Increment 2C (mobile `< 768px` landscape gate + fixed-px compact Topbar).

@@ -10,11 +10,11 @@ git checkout -b feat/unit-02-topbar-hud
 
 ## Goal
 
-Build the audio engine (`soundEngine.svelte.ts`) wired to `static/audios/` and the responsive `10dvh` Topbar HUD (`Topbar.svelte`) with a static portrait identity block, layout-locked bilingual navigation, audio toggle, and `Exit` button, then integrate them into `src/routes/+layout.svelte` (`10dvh` Topbar + `90dvh` main stage).
+Build the audio engine (`soundEngine.svelte.ts`) wired to `static/audios/` and the responsive Topbar HUD (`Topbar.svelte`) with a static portrait identity block, layout-locked bilingual navigation, audio toggle, and `Exit` button, integrated into `src/routes/+layout.svelte` across desktop (`>= 1440px`), tablet (`768px–1439px`), and landscape mobile (`< 768px`).
 
 ---
 
-## Increment 2A: Audio Engine (`soundEngine.svelte.ts`)
+## Increment 2A: Audio Engine (`soundEngine.svelte.ts`) — COMPLETED
 
 - **Files:** `src/lib/utils/soundEngine.svelte.ts`
 - **Audio Assets (`static/audios/`):**
@@ -23,61 +23,49 @@ Build the audio engine (`soundEngine.svelte.ts`) wired to `static/audios/` and t
   - `/audios/main-world-bgm-chill.mp3` — chill nostalgic loop for in-world routes (`/`, `/about`, `/projects`, `/experiences`, `/contact`).
   - _(Note: `/worlds` lobby BGM using `world-lobby-*.mp3` is deferred to the `/worlds` unit and will be added later.)_
 - **Requirements:**
-  1. Export reactive `$state` rune `soundEnabled` defaulting to `false` (browser-safe until user clicks `Sound ON`), plus `toggleSound()`.
-  2. Export SFX helpers:
-     - `playNext()`: plays `/audios/button-click.mp3` (clones audio node from `Record<string, HTMLAudioElement>` cache so rapid clicks overlap cleanly, volume ~`0.45`).
-     - `playExit()`: plays `/audios/exit-sound.mp3` (volume ~`0.55`).
-  3. Export BGM helpers:
-     - `playBgmWorld()`: loops `/audios/main-world-bgm-chill.mp3` (`loop = true`, volume ~`0.25`) if `soundEnabled` is `true` and it isn't already playing.
-     - `stopBgm()`: pauses and resets BGM when `soundEnabled` is toggled `OFF` (or when entering `/worlds` until the lobby BGM is wired in a later unit).
-     - `syncBgm(pathname: string)`: calls `stopBgm()` if `pathname === '/worlds'` or `!soundEnabled`, otherwise calls `playBgmWorld()` without restarting the track between in-world routes.
-  4. When `toggleSound()` turns audio **ON**, immediately unlock/start `playBgmWorld()` (if not on `/worlds`) and play `playNext()` so the user hears instant audio feedback on that first click.
-  5. All audio functions must safely no-op during SSR (`typeof window === 'undefined'`), when `soundEnabled` is `false`, or if audio playback is blocked.
-- **Verify:** `npm run check` passes with zero TypeScript errors.
+  1. Export reactive `$state` rune `soundEnabled` defaulting to `false`, `getSoundEnabled()`, and `toggleSound()`.
+  2. Export SFX helpers `playNext()` (volume ~`0.45`) and `playExit()` (volume ~`0.55`) using a plain `Record<string, HTMLAudioElement>` cache and node cloning so rapid clicks overlap cleanly.
+  3. Export `playBgmWorld()`, `stopBgm()`, and `syncBgm(pathname: string)` so `/audios/main-world-bgm-chill.mp3` loops cleanly across in-world routes without restarting and pauses on `/worlds` or mute.
+  4. Turning audio **ON** immediately plays `playNext()` and starts `playBgmWorld()`.
+  5. All audio functions safely no-op during SSR (`typeof window === 'undefined'`).
+- **Verify:** `npm run check` passes with zero errors.
 
 ---
 
-## Increment 2B: Responsive Topbar HUD (`Topbar.svelte`) & i18n Role Key
+## Increment 2B: Desktop & Tablet Topbar HUD (`Topbar.svelte`) + Layout BGM Sync — COMPLETED
 
-- **Files:** `src/routes/layout.css`, `src/lib/stores/i18n.svelte.ts`, `src/lib/components/Topbar.svelte`
+- **Files:** `src/routes/layout.css`, `src/lib/stores/i18n.svelte.ts`, `src/lib/components/Topbar.svelte`, `src/routes/+layout.svelte`
 - **Requirements:**
-  1. **Theme Token Update (`src/routes/layout.css`):**
-     - Rename `--color-base` to `--color-canvas` (`#0d253f`) so `text-base` (`1rem`) never collides with background color utilities.
-  2. **i18n Update (`src/lib/stores/i18n.svelte.ts`):**
-     - Add `role` translation key: `'Software Developer'` (`en`) and `'ソフトウェア開発者'` (`ja`).
-  3. **Layout & Styling (`Topbar.svelte`):**
-     - Strictly `h-[10dvh] w-full shrink-0` using Tailwind v4 `@theme` tokens (`bg-surface`, `bg-canvas`, `border-border-default/30`, `text-primary`, `text-accent-primary`, `text-accent-gold`).
-     - Apply `font-jp` when `lang === 'ja'` while keeping identical line-height so vertical metrics never shift.
-  4. **Left (Static Identity Block — Non-Clickable, No Click Sound):**
-     - Square portrait placeholder container (`aspect-square h-10 w-10 md:h-11 md:w-11 shrink-0 rounded-md border-2 border-accent-gold/70 bg-canvas flex items-center justify-center overflow-hidden`) ready for an `<img>` slot later.
-     - Right padding (`pl-3`) from the portrait to a two-line text stack (`min-w-44`):
-       - Top line: `Nang Vannet` (always English, bold, `text-base sm:text-lg text-primary leading-tight`).
-       - Bottom line: `t('role')` (`Software Developer` / `ソフトウェア開発者`, `text-xs sm:text-sm text-accent-primary leading-tight`).
-  5. **Center (Zero-Shift Navigation Links):**
-     - 1-click links (`About`, `Projects`, `Experiences`, `Contact`) using `resolve()` from `$app/paths` + `t()`, calling `playNext()`, and highlighting the active route via `page.url.pathname` (`$app/state`).
-     - Every nav link uses fixed minimum widths (`min-w-28 text-center text-sm lg:text-base whitespace-nowrap`) so toggling between `EN` and `日本語` never shifts or stretches sibling items.
-  6. **Right (Zero-Shift Controls):**
-     - `EN | 日本語` segmented toggle with fixed-width segments (`w-12 text-center text-xs sm:text-sm`) calling `toggleLang()` + `playNext()`.
-     - Sound `ON / OFF` button (`min-w-26 justify-center text-xs sm:text-sm whitespace-nowrap`) using `t('soundOn')` / `t('soundOff')`, calling `toggleSound()`.
-     - `Exit` button (`min-w-22 justify-center text-xs sm:text-sm whitespace-nowrap`) linking to `resolve('/worlds')` and calling `playExit()`.
-  7. **Responsive:**
-     - Desktop (`md:`+): Single-row horizontal layout (Left / Center / Right) fitting cleanly inside `10dvh`.
-     - Mobile (`< md`): Compact header row keeping the portrait/name block and controls intact, with a clean toggleable menu popover for the 4 nav links so nothing wraps or overflows `10dvh`.
-- **Verify:** `npm run check` passes with zero TypeScript errors.
+  1. **Theme & i18n:**
+     - Rename `--color-base` to `--color-canvas` (`#0d253f`) in `src/routes/layout.css`.
+     - Add `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts`.
+  2. **Left (Static Identity Block — Non-Clickable, No Click Sound):**
+     - Square portrait placeholder (`aspect-square h-10 w-10 md:h-11 md:w-11 rounded-md border-2 border-accent-gold/70 bg-canvas`) + `pl-3.5` two-line stack (`Nang Vannet` on top in English + `t('role')` below).
+  3. **Center & Right (Zero-Shift Fixed-Width Controls):**
+     - Desktop (`>= 1440px`): Inline 1-click links (`About`, `Projects`, `Experiences`, `Contact`) using `resolve()` + `t()`, fixed width `w-36 px-4 text-base` so `EN` and `日本語` keep identical dimensions.
+     - Tablet (`768px–1439px`): Compact right-aligned hamburger dropdown (`min-[1440px]:hidden`, `sm:w-64`).
+     - Right controls: Spacious fixed-width `EN | 日本語` segmented toggle (`w-14 sm:w-16`, `gap-1 p-1`), Sound `ON / OFF` (`w-28 sm:w-32`), and `Exit` (`w-22 sm:w-24`).
+  4. **Layout Integration (`src/routes/+layout.svelte`):**
+     - Replace placeholder `<header>` with `<Topbar />` (`h-[10dvh]`), set `<main>` to `h-[90dvh]` inside `bg-canvas` `100dvh` `overflow-hidden` shell, and wire `$effect(() => { syncBgm(page.url.pathname); })`.
+- **Verify:** `npm run check` and `npm run build` pass with zero errors.
 
 ---
 
-## Increment 2C: Layout Integration & BGM Sync
+## Increment 2C: Mobile Landscape Gate & Fixed-Pixel Compact Topbar (`< 768px`)
 
-- **Files:** `src/routes/+layout.svelte`
+- **Files:** `src/lib/components/OrientationGate.svelte` (or device check utility), `src/lib/components/Topbar.svelte`, `src/routes/+layout.svelte`, `src/lib/stores/i18n.svelte.ts`
 - **Requirements:**
-  1. Replace the placeholder `<header>` in `src/routes/+layout.svelte` with `<Topbar />`.
-  2. Update `<main>` from `h-[85dvh]` to `h-[90dvh]` (`class="relative h-[90dvh] w-full overflow-hidden"`) and replace any `bg-base` with `bg-canvas` so `10dvh` Topbar + `90dvh` main stage equals `100dvh` with zero scroll.
-  3. Wire `$effect(() => { syncBgm(page.url.pathname); })` in `+layout.svelte` so `playBgmWorld()` starts when sound is turned on and pauses cleanly when exiting to `/worlds`.
+  1. **Mobile Landscape Orientation Check (`< 768px`):**
+     - Detect handheld mobile viewports (`max-width: 767px` / pointer coarse or screen width `< 768px`) in portrait orientation (`height > width`).
+     - When a mobile user is in portrait orientation, display a clean Growtopia-styled full-screen overlay prompting them to rotate their phone horizontally to landscape mode (`Rotate your device to landscape` / `画面を横向きにしてください`), automatically dismissing as soon as the device rotates to landscape (`width > height`).
+     - Desktop and tablet screens (`>= 768px`) bypass this overlay completely.
+  2. **Fixed-Pixel Topbar Height on Mobile Landscape (`< 768px`):**
+     - Because landscape mobile viewports are short (`~360px–430px` tall), `10dvh` (`~36px`) is too short for the Topbar.
+     - On mobile (`< 768px`), lock `Topbar.svelte` to a fixed pixel height (`h-14` / `56px`) and switch to `md:h-[10dvh]` on tablet/desktop (`>= 768px`).
+     - Update `<main>` in `src/routes/+layout.svelte` to `flex-1` (`class="relative min-h-0 flex-1 w-full overflow-hidden"`) so `<main>` automatically takes the exact remaining height (`100dvh - 56px` on mobile, `90dvh` on `>= 768px`) with zero overflow or scroll.
+  3. **Compact Mobile Landscape Topbar Spacing (`320px–767px`):**
+     - Scale down Topbar horizontal padding, portrait badge (`h-8 w-8`), and control button widths (`w-12` lang pills, `w-22` sound button, `w-16` exit button, `h-8 w-8` hamburger button) below `md:` (`768px`) so all elements fit cleanly in one horizontal row from `480px` to `767px` landscape without overflow.
 - **Verify:**
-  - Left identity block displays the square portrait placeholder + `Nang Vannet` / `Software Developer` statically (no link/click sound).
-  - Toggling `EN | 日本語` updates labels smoothly with zero layout shift, width jump, or stretching.
-  - Clicking Sound `ON` immediately plays `playNext()` and starts `playBgmWorld()`.
-  - Navigation links switch routes without full-page reloads, play `playNext()`, and keep `playBgmWorld()` running seamlessly.
-  - `Exit` navigates to `/worlds`, plays `exit.mp3`, and pauses `playBgmWorld()`.
-  - `npm run build` passes.
+  - Rotating a simulated phone (`375×812` / `390×844` / `320×568`) to portrait shows the bilingual rotate-device overlay; rotating to landscape (`812×375` / `844×390` / `568×320`) immediately reveals the `56px` Topbar + remaining-height `<main>` with zero clipping or horizontal scroll.
+  - Tablet (`768px–1439px`) and desktop (`>= 1440px`) retain `10dvh` Topbar + `90dvh` `<main>` untouched.
+  - `npm run check` and `npm run build` pass with zero errors.
