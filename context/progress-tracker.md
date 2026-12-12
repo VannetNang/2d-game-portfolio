@@ -9,7 +9,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Implement Increment 2B (add `role` key to `src/lib/stores/i18n.svelte.ts` and build responsive, layout-locked `src/lib/components/Topbar.svelte`).
+- Implement Increment 2C (replace `<header>` placeholder in `src/routes/+layout.svelte` with `<Topbar />` and sync `playBgmWorld()` across routes).
 
 ## Completed
 
@@ -23,14 +23,14 @@ Update this file after every meaningful implementation change.
 - **Unit 01 Complete.**
 - Unit 02 spec finalized (`context/specs/02-topbar-hud.md`) and audio assets added to `static/audios/`.
 - **Unit 02 — Increment 2A:** Created `feat/unit-02-topbar-hud` branch and implemented `src/lib/utils/soundEngine.svelte.ts` wired to `/audios/button-click.mp3`, `/audios/exit-sound.mp3`, and `/audios/main-world-bgm-chill.mp3`; verified with `npm run check`.
+- **Unit 02 — Increment 2B:** Added `role` key (`'Software Developer'` / `'ソフトウェア開発者'`) to `src/lib/stores/i18n.svelte.ts` and built `src/lib/components/Topbar.svelte` with Svelte 5 runes, Tailwind v4 `@theme` tokens, static portrait identity block, zero-shift nav/controls, and mobile menu popover; verified with `npm run check`.
 
 ## In Progress
 
-- **Unit 02 — Increment 2B:** Add `role` key to `src/lib/stores/i18n.svelte.ts` and build responsive, layout-locked `src/lib/components/Topbar.svelte` (static square portrait placeholder + `Nang Vannet` / `Software Developer` left block, zero-shift EN/JA nav links, sound toggle, and `Exit` button).
+- **Unit 02 — Increment 2C:** Replace `<header>` placeholder in `src/routes/+layout.svelte` with `<Topbar />` and sync `playBgmWorld()` across routes.
 
 ## Next Up
 
-- **Unit 02 — Increment 2C:** Replace `<header>` placeholder in `src/routes/+layout.svelte` with `<Topbar />` and sync `playBgmWorld()` across routes.
 - **Unit 03:** World Selection Lobby (`/worlds`) with `world-lobby-*.mp3` audio integration.
 
 ## Open Questions

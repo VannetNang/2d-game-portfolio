@@ -2,6 +2,7 @@ export type Lang = 'en' | 'ja';
 
 const dictionary = {
 	en: {
+		role: 'Software Developer',
 		about: 'About',
 		projects: 'Projects',
 		experiences: 'Experiences',
@@ -11,6 +12,7 @@ const dictionary = {
 		soundOff: 'Sound OFF'
 	},
 	ja: {
+		role: 'ソフトウェア開発者',
 		about: '自己紹介',
 		projects: '制作実績',
 		experiences: '職務経歴',
