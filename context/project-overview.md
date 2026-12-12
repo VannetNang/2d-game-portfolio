@@ -6,8 +6,8 @@
 
 ## Project Architecture
 
-- `src/lib/components` — Owns reusable UI elements across the application, including the persistent `10dvh` Topbar HUD, mobile/tablet touch D-pad controls, the 300ms door-warp transition overlay, and the fixed-height RPG dialogue modal.
-- `src/lib/worlds` — Owns the full-viewport (`90dvh`) interactive world scenes, including the 2D `START` temple canvas, the `WORLD_SELECT` lobby/search screen, and the `INFO_WORLD` blue-sky stage.
+- `src/lib/components` — Owns reusable UI elements across the application, including the persistent fixed-height Topbar HUD (`56px` mobile landscape / `72px` tablet & desktop), mobile landscape orientation gate, mobile/tablet touch D-pad controls, the 300ms door-warp transition overlay, and the fixed-height RPG dialogue modal.
+- `src/lib/worlds` — Owns the remaining-viewport (`flex-1 min-h-0`) interactive world scenes, including the 2D `START` temple canvas, the `WORLD_SELECT` lobby/search screen, and the `INFO_WORLD` blue-sky stage.
 - `src/lib/data` — Owns static configuration and content datasets, including the `1600×900` world collision/door hitboxes, bilingual (`EN` / `日本語`) portfolio copy, and world directory metadata.
 - `src/lib/stores` — Owns global reactive state (Svelte 5 runes) for language selection (`i18n.svelte.ts`), active warp transitions, and route navigation helpers.
 - `src/lib/utils` — Owns pure logic and browser-API helpers, including no-jump platformer/ladder physics and the custom `.mp3` audio engine (`soundEngine.svelte.ts` backed by `static/audios/`).
@@ -20,13 +20,13 @@
 
 ## Goals
 
-1. Deliver a smooth 60fps 2D exploration experience on desktop and mobile/tablet without requiring jumping mechanics or complex controls.
+1. Deliver a smooth 60fps 2D exploration experience on desktop, tablet, and landscape mobile without requiring jumping mechanics or complex controls.
 2. Allow recruiters to read full project and experience details in under 30 seconds using either the guided `Story` mode or the 1-click `Summary` view.
 3. Provide complete bilingual parity between English (`EN`) and Japanese (`日本語`) across all HUD elements and dialogue slides with zero layout shift when switching languages.
 
 ## Core User Flow
 
-1. User lands on `/` (`START` world) and sees the `10dvh` persistent Topbar above the `90dvh` 2D temple canvas.
+1. User lands on `/` (`START` world) and sees the fixed-height persistent Topbar above the `flex-1` 2D temple canvas (mobile users in portrait `< 768px` short-side are prompted to rotate horizontally to landscape).
 2. User walks left/right (`A`/`D` or mobile D-pad) and climbs ladders (`W`/`S`) to explore, or approaches one of the 5 ground-floor doors (`ABOUT`, `PROJECTS`, `EXIT`, `EXPERIENCES`, `CONTACT`).
 3. User enters a door (or clicks a 1-click Topbar link), triggering a 300ms warp transition to the corresponding route (e.g., `/experiences`).
 4. In `INFO_WORLD`, the fixed-height RPG modal opens in `Story` mode by default, displaying Vannet's portrait and a ~3.5s typewriter greeting.
@@ -38,7 +38,7 @@
 ### 2D World & Controls
 
 - **No-Jump Temple Hub:** Flat ground-floor navigation with ladder-only vertical climbing (`W`/`S`) and 5 side-by-side ground-floor doors.
-- **Responsive Touch Controls:** Mobile and tablet D-pad (`▲`, `▼`, `◀`, `▶`) and interact button (`👊`) hidden on desktop (`lg:hidden`), safeguarded against text selection and long-press menus.
+- **Landscape Mobile Enforcement & Touch Controls:** Phones (`shortSide < 768px`) prompt for landscape orientation; mobile and tablet D-pad (`▲`, `▼`, `◀`, `▶`) and interact button (`👊`) are hidden on desktop (`lg:hidden`) and safeguarded against text selection and long-press menus.
 - **Dev Hitbox Overlay:** Toggleable hitbox visualizer for aligning invisible `SOLID`, `ONEWAY_PLATFORM`, `LADDER`, and `DOOR` rectangles over the `1600×900` background.
 
 ### RPG Dialogue & Recruiter UX
@@ -49,7 +49,7 @@
 
 ### Global HUD & Localization
 
-- **Persistent `10dvh` Topbar:** Houses a static square portrait + `Nang Vannet` / `Software Developer` identity block, zero-shift 1-click route links, `EN | 日本語` toggle, `.mp3` Audio `ON / OFF` toggle, and `Exit` button.
+- **Persistent Fixed-Height Topbar (`56px` mobile landscape / `72px` tablet & desktop):** Houses a static square portrait + `Nang Vannet` / `Software Developer` identity block, zero-shift fixed-width 1-click route links (`>= 1440px`, hamburger dropdown `< 1440px`), `EN | 日本語` toggle, `.mp3` Audio `ON / OFF` toggle, and `Exit` button.
 - **Bilingual Typography:** Automatic font pairing with `Outfit` for English and `M PLUS Rounded 1c` for Japanese, locked with fixed element widths so toggling languages causes zero layout shifting.
 - **Direct Resume Access:** One-click PDF resume download (`/resume/Nang_Vannet_Resume.pdf`).
 
@@ -69,6 +69,6 @@
 
 ## Success Criteria
 
-1. A visitor on desktop or mobile can walk, climb ladders, and enter any of the 5 ground-floor doors without encountering text-selection bugs or stuck states.
+1. A visitor on desktop, tablet, or landscape mobile can walk, climb ladders, and enter any of the 5 ground-floor doors without encountering text-selection bugs or stuck states.
 2. In `INFO_WORLD`, `Next →` and `Done ✓` remain disabled while typing, `Skip` reveals the full text immediately without re-typing on revisit, and `Summary` displays `1 / 1` with only the `Done ✓` button.
-3. Switching between `EN` and `日本語` in the Topbar immediately updates all HUD labels, dialogue text, and summary cards without reloading the page or breaking audio.
+3. Switching between `EN` and `日本語` in the Topbar immediately updates all HUD labels, dialogue text, and summary cards with zero layout shift, without reloading the page, and without interrupting background music.

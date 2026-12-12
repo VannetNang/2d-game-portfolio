@@ -17,14 +17,14 @@
 ## SvelteKit & Svelte 5
 
 - Use Svelte 5 Runes (`$state`, `$derived`, `$effect`, `$props`)—do not use legacy Svelte 4 `export let`, `$:`, or `createEventDispatcher`.
-- Use `.svelte.ts` modules in `src/lib/stores/` for global reactive state (`lang`, `isWarping`, `soundEnabled`).
+- Use `.svelte.ts` modules in `src/lib/stores/` or `src/lib/utils/` for global reactive state (`lang`, `isWarping`, `soundEnabled`).
 - Keep `+page.svelte` route files thin; delegate scene rendering to `src/lib/worlds/` components.
-- Use SvelteKit client-side `goto()` (wrapped in `warpTo(path)`) for all internal navigation so `+layout.svelte` (Topbar and Web Audio) stays mounted.
+- Use SvelteKit client-side `goto()` (wrapped in `warpTo(path)`) and `$app/paths` `resolve()` for all internal navigation so `+layout.svelte` (Topbar and Audio Engine) stays mounted.
 - Clean up `requestAnimationFrame` loops, `setInterval` timers, and `window` event listeners inside `onDestroy` or `$effect` cleanup returns.
 
 ## Styling
 
-- Use CSS custom property tokens defined in `src/app.css` (`--bg-base`, `--bg-surface`, `--accent-primary`, etc.)—no hardcoded hex values in components.
+- Use Tailwind CSS v4 `@theme` tokens defined in `src/routes/layout.css` (`--color-canvas`, `--color-surface`, `--color-accent-primary`, etc.)—no hardcoded hex values in components.
 - Follow the border radius scale defined in `ui-context.md` (`rounded-lg`, `rounded-xl`, `rounded-2xl`).
 - Enforce `select-none`, `touch-none`, and `[-webkit-touch-callout:none]` on all mobile/tablet touch controls (`TouchControls.svelte`) to prevent hold-to-select and context menus.
 - Set `ctx.imageSmoothingEnabled = false` on `<canvas>` contexts to preserve crisp pixel-art rendering.
@@ -38,15 +38,15 @@
 
 - Structured content (`EN` / `日本語` dialogue slides, summary cards, world directory metadata) belongs in `src/lib/data/`.
 - `1600×900` world collision, ladder, and door hitboxes belong in `src/lib/data/startWorldMap.ts`.
-- Static binary assets (`start-world.png`, `vannet-portrait.png`, `Nang_Vannet_Resume.pdf`) belong in `static/`.
+- Static binary assets (`start-world.png`, `vannet-portrait.png`, `Nang_Vannet_Resume.pdf`, `audios/*.mp3`) belong in `static/`.
 - Do not introduce external databases or backend storage.
 
 ## File Organization
 
-- `src/lib/components/` — Reusable UI components (`Topbar.svelte`, `TouchControls.svelte`, `WarpOverlay.svelte`, `InfoWorldDialog.svelte`).
-- `src/lib/worlds/` — Full-viewport (`85dvh`) world scenes (`StartWorld.svelte`, `WorldSelect.svelte`, `InfoWorld.svelte`).
+- `src/lib/components/` — Reusable UI components (`Topbar.svelte`, `OrientationGate.svelte`, `TouchControls.svelte`, `WarpOverlay.svelte`, `InfoWorldDialog.svelte`).
+- `src/lib/worlds/` — Remaining-viewport (`flex-1 min-h-0`) world scenes (`StartWorld.svelte`, `WorldSelect.svelte`, `InfoWorld.svelte`).
 - `src/lib/data/` — Static datasets, bilingual copy, hitbox maps, and world metadata.
 - `src/lib/stores/` — Global Svelte 5 `.svelte.ts` rune stores (`gameState.svelte.ts`, `i18n.svelte.ts`).
-- `src/lib/utils/` — Pure TypeScript logic and browser-API helpers (`platformerPhysics.ts`, `soundEngine.ts`).
+- `src/lib/utils/` — Pure TypeScript logic and browser-API helpers (`platformerPhysics.ts`, `soundEngine.svelte.ts`).
 - `src/lib/vitest-examples/` — Vitest unit and component tests.
 - `src/routes/` — SvelteKit file-based routes (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`).

@@ -6,7 +6,7 @@ Growtopia-inspired 2D retro sandbox UI. Deep navy translucent panels (`#0D253F` 
 
 ## Colors
 
-Define all color tokens as CSS custom properties in `src/routes/layout.css`. Components must reference these tokens rather than hardcoded hex values.
+Define all color tokens using Tailwind CSS v4 `@theme` in `src/routes/layout.css`. Components must reference these tokens rather than hardcoded hex values.
 
 | Role                                | CSS Variable               | Value     |
 | ----------------------------------- | -------------------------- | --------- |
@@ -42,12 +42,13 @@ Custom Svelte 5 + Tailwind CSS v4 components. No external UI library—reusable 
 
 ## Layout Patterns
 
-- **App Shell:** Persistent `10dvh` Topbar above a `90dvh` full-bleed world viewport (`<main>`).
-- **Topbar:** Left static portrait + `Nang Vannet` / `Software Developer` identity block, center 1-click route links (`About`, `Projects`, `Experiences`, `Contact`), right `EN | 日本語` segmented toggle, Sound ON/OFF toggle, and `Exit` button.
+- **App Shell:** Persistent fixed-height Topbar (`h-14` / `56px` mobile landscape, `h-18` / `72px` tablet & desktop) above a `flex-1 min-h-0` full-bleed world viewport (`<main>`) inside a locked `h-dvh overflow-hidden` shell.
+- **Topbar:** Left static portrait + `Nang Vannet` / `Software Developer` identity block, center fixed-width 1-click route links (`About`, `Projects`, `Experiences`, `Contact` inline at `>= 1440px`, hamburger popover `< 1440px`), right `EN | 日本語` segmented toggle, Sound ON/OFF toggle, and `Exit` button.
+- **Mobile Orientation Gate (`shortSide < 768px`):** Full-screen rotate-to-landscape prompt when a handheld phone is held vertically (`innerHeight > innerWidth`).
 - **RPG Dialogue Modal:** Centered, fixed-height (`h-[300px] sm:h-[320px]`) container with top-left Growtopia-style portrait, top-right `Story | Summary` segmented toggle + slide counter, and bottom action bar (`← Back`, `Skip`, `Next →` / `Done ✓`).
 - **Touch Controls (`lg:hidden`):** Bottom-left 4-way D-pad (`▲`, `▼`, `◀`, `▶`) and bottom-right interact button (`👊`), safeguarded with `select-none`, `touch-none`, and `[-webkit-touch-callout:none]`.
 - **Route Transitions:** 300ms full-screen `WarpOverlay` flash/fade when entering doors or clicking `Exit`.
 
 ## Icons
 
-Lightweight inline SVGs and retro game glyphs (`▲`, `▼`, `◀`, `▶`, `👊`, `🔊`, `✕`) matching the pixel-art aesthetic. Standardize sizes to `h-4 w-4` for inline/header icons and `h-5 w-5` for primary action buttons.
+Lightweight inline SVGs and retro game glyphs (`▲`, `▼`, `◀`, `▶`, `👊`, `🔊`, `✕`, `☰`) matching the pixel-art aesthetic. Standardize sizes to `h-4 w-4` for inline/header icons and `h-5 w-5` for primary action buttons.
