@@ -18,7 +18,12 @@ export const AVAILABLE_WORLDS: ReadonlyArray<WorldEntry> = [
 	{ id: 'HOME', label: 'HOME', route: '/', descKey: 'worldDescHome' },
 	{ id: 'ABOUT', label: 'ABOUT', route: '/about', descKey: 'worldDescAbout' },
 	{ id: 'PROJECTS', label: 'PROJECTS', route: '/projects', descKey: 'worldDescProjects' },
-	{ id: 'EXPERIENCES', label: 'EXPERIENCES', route: '/experiences', descKey: 'worldDescExperiences' },
+	{
+		id: 'EXPERIENCES',
+		label: 'EXPERIENCES',
+		route: '/experiences',
+		descKey: 'worldDescExperiences'
+	},
 	{ id: 'CONTACT', label: 'CONTACT', route: '/contact', descKey: 'worldDescContact' }
 ];
 
@@ -66,10 +71,7 @@ export function resolveWorldInput(rawInput: string): WorldEntry | null {
 		const maxLen = Math.max(query.length, world.label.length);
 		const similarity = 1 - dist / maxLen;
 
-		const isMatch =
-			similarity >= 0.85 || (world.label.length >= 8 && dist <= 2 && similarity >= 0.8);
-
-		if (isMatch && similarity > bestSimilarity) {
+		if (similarity >= 0.75 && similarity > bestSimilarity) {
 			bestSimilarity = similarity;
 			bestMatch = world;
 		}

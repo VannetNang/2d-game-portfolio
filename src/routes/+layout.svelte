@@ -12,7 +12,7 @@
 
 	untrack(() => {
 		initLang(data.lang);
-		initSound(data.soundEnabled as boolean);
+		initSound(data.soundEnabled);
 	});
 
 	let innerWidth = $state(0);

@@ -12,6 +12,7 @@
 
 	let worldInput = $state('');
 	let errorMessage = $state('');
+	let inputElement: HTMLInputElement | undefined = $state();
 
 	function warpToWorld(world: WorldEntry): void {
 		playNext();
@@ -23,6 +24,13 @@
 		if (errorMessage) {
 			errorMessage = '';
 		}
+	}
+
+	function clearSearch(): void {
+		playNext();
+		worldInput = '';
+		errorMessage = '';
+		inputElement?.focus();
 	}
 
 	function handleSubmit(event: SubmitEvent): void {
@@ -82,23 +90,39 @@
 			</label>
 
 			<div class="flex flex-col sm:flex-row {isMobileLandscape ? 'gap-2' : 'gap-2.5 sm:gap-3'}">
-				<input
-					id="world-search-input"
-					type="text"
-					bind:value={worldInput}
-					oninput={handleInput}
-					placeholder={t('lobbyInputPlaceholder')}
-					autocomplete="off"
-					autocapitalize="characters"
-					spellcheck="false"
-					aria-invalid={errorMessage ? 'true' : undefined}
-					aria-describedby={errorMessage ? 'world-search-error' : undefined}
-					class="box-border min-w-0 flex-1 border-2 bg-surface font-sans font-bold tracking-wider text-primary uppercase shadow-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-muted/60 placeholder:normal-case focus:outline-none {isMobileLandscape
-						? 'h-8.5 rounded-lg px-3 text-xs'
-						: 'h-12 rounded-xl px-4 text-base'} {errorMessage
-						? 'border-state-error focus:border-state-error'
-						: 'border-border-default/60 focus:border-accent-primary'}"
-				/>
+				<div class="relative min-w-0 flex-1">
+					<input
+						bind:this={inputElement}
+						id="world-search-input"
+						type="text"
+						bind:value={worldInput}
+						oninput={handleInput}
+						placeholder={t('lobbyInputPlaceholder')}
+						autocomplete="off"
+						autocapitalize="characters"
+						spellcheck="false"
+						aria-invalid={errorMessage ? 'true' : undefined}
+						aria-describedby={errorMessage ? 'world-search-error' : undefined}
+						class="box-border w-full border-2 bg-surface font-sans font-bold tracking-wider text-primary uppercase shadow-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-muted/60 placeholder:normal-case focus:outline-none {isMobileLandscape
+							? 'h-8.5 rounded-lg pr-8 pl-3 text-xs'
+							: 'h-12 rounded-xl pr-10 pl-4 text-base'} {errorMessage
+							? 'border-state-error focus:border-state-error'
+							: 'border-border-default/60 focus:border-accent-primary'}"
+					/>
+
+					{#if worldInput.length > 0}
+						<button
+							type="button"
+							onclick={clearSearch}
+							aria-label="Clear world search"
+							class="absolute top-1/2 right-1.5 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-canvas/70 hover:text-primary {isMobileLandscape
+								? 'h-6 w-6 text-xs'
+								: 'h-8 w-8 text-sm'}"
+						>
+							✕
+						</button>
+					{/if}
+				</div>
 
 				<button
 					type="submit"
