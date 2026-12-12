@@ -58,14 +58,20 @@ Build the audio engine (`soundEngine.svelte.ts`) wired to `static/audios/` and t
 
 - **Files:** `src/lib/components/OrientationGate.svelte`, `src/lib/components/Topbar.svelte`, `src/routes/+layout.svelte`, `src/lib/stores/i18n.svelte.ts`
 - **Requirements:**
-  1. **Mobile Landscape Orientation Check (`Math.min(innerWidth, innerHeight) < 768`):**
-     - Detect handheld phones via short-side viewport measurement (`shortSide < 768`) rather than `innerWidth` alone, so rotated landscape phones (`844 × 390`) stay classified as mobile rather than tablet.
-     - When `shortSide < 768` and `innerHeight > innerWidth` (portrait orientation), render a Growtopia-styled full-screen overlay prompting the user to rotate their device horizontally (`Rotate your device to landscape` / `画面を横向きにしてください`), automatically dismissing on rotation to landscape.
-     - Tablet and desktop screens (`shortSide >= 768`) bypass the overlay completely.
+  1. **Strict Portrait Content Block & OS-Specific Rotation Guide (`OrientationGate.svelte` + `+layout.svelte`):**
+     - Detect handheld phones via short-side viewport measurement (`Math.min(innerWidth, innerHeight) < 768`) rather than `innerWidth` alone, so rotated landscape phones (`844 × 390`) stay classified as mobile rather than tablet.
+     - In `src/routes/+layout.svelte`, when `isPortraitPhone` (`shortSide < 768 && innerHeight > innerWidth`) is `true`, **block rendering of `<Topbar />` and `<main>` completely** and render `<OrientationGate />` exclusively until the user rotates to landscape (`width > height`).
+     - Detect the visitor's mobile OS (`iOS` vs. `Android` / generic mobile via `navigator.userAgent` and `navigator.maxTouchPoints`) and display bilingual (`EN` / `日本語` with a working language toggle) step-by-step instructions explaining how to unlock rotation and turn the phone horizontally:
+       - **iOS:** Swipe down from the top-right corner to open Control Center → tap the Portrait Orientation Lock icon to turn it off → rotate your phone sideways.
+       - **Android:** Swipe down from the top of your screen to open Quick Settings → enable **Auto-rotate** → rotate your phone sideways.
+     - Tablet and desktop screens (`shortSide >= 768`) bypass the gate completely.
   2. **Landscape Mobile Topbar (`h-14` / `56px` locked even when `innerWidth >= 768` in landscape):**
      - Keep `Topbar.svelte` at `h-14` (`56px`) whenever `shortSide < 768` (even when rotated horizontally to `844 × 390`), scaling up to `h-18` (`72px`) only when `shortSide >= 768`.
-     - Compact mobile landscape sizing (`h-8 w-8` portrait, `w-12` lang pills, `w-24` sound button, `w-18` exit button, `h-8 w-8` hamburger button) so every control fits cleanly in one horizontal row from `480px` to `932px` landscape width with zero overflow.
+     - Compact mobile landscape sizing (`h-8 w-8` portrait, `w-11` lang pills, `w-22` sound button, `w-16` exit button, `h-8 w-8` hamburger button) so every control fits cleanly in one horizontal row from `480px` to `932px` landscape width with zero overflow.
+  3. **Zero-Overflow 2×2 Mobile Landscape Navigation Popover:**
+     - On mobile landscape (`shortSide < 768`), render the hamburger menu popover as a compact **2×2 grid (`grid-cols-2`)** rather than a tall 4-row vertical stack so all 4 navigation links (`About`, `Projects`, `Experiences`, `Contact`) fit cleanly inside `320px` viewport height with zero vertical clipping, zero scrolling, and no cut-off text.
 - **Verify:**
-  - Portrait phone (`375×812` / `390×844` / `320×568`) displays the bilingual rotate-device overlay; rotating to landscape (`812×375` / `844×390` / `568×320`) immediately dismisses the overlay and renders the `56px` Topbar + remaining-height `<main>` cleanly.
+  - Portrait phone (`375×812` / `390×844` / `320×568`) completely hides `<Topbar />` and `<main>`, showing only the bilingual rotate-device screen with OS-specific steps (iOS vs. Android).
+  - Rotating to landscape (`812×375` / `844×390` / `568×320`) immediately mounts the `56px` Topbar + `flex-1` `<main>` cleanly; opening the hamburger menu displays all 4 navigation links in a 2×2 grid with zero clipping or scrolling even at `568×320`.
   - Tablet (`768px–1439px`) and desktop (`>= 1440px`) render the `72px` (`h-18`) Topbar + `flex-1` `<main>` untouched.
   - `npm run check` and `npm run build` pass with zero errors.
