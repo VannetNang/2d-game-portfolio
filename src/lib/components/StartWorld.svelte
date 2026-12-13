@@ -21,6 +21,25 @@
 
 	let player = $state<PlayerState>(createInitialPlayerState(PLAYER_SPAWN.x, PLAYER_SPAWN.y));
 	let activePortal = $state<PortalBox | null>(null);
+	let viewportWidth = $state(0);
+	let viewportHeight = $state(0);
+	let stageWidth = $state(0);
+	let stageHeight = $state(0);
+
+	let maxPanX = $derived(Math.max(0, stageWidth - viewportWidth));
+	let maxPanY = $derived(Math.max(0, stageHeight - viewportHeight));
+
+	let cameraX = $derived.by(() => {
+		if (maxPanX <= 0 || stageWidth <= 0) return 0;
+		const playerStageX = (player.x / WORLD_WIDTH) * stageWidth;
+		return Math.max(0, Math.min(maxPanX, playerStageX - viewportWidth / 2));
+	});
+
+	let cameraY = $derived.by(() => {
+		if (maxPanY <= 0 || stageHeight <= 0) return 0;
+		const playerStageY = (player.y / WORLD_HEIGHT) * stageHeight;
+		return Math.max(0, Math.min(maxPanY, playerStageY - viewportHeight * 0.65));
+	});
 
 	const keyInput: Record<Direction, boolean> = {
 		left: false,
@@ -189,9 +208,22 @@
 
 <svelte:window onkeydown={handleKeyDown} onkeyup={handleKeyUp} onblur={resetInputs} />
 
-<div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-canvas">
-	<!-- 16:9 World Stage Container (Scales 1:1 with world-bg.jpeg) -->
-	<div class="relative aspect-video max-h-full w-full max-w-full select-none">
+<div
+	bind:clientWidth={viewportWidth}
+	bind:clientHeight={viewportHeight}
+	class="relative flex h-full w-full overflow-hidden bg-canvas {maxPanX > 0 || maxPanY > 0
+		? 'items-start justify-start'
+		: 'items-center justify-center'}"
+>
+	<!-- 16:9 World Stage Container (100% on desktop; 80% visible on tablet landscape; ~65% visible on mobile landscape) -->
+	<div
+		bind:clientWidth={stageWidth}
+		bind:clientHeight={stageHeight}
+		style:transform={maxPanX > 0 || maxPanY > 0
+			? `translate3d(${-cameraX}px, ${-cameraY}px, 0)`
+			: undefined}
+		class="relative aspect-video max-h-full w-full max-w-full shrink-0 select-none mobile-landscape:h-auto mobile-landscape:max-h-none mobile-landscape:w-[154%] mobile-landscape:max-w-none tablet-landscape:h-auto tablet-landscape:max-h-none tablet-landscape:w-[125%] tablet-landscape:max-w-none"
+	>
 		<img
 			src="/images/world-bg.jpeg"
 			alt="START Temple World"

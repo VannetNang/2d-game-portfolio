@@ -17,8 +17,7 @@
 
 	let innerWidth = $state(0);
 	let innerHeight = $state(0);
-	let shortSide = $derived(Math.min(innerWidth, innerHeight));
-	let isPortraitPhone = $derived(innerWidth > 0 && shortSide < 768 && innerHeight > innerWidth);
+	let isPortraitPhone = $derived(innerWidth > 0 && innerWidth < 1440 && innerHeight > innerWidth);
 
 	$effect(() => {
 		syncBgm(page.url.pathname);

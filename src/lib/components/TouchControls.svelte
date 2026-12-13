@@ -137,9 +137,16 @@
 				? 'scale-105 animate-pulse border-primary bg-accent-primary text-canvas shadow-[0_0_24px_var(--color-accent-primary)] ring-4 ring-accent-primary/50'
 				: 'border-accent-primary/70 bg-transparent text-accent-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] hover:bg-accent-primary/20'}"
 		>
-			<svg viewBox="0 0 24 24" class="h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true">
-				<path
-					d="M6.5 10.5V7.75a1.75 1.75 0 1 1 3.5 0V9.5h.75V6.75a1.75 1.75 0 1 1 3.5 0V9.5h.75V7.75a1.75 1.75 0 1 1 3.5 0v3.5h.25A1.75 1.75 0 0 1 20.5 13v2.25A5.75 5.75 0 0 1 14.75 21h-4A5.75 5.75 0 0 1 5 15.25V12.5a2 2 0 0 1 1.5-1.94z"
+			<svg viewBox="0 0 24 24" class="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true">
+				<rect
+					x="6.5"
+					y="6.5"
+					width="11"
+					height="11"
+					rx="1.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
 				/>
 			</svg>
 		</button>
