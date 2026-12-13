@@ -7,11 +7,12 @@ Update this file after every meaningful implementation change.
 - Completed — Unit 01: Foundation, Layout Shell & Routing
 - Completed — Unit 02: Persistent Topbar HUD, Audio Engine & Orientation Gate
 - Completed — Unit 03: World Selection Lobby (`/worlds`) & Zero-Shift HUD Polish
-- Ready for — Unit 04: 2D `START` Temple World Map & Hitbox Debug Stage
+- Completed — Unit 04: 2D `START` Temple World Map & Calibrated Hitbox Data
+- Ready for — Unit 05: Player Sprite, Slope-Aware Physics Engine & Controls
 
 ## Current Goal
 
-- Commit `progress-tracker.md`, create branch `feat/unit-04-start-world`, and execute **Unit 04** (`StartWorld.svelte`, `startWorldMap.ts`, `src/routes/+page.svelte` — background map + hitbox debug overlay only; character sprite, physics loop, and touch joysticks deferred to the next unit).
+- Commit Unit 04 (`feat/unit-04-start-world`), merge to main/base branch, and begin **Unit 05** (`platformerPhysics.ts`, Growtopia character sprite, keyboard movement, and mobile touch controls).
 
 ## Completed
 
@@ -33,6 +34,8 @@ Update this file after every meaningful implementation change.
 - **Unit 03 — Increment 3B:** Created `src/lib/utils/worldMatcher.ts` (`AVAILABLE_WORLDS` and `resolveWorldInput` with exact + `>= 75%` Levenshtein fuzzy matching for `query.length >= 3`) and added the 12 bilingual (`en` and `ja`) lobby localization keys to `src/lib/stores/i18n.svelte.ts`; verified with `npm run check`.
 - **Unit 03 — Increment 3C & Lobby/Topbar Polish:** Built `src/routes/worlds/+page.svelte` with full-stage desktop/tablet/mobile-landscape layout, uppercase world search form with inline clear (`✕`) button, pre-reserved zero-shift validation error slot, tappable 5-world grid (`HOME`, `ABOUT`, `PROJECTS`, `EXPERIENCES`, `CONTACT`), and pure CSS `@custom-variant mobile-landscape` scaling (`src/routes/layout.css`) eliminating SSR hydration resize flashes across both `/worlds` and `Topbar.svelte`; added fixed desktop right-container width (`min-[1440px]:w-114` with `justify-end`) in `Topbar.svelte` so center navigation tabs stay locked when `Exit` hides in `/worlds`; verified with `npm run check` and `npm run build`.
 - **Unit 03 Complete.**
+- **Unit 04:** Created `feat/unit-04-start-world` branch, calibrated the `1600 × 900` logical coordinate map (`PLAYER_SPAWN`, `PLATFORMS` with `yEnd` diagonal grass slope support on Floor 3, `LADDERS`, and `PORTALS` supporting both route navigation and 1st-floor `Ground Floor` `targetSpawn` teleportation) in `src/lib/data/startWorldMap.ts`, built `src/lib/components/StartWorld.svelte` (`16:9` `aspect-video` stage with `static/images/world-bg.jpeg`), verified hitbox alignment visually, removed the debug overlay UI for production readiness, and mounted `<StartWorld/>` in `src/routes/+page.svelte`; verified with `npm run check` and `npm run build`.
+- **Unit 04 Complete.**
 
 ## In Progress
 
@@ -40,7 +43,7 @@ Update this file after every meaningful implementation change.
 
 ## Next Up
 
-- **Unit 04 (`feat/unit-04-start-world`):** 2D `START` Temple World Map & Hitbox Debug Stage (`StartWorld.svelte`, `startWorldMap.ts`, `src/routes/+page.svelte` — background image + removable color-coded platform/ladder/portal hitboxes only; no character sprite, physics loop, or touch joysticks yet).
+- **Unit 05 (`feat/unit-05-player-physics`):** 2D Platformer Physics, Character Sprite & Controls (`platformerPhysics.ts` with slope interpolation, ladder climbing, and `route` / `targetSpawn` portal triggers; Growtopia pixel avatar sprite with idle/walk/climb states; keyboard + responsive mobile touch controls; and overlap-triggered portal prompt badge).
 
 ## Open Questions
 
@@ -51,7 +54,7 @@ Update this file after every meaningful implementation change.
 - **Cookie-only SSR state (`voki_lang`, `voki_sfx`):** Both language and sound preferences persist exclusively via HTTP cookies parsed in `hooks.server.ts` and hydrated via `+layout.server.ts` (`initLang` / `initSound`) with zero `localStorage` duplication and zero Frame-1 flicker.
 - **Pure CSS mobile landscape scaling (`@custom-variant mobile-landscape`):** Defined `@custom-variant mobile-landscape (@media (max-width: 767px), (max-height: 767px));` in `src/routes/layout.css` instead of JS `innerWidth`/`innerHeight` state so mobile landscape styles render synchronously on Frame 1 with zero hydration flash.
 - **Fixed-width right Topbar container (`min-[1440px]:w-114 justify-end`):** Keeps center navigation tabs pinned in the exact same position across all routes while allowing `EN | 日本語` and `Sound` controls to slide flush right when `Exit` is hidden in `/worlds`.
-- **Normalized `1600 × 900` world coordinate grid:** `StartWorld.svelte` renders `static/images/world-bg.jpeg` inside an `aspect-video` container and maps hitbox coordinates via percentage CSS so platforms, ladders, and portals align 1:1 across all screen sizes.
+- **Normalized `1600 × 900` world coordinate grid & slope/portal schema:** `StartWorld.svelte` renders `static/images/world-bg.jpeg` inside an `aspect-video` container and maps coordinates via percentage CSS. `PlatformBox` supports optional `yEnd` for smooth linear slope walking (Floor 3 grass hills), and `PortalBox` supports optional `label` (omitted when signs are baked into background art, shown dynamically on overlap for the 1st-floor `Ground Floor` return portal) alongside `route` or intra-map `targetSpawn`.
 - **Skills in `/about`:** Kept skills (Frontend, Backend, Database & Deployment, AI Usage) inside `/about` rather than adding a 6th door or extra Topbar link.
 - **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
 - **Data format:** Using TypeScript (`en.ts` / `ja.ts`) instead of JSON for compile-time type safety on bilingual content.
@@ -60,4 +63,4 @@ Update this file after every meaningful implementation change.
 
 ## Session Notes
 
-- Unit 03 committed and polished; `progress-tracker.md` updated and ready for Antigravity to execute Unit 04 (`feat/unit-04-start-world`).
+- Unit 04 calibrated, debug overlay removed, and verified; ready to commit `feat/unit-04-start-world` and start Unit 05.
