@@ -44,7 +44,7 @@ Update this file after every meaningful implementation change.
 
 ## In Progress
 
-- None.
+- Increment 5D — Landscape Orientation Prompt (`< 1440px`), Mobile Camera Follow & PlayStation-Style Square Action Icon 
 
 ## Next Up
 
