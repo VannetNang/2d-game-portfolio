@@ -23,6 +23,12 @@ const JUMP_VELOCITY = 440;
 const SLOPE_SNAP_TOLERANCE = 12;
 const LADDER_GRAB_MARGIN = 10;
 
+/** Floors above this Y (Floors 2 & 3 sakura ledges) wrap horizontally 0 <-> WORLD_WIDTH */
+const WRAP_FLOOR_MAX_Y = 570;
+/** Lower floors (Ground & 1st Floor) stop against the outer cavern walls */
+const LOWER_FLOOR_MIN_X = 65;
+const LOWER_FLOOR_MAX_X = 1535;
+
 export interface PlayerState {
 	x: number;
 	y: number;
@@ -125,11 +131,14 @@ function findGrabbableLadder(px: number, py: number, direction: 'up' | 'down'): 
 		const ladderBottom = ladder.y + ladder.height;
 
 		if (direction === 'up') {
-			if (py > ladder.y + 4 && py <= ladderBottom + 6) {
+			const upperFloorY = findUpperPlatformOnLadder(ladder);
+			const topBoundary = upperFloorY ?? ladder.y;
+			// Only grab upward if the player's feet are genuinely below the upper floor exit
+			if (py > topBoundary + 6 && py <= ladderBottom + 6) {
 				return ladder;
 			}
 		} else {
-			if (py >= ladder.y - 6 && py < ladderBottom - 4) {
+			if (py >= ladder.y - 6 && py < ladderBottom - 16) {
 				return ladder;
 			}
 		}
@@ -156,10 +165,16 @@ function findUpperPlatformOnLadder(ladder: LadderBox): number | null {
 	return bestY;
 }
 
-function clampPlayerX(px: number): number {
-	const minX = PLAYER_WIDTH / 2;
-	const maxX = WORLD_WIDTH - PLAYER_WIDTH / 2;
-	return Math.max(minX, Math.min(maxX, px));
+function resolveHorizontalX(nextX: number, py: number): number {
+	// Floors 2 & 3 (sakura ledges): wrap smoothly left <-> right across 0 .. WORLD_WIDTH
+	if (py <= WRAP_FLOOR_MAX_Y) {
+		if (nextX < 0) return nextX + WORLD_WIDTH;
+		if (nextX > WORLD_WIDTH) return nextX - WORLD_WIDTH;
+		return nextX;
+	}
+
+	// Ground & 1st Floor: block at the outer cavern walls
+	return Math.max(LOWER_FLOOR_MIN_X, Math.min(LOWER_FLOOR_MAX_X, nextX));
 }
 
 /**
@@ -225,7 +240,7 @@ export function stepPlayerPhysics(
 			// Step off ladder horizontally onto nearby ground or into air
 			onLadder = false;
 			activeLadderId = null;
-			x = clampPlayerX(x + vx * safeDt);
+			x = resolveHorizontalX(x + vx * safeDt, y);
 			const snapY = findSnapSurfaceY(y, x);
 			if (snapY !== null) {
 				y = snapY;
@@ -298,7 +313,7 @@ export function stepPlayerPhysics(
 	// 3. Normal walking, jumping, gravity, and slope snapping
 	const prevX = x;
 	const prevY = y;
-	x = clampPlayerX(prevX + vx * safeDt);
+	x = resolveHorizontalX(prevX + vx * safeDt, prevY);
 
 	if (grounded && input.jumpPressed) {
 		vy = -JUMP_VELOCITY;
