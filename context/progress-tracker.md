@@ -8,11 +8,12 @@ Update this file after every meaningful implementation change.
 - Completed — Unit 02: Persistent Topbar HUD, Audio Engine & Orientation Gate
 - Completed — Unit 03: World Selection Lobby (`/worlds`) & Zero-Shift HUD Polish
 - Completed — Unit 04: 2D `START` Temple World Map & Calibrated Hitbox Data
-- Ready for — Unit 05: Player Sprite, Slope-Aware Physics Engine & Controls
+- Completed — Unit 05: Player Sprite, Slope-Aware Physics Engine & Controls
+- Ready for — Unit 06: RPG Dialogue & Portfolio Content Worlds (`/about`, `/projects`, `/experiences`, `/contact`)
 
 ## Current Goal
 
-- Commit Unit 04 (`feat/unit-04-start-world`), merge to main/base branch, and begin **Unit 05** (`platformerPhysics.ts`, Growtopia character sprite, keyboard movement, and mobile touch controls).
+- Await confirmation to begin **Unit 06** (or optional mobile camera panning / landscape follow-up).
 
 ## Completed
 
@@ -36,6 +37,10 @@ Update this file after every meaningful implementation change.
 - **Unit 03 Complete.**
 - **Unit 04:** Created `feat/unit-04-start-world` branch, calibrated the `1600 × 900` logical coordinate map (`PLAYER_SPAWN`, `PLATFORMS` with `yEnd` diagonal grass slope support on Floor 3, `LADDERS`, and `PORTALS` supporting both route navigation and 1st-floor `Ground Floor` `targetSpawn` teleportation) in `src/lib/data/startWorldMap.ts`, built `src/lib/components/StartWorld.svelte` (`16:9` `aspect-video` stage with `static/images/world-bg.jpeg`), verified hitbox alignment visually, removed the debug overlay UI for production readiness, and mounted `<StartWorld/>` in `src/routes/+page.svelte`; verified with `npm run check` and `npm run build`.
 - **Unit 04 Complete.**
+- **Unit 05 — Increment 5A:** Created `feat/unit-05-player-controls` branch, added `@custom-variant touch-device` to `src/routes/layout.css`, and built `src/lib/components/TouchControls.svelte` (3×3 directional D-pad + blue action/interact button).
+- **Unit 05 — Increment 5B:** Created `src/lib/components/PlayerCharacter.svelte` (`36 × 54` layered SVG developer avatar with typed `CharacterLoadout` groups: `hair`, `head`, `shirt`, `trousers`, `shoes`, and `heldItem` MacBook carried/holstered) anchored at `PLAYER_SPAWN` (`{ x: 800, y: 840 }`).
+- **Unit 05 — Increment 5C:** Created `src/lib/utils/platformerPhysics.ts` (slope `yEnd` interpolation with downward slope snapping, ladder climbing through `oneway` platforms, low-gravity jump/hop, and `PORTALS` AABB overlap detection), and wired the `requestAnimationFrame` delta-time loop (`dt <= 0.05s`), keyboard + touch inputs, desktop `[Enter]` prompt badges & clickable doorways, and `route`/`targetSpawn` portal triggers in `src/lib/components/StartWorld.svelte`; verified with `npm run check` and `npm run build`.
+- **Unit 05 Complete.**
 
 ## In Progress
 
@@ -43,7 +48,7 @@ Update this file after every meaningful implementation change.
 
 ## Next Up
 
-- **Unit 05 (`feat/unit-05-player-physics`):** 2D Platformer Physics, Character Sprite & Controls (`platformerPhysics.ts` with slope interpolation, ladder climbing, and `route` / `targetSpawn` portal triggers; Growtopia pixel avatar sprite with idle/walk/climb states; keyboard + responsive mobile touch controls; and overlap-triggered portal prompt badge).
+- **Unit 06:** Portfolio Content Worlds (`/about`, `/projects`, `/experiences`, `/contact`) & RPG Dialogue Modal (`InfoWorldDialog.svelte`).
 
 ## Open Questions
 

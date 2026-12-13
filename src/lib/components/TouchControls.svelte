@@ -1,5 +1,5 @@
 <script lang="ts">
-	export type Direction = 'up' | 'down' | 'left' | 'right';
+	import type { Direction } from '#lib/data/character/types.ts';
 
 	interface Props {
 		onDirectionChange: (dir: Direction, pressed: boolean) => void;

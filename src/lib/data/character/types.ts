@@ -1,4 +1,5 @@
 export type CharacterAnimState = 'idle' | 'walk' | 'climb' | 'jump';
+export type Direction = 'up' | 'down' | 'left' | 'right';
 export type CharacterFacing = 'left' | 'right';
 
 export interface PixelRect {

@@ -1,8 +1,193 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import PlayerCharacter from '#lib/components/PlayerCharacter.svelte';
 	import TouchControls from '#lib/components/TouchControls.svelte';
-	import { PLAYER_SPAWN } from '#lib/data/startWorldMap.ts';
+	import type { Direction } from '#lib/data/character/types.ts';
+	import {
+		PLAYER_SPAWN,
+		PORTALS,
+		WORLD_HEIGHT,
+		WORLD_WIDTH,
+		type PortalBox
+	} from '#lib/data/startWorldMap.ts';
+	import {
+		createInitialPlayerState,
+		detectActivePortal,
+		stepPlayerPhysics,
+		type PlayerState
+	} from '#lib/utils/platformerPhysics.ts';
+	import { playExit, playNext } from '#lib/utils/soundEngine.svelte.ts';
+
+	let player = $state<PlayerState>(createInitialPlayerState(PLAYER_SPAWN.x, PLAYER_SPAWN.y));
+	let activePortal = $state<PortalBox | null>(null);
+
+	const keyInput: Record<Direction, boolean> = {
+		left: false,
+		right: false,
+		up: false,
+		down: false
+	};
+
+	const touchInput: Record<Direction, boolean> = {
+		left: false,
+		right: false,
+		up: false,
+		down: false
+	};
+
+	let jumpQueued = false;
+
+	function pctX(px: number): string {
+		return `${(px / WORLD_WIDTH) * 100}%`;
+	}
+
+	function pctY(py: number): string {
+		return `${(py / WORLD_HEIGHT) * 100}%`;
+	}
+
+	function triggerPortal(portal: PortalBox): void {
+		if (portal.targetSpawn) {
+			playNext();
+			player = createInitialPlayerState(portal.targetSpawn.x, portal.targetSpawn.y);
+			activePortal = detectActivePortal(player.x, player.y);
+			return;
+		}
+
+		if (portal.route) {
+			if (portal.route === '/worlds') {
+				playExit();
+			} else {
+				playNext();
+			}
+			void goto(resolve(portal.route));
+		}
+	}
+
+	function handleDirectionChange(dir: Direction, pressed: boolean): void {
+		touchInput[dir] = pressed;
+	}
+
+	function handleTouchAction(): void {
+		if (activePortal) {
+			triggerPortal(activePortal);
+			return;
+		}
+		jumpQueued = true;
+	}
+
+	function handleKeyDown(event: KeyboardEvent): void {
+		if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+		const target = event.target as HTMLElement | null;
+		if (
+			target &&
+			(target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+		) {
+			return;
+		}
+
+		switch (event.code) {
+			case 'KeyA':
+			case 'ArrowLeft':
+				event.preventDefault();
+				keyInput.left = true;
+				break;
+			case 'KeyD':
+			case 'ArrowRight':
+				event.preventDefault();
+				keyInput.right = true;
+				break;
+			case 'KeyW':
+			case 'ArrowUp':
+				event.preventDefault();
+				keyInput.up = true;
+				break;
+			case 'KeyS':
+			case 'ArrowDown':
+				event.preventDefault();
+				keyInput.down = true;
+				break;
+			case 'Space':
+				event.preventDefault();
+				if (!event.repeat) {
+					jumpQueued = true;
+				}
+				break;
+			case 'Enter':
+				if (activePortal && !event.repeat) {
+					event.preventDefault();
+					triggerPortal(activePortal);
+				}
+				break;
+		}
+	}
+
+	function handleKeyUp(event: KeyboardEvent): void {
+		switch (event.code) {
+			case 'KeyA':
+			case 'ArrowLeft':
+				keyInput.left = false;
+				break;
+			case 'KeyD':
+			case 'ArrowRight':
+				keyInput.right = false;
+				break;
+			case 'KeyW':
+			case 'ArrowUp':
+				keyInput.up = false;
+				break;
+			case 'KeyS':
+			case 'ArrowDown':
+				keyInput.down = false;
+				break;
+		}
+	}
+
+	function resetInputs(): void {
+		keyInput.left = false;
+		keyInput.right = false;
+		keyInput.up = false;
+		keyInput.down = false;
+		touchInput.left = false;
+		touchInput.right = false;
+		touchInput.up = false;
+		touchInput.down = false;
+		jumpQueued = false;
+	}
+
+	$effect(() => {
+		let frameId = 0;
+		let lastTime = performance.now();
+
+		const tick = (now: number) => {
+			const dt = Math.min((now - lastTime) / 1000, 0.05);
+			lastTime = now;
+
+			const input = {
+				left: keyInput.left || touchInput.left,
+				right: keyInput.right || touchInput.right,
+				up: keyInput.up || touchInput.up,
+				down: keyInput.down || touchInput.down,
+				jumpPressed: jumpQueued
+			};
+			jumpQueued = false;
+
+			player = stepPlayerPhysics(player, input, dt);
+			activePortal = detectActivePortal(player.x, player.y);
+
+			frameId = requestAnimationFrame(tick);
+		};
+
+		frameId = requestAnimationFrame(tick);
+
+		return () => {
+			cancelAnimationFrame(frameId);
+		};
+	});
 </script>
+
+<svelte:window onkeydown={handleKeyDown} onkeyup={handleKeyUp} onblur={resetInputs} />
 
 <div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-canvas">
 	<!-- 16:9 World Stage Container (Scales 1:1 with world-bg.jpeg) -->
@@ -14,8 +199,56 @@
 			class="h-full w-full object-fill"
 		/>
 
-		<PlayerCharacter x={PLAYER_SPAWN.x} y={PLAYER_SPAWN.y} />
+		<!-- Clickable Doorway Triggers (Desktop) -->
+		{#each PORTALS as portal (portal.id)}
+			<button
+				type="button"
+				onclick={() => triggerPortal(portal)}
+				aria-label={portal.label ? `Enter ${portal.label}` : `Enter ${portal.id}`}
+				style:left={pctX(portal.x)}
+				style:top={pctY(portal.y)}
+				style:width={pctX(portal.width)}
+				style:height={pctY(portal.height)}
+				class="absolute z-10 cursor-pointer rounded-t-2xl transition-colors hover:bg-accent-primary/15 focus:outline-none touch-device:pointer-events-none"
+			></button>
+		{/each}
+
+		<!-- Desktop Floating Prompt Above Overlapped Portal -->
+		{#if activePortal}
+			<div
+				style:left={pctX(activePortal.x + activePortal.width / 2)}
+				style:top={pctY(activePortal.y)}
+				class="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full pb-2 touch-device:hidden"
+			>
+				<div
+					class="flex items-center gap-1.5 rounded-lg border border-accent-primary bg-canvas/95 px-2.5 py-1 text-xs font-bold whitespace-nowrap text-primary shadow-md"
+				>
+					<span
+						class="rounded border border-accent-gold/70 bg-surface px-1.5 py-0.5 font-mono text-[11px] text-accent-gold"
+					>
+						Enter
+					</span>
+					{#if activePortal.label}
+						<span class="text-accent-primary">{activePortal.label}</span>
+					{/if}
+				</div>
+			</div>
+		{/if}
+
+		<!-- 2D Developer Character -->
+		<PlayerCharacter
+			x={player.x}
+			y={player.y}
+			facing={player.facing}
+			animState={player.animState}
+			walkPhase={player.walkPhase}
+		/>
 	</div>
 
-	<TouchControls onDirectionChange={() => {}} onAction={() => {}} />
+	<TouchControls
+		onDirectionChange={handleDirectionChange}
+		onAction={handleTouchAction}
+		canInteract={activePortal !== null}
+		interactLabel={activePortal?.label ?? 'Enter'}
+	/>
 </div>
