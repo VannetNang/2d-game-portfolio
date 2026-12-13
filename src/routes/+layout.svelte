@@ -30,6 +30,16 @@
 	<link rel="icon" />
 </svelte:head>
 
+<!-- Shown immediately on first paint whenever viewport < 1440px and in portrait -->
+<div class="hidden portrait-gate:block">
+	<OrientationGate />
+</div>
+
+<!-- Hidden immediately on first paint whenever viewport < 1440px and in portrait -->
+<div class="contents portrait-gate:hidden">
+	{@render children()}
+</div>
+
 {#if isPortraitPhone}
 	<div class="h-dvh w-full overflow-hidden bg-canvas text-primary">
 		<OrientationGate />

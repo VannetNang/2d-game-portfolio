@@ -245,24 +245,21 @@
 			></button>
 		{/each}
 
-		<!-- Desktop Floating Prompt Above Overlapped Portal -->
+		<!-- Desktop Wooden Plaque Prompt Above Character's Top-Right Head -->
 		{#if activePortal}
 			<div
-				style:left={pctX(activePortal.x + activePortal.width / 2)}
-				style:top={pctY(activePortal.y)}
-				class="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full pb-2 touch-device:hidden"
+				style:left={pctX(player.x + 18)}
+				style:top={pctY(player.y - 68)}
+				class="pointer-events-none absolute z-30 -translate-y-full touch-device:hidden"
 			>
 				<div
-					class="flex items-center gap-1.5 rounded-lg border border-accent-primary bg-canvas/95 px-2.5 py-1 text-xs font-bold whitespace-nowrap text-primary shadow-md"
+					class="flex items-center gap-1.5 rounded-[5px] border-2 border-[#281508] bg-linear-to-b from-[#7C4B25] via-[#663B1B] to-[#4E2B12] px-2 text-[11px] font-extrabold tracking-wide whitespace-nowrap text-[#F4E3AA] shadow-[0_3px_0_#1D0E04,inset_0_1px_0_#A86B3B] ring-1 ring-[#8F592E]/60 ring-inset"
 				>
 					<span
-						class="rounded border border-accent-gold/70 bg-surface px-1.5 py-0.5 font-mono text-[11px] text-accent-gold"
+						class="rounded-[3px] font-mono text-base font-bold text-[#FFE599] uppercase shadow-[inset_0_1px_0_#7D4B24]"
 					>
-						Enter
+						{activePortal.label ?? 'ENTER'}
 					</span>
-					{#if activePortal.label}
-						<span class="text-accent-primary">{activePortal.label}</span>
-					{/if}
 				</div>
 			</div>
 		{/if}
