@@ -30,7 +30,7 @@ body {
 	font-family: var(--font-sans);
 }
 
-@custom-variant mobile-landscape (@media (orientation: landscape) and (max-height: 500px));
+@custom-variant mobile-landscape (@media (orientation: landscape) and (max-height: 500px) and (max-width: 960px));
 @custom-variant tablet-landscape (@media (orientation: landscape) and (min-height: 501px) and (max-width: 1439px));
 @custom-variant touch-device (@media (max-width: 1439px) or (pointer: coarse));
 @custom-variant portrait-gate (@media (orientation: portrait) and (max-width: 1439px));

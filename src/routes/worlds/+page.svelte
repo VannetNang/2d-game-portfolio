@@ -8,25 +8,26 @@
 	let isJapanese = $derived(i18n.lang === 'ja');
 
 	let worldInput = $state('');
-	let errorMessage = $state('');
+	let hasError = $state(false);
+	let errorMessage = $derived(hasError ? t('lobbyErrorInvalid') : '');
 	let inputElement: HTMLInputElement | undefined = $state();
 
 	function warpToWorld(world: WorldEntry): void {
 		playNext();
-		errorMessage = '';
+		hasError = false;
 		void goto(resolve(world.route));
 	}
 
 	function handleInput(): void {
-		if (errorMessage) {
-			errorMessage = '';
+		if (hasError) {
+			hasError = false;
 		}
 	}
 
 	function clearSearch(): void {
 		playNext();
 		worldInput = '';
-		errorMessage = '';
+		hasError = false;
 		inputElement?.focus();
 	}
 
@@ -35,7 +36,7 @@
 
 		const matched = resolveWorldInput(worldInput);
 		if (!matched) {
-			errorMessage = t('lobbyErrorInvalid');
+			hasError = true;
 			return;
 		}
 
@@ -94,7 +95,7 @@
 						spellcheck="false"
 						aria-invalid={errorMessage ? 'true' : undefined}
 						aria-describedby={errorMessage ? 'world-search-error' : undefined}
-						class="box-border h-12 w-full rounded-xl border-2 bg-surface pr-10 pl-4 font-sans text-base font-bold tracking-wider text-primary uppercase shadow-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-muted/60 placeholder:normal-case focus:outline-none mobile-landscape:h-8.5 mobile-landscape:rounded-lg mobile-landscape:pr-8 mobile-landscape:pl-3 mobile-landscape:text-xs {errorMessage
+						class="box-border h-12 w-full rounded-xl border-2 bg-surface pr-10 pl-4 font-sans text-base font-bold tracking-wider text-primary uppercase shadow-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-muted/60 placeholder:normal-case focus:outline-none mobile-landscape:h-8.5 mobile-landscape:rounded-lg mobile-landscape:pr-8 mobile-landscape:pl-3 {errorMessage
 							? 'border-state-error focus:border-state-error'
 							: 'border-border-default/60 focus:border-accent-primary'}"
 					/>

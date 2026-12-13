@@ -208,25 +208,37 @@
 
 <svelte:window onkeydown={handleKeyDown} onkeyup={handleKeyUp} onblur={resetInputs} />
 
+<svelte:head>
+	<link rel="preload" as="image" href="/images/world-bg.jpeg" fetchpriority="high" />
+</svelte:head>
+
 <div
 	bind:clientWidth={viewportWidth}
 	bind:clientHeight={viewportHeight}
-	class="relative flex h-full w-full overflow-hidden bg-canvas {maxPanX > 0 || maxPanY > 0
-		? 'items-start justify-start'
-		: 'items-center justify-center'}"
+	class="relative flex h-full w-full items-center justify-center overflow-hidden bg-canvas {stageWidth >
+		0 && stageHeight > 0
+		? 'mobile-landscape:items-start mobile-landscape:justify-start tablet-landscape:items-start tablet-landscape:justify-start'
+		: 'mobile-landscape:items-end mobile-landscape:justify-start tablet-landscape:items-end tablet-landscape:justify-start'}"
 >
 	<!-- 16:9 World Stage Container (100% on desktop; 80% visible on tablet landscape; ~65% visible on mobile landscape) -->
 	<div
 		bind:clientWidth={stageWidth}
 		bind:clientHeight={stageHeight}
-		style:transform={maxPanX > 0 || maxPanY > 0
+		style:transform={stageWidth > 0 && stageHeight > 0 && (maxPanX > 0 || maxPanY > 0)
 			? `translate3d(${-cameraX}px, ${-cameraY}px, 0)`
 			: undefined}
-		class="relative aspect-video max-h-full w-full max-w-full shrink-0 select-none mobile-landscape:h-auto mobile-landscape:max-h-none mobile-landscape:w-[154%] mobile-landscape:max-w-none tablet-landscape:h-auto tablet-landscape:max-h-none tablet-landscape:w-[125%] tablet-landscape:max-w-none"
+		class="relative aspect-video max-h-full w-full max-w-full shrink-0 select-none mobile-landscape:h-auto mobile-landscape:max-h-none mobile-landscape:w-[154%] mobile-landscape:max-w-none tablet-landscape:h-auto tablet-landscape:max-h-none tablet-landscape:w-[125%] tablet-landscape:max-w-none {stageWidth ===
+			0 || stageHeight === 0
+			? 'mobile-landscape:translate-x-[-17.53%] tablet-landscape:translate-x-[-10%]'
+			: ''}"
 	>
 		<img
 			src="/images/world-bg.jpeg"
 			alt="START Temple World"
+			width={WORLD_WIDTH}
+			height={WORLD_HEIGHT}
+			decoding="sync"
+			fetchpriority="high"
 			draggable="false"
 			class="h-full w-full object-fill"
 		/>
