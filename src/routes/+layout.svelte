@@ -15,32 +15,25 @@
 		initSound(data.soundEnabled);
 	});
 
-	let innerWidth = $state(0);
-	let innerHeight = $state(0);
-	let shortSide = $derived(Math.min(innerWidth, innerHeight));
-	let isPortraitPhone = $derived(innerWidth > 0 && shortSide < 768 && innerHeight > innerWidth);
-
 	$effect(() => {
 		syncBgm(page.url.pathname);
 	});
 </script>
 
-<svelte:window bind:innerWidth bind:innerHeight />
-
 <svelte:head>
 	<link rel="icon" />
 </svelte:head>
 
-{#if isPortraitPhone}
-	<div class="h-dvh w-full overflow-hidden bg-canvas text-primary">
-		<OrientationGate />
-	</div>
-{:else}
-	<div class="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-primary">
-		<Topbar />
+<!-- Shown immediately on first paint whenever viewport < 1440px and in portrait -->
+<div class="hidden h-dvh w-full overflow-hidden bg-canvas text-primary portrait-gate:block">
+	<OrientationGate />
+</div>
 
-		<main class="relative min-h-0 w-full flex-1 overflow-hidden">
-			{@render children()}
-		</main>
-	</div>
-{/if}
+<!-- Hidden immediately on first paint whenever viewport < 1440px and in portrait -->
+<div class="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-primary portrait-gate:hidden">
+	<Topbar initialOpen={data.topbarOpen} />
+
+	<main class="relative min-h-0 w-full flex-1 overflow-hidden">
+		{@render children()}
+	</main>
+</div>

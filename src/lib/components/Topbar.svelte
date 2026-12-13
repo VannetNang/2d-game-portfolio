@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
+	import TopbarEyeToggle from '#lib/components/TopbarEyeToggle.svelte';
 	import { i18n, t, toggleLang, type TranslationKey } from '#lib/stores/i18n.svelte.ts';
 	import {
 		getSoundEnabled,
@@ -9,8 +11,15 @@
 		playNext,
 		toggleSound
 	} from '#lib/utils/soundEngine.svelte.ts';
+	import { writeTopbarOpenCookie } from '#lib/utils/topbarCookie.ts';
 
 	type NavRoute = '/about' | '/projects' | '/experiences' | '/contact';
+
+	interface Props {
+		initialOpen?: boolean;
+	}
+
+	let { initialOpen = true }: Props = $props();
 
 	const navLinks: ReadonlyArray<{ href: NavRoute; key: TranslationKey }> = [
 		{ href: '/about', key: 'about' },
@@ -19,10 +28,20 @@
 		{ href: '/contact', key: 'contact' }
 	];
 
+	let topbarOpen = $state(untrack(() => initialOpen));
 	let menuOpen = $state(false);
 	let soundOn = $derived(getSoundEnabled());
 	let isJapanese = $derived(i18n.lang === 'ja');
 	let isLobby = $derived(page.url.pathname === '/worlds');
+
+	function handleToggleTopbar(): void {
+		topbarOpen = !topbarOpen;
+		writeTopbarOpenCookie(topbarOpen);
+		if (!topbarOpen) {
+			menuOpen = false;
+		}
+		playNext();
+	}
 
 	function handleToggleLang(targetLang: 'en' | 'ja'): void {
 		if (i18n.lang === targetLang) return;
@@ -54,10 +73,15 @@
 
 <svelte:window onkeydown={handleMenuKeydown} />
 
+<!-- Floating Closed-Eye Pill when Topbar is collapsed on Mobile / Tablet -->
+{#if !topbarOpen}
+	<TopbarEyeToggle open={false} variant="floating" ontoggle={handleToggleTopbar} />
+{/if}
+
 <header
-	class="relative z-40 flex h-18 w-full shrink-0 items-center justify-between border-b-2 border-border-default/30 bg-surface px-4 sm:px-6 lg:px-8 mobile-landscape:h-14 mobile-landscape:px-3 {isJapanese
-		? 'font-jp'
-		: ''}"
+	class="fixed inset-x-0 top-0 z-50 h-18 w-full shrink-0 items-center justify-between border-b-2 border-border-default/30 bg-surface/95 px-4 shadow-lg backdrop-blur-xs min-[1440px]:relative min-[1440px]:inset-auto min-[1440px]:z-40 min-[1440px]:bg-surface min-[1440px]:shadow-none sm:px-6 lg:px-8 mobile-landscape:h-14 mobile-landscape:px-3 {topbarOpen
+		? 'flex'
+		: 'hidden min-[1440px]:flex'} {isJapanese ? 'font-jp' : ''}"
 >
 	<!-- Left: Static Identity Block (Non-Clickable, No Sound) -->
 	<div class="flex shrink-0 items-center select-none">
@@ -174,6 +198,9 @@
 				<span class="leading-none font-bold">☰</span>
 			{/if}
 		</button>
+
+		<!-- Open-Eye Toggle (< 1440px -> tap to collapse Topbar back down) -->
+		<TopbarEyeToggle open={true} variant="inline" ontoggle={handleToggleTopbar} />
 	</div>
 
 	<!-- Compact Navigation Popover (< 1440px or mobile-landscape) -->

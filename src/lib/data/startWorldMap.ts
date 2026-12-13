@@ -38,16 +38,16 @@ export const PLAYER_SPAWN = {
 };
 
 export const PLATFORMS: ReadonlyArray<PlatformBox> = [
-	// Ground Floor
-	{ id: 'floor-ground', type: 'solid', x: 0, y: 840, width: 1600, height: 56 },
+	// Ground Floor (bounded inside left & right cavern crystal walls: 55 .. 1545)
+	{ id: 'floor-ground', type: 'solid', x: 55, y: 840, width: 1490, height: 56 },
 
-	// 1st Floor
+	// 1st Floor (bounded inside left & right cavern walls: 55 .. 1545)
 	{ id: 'lvl1-main', type: 'oneway', x: 55, y: 645, width: 1490, height: 18 },
 
-	// 2nd Floor
+	// 2nd Floor (spans full 0 .. 1600 for left <-> right screen wrap at sakura trees)
 	{ id: 'lvl2-main', type: 'oneway', x: 0, y: 491, width: 1600, height: 14 },
 
-	// 3rd Floor
+	// 3rd Floor (spans full 0 .. 1600 for left <-> right screen wrap at sakura ledges)
 	{ id: 'lvl3-cliff-left', type: 'oneway', x: 0, y: 318, width: 66, height: 16 },
 	{ id: 'lvl3-slope-left', type: 'oneway', x: 66, y: 318, yEnd: 338, width: 38, height: 16 },
 	{ id: 'lvl3-main', type: 'oneway', x: 105, y: 337, width: 1388, height: 16 },

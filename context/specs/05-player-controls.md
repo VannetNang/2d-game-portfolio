@@ -51,6 +51,15 @@ Build Unit 05 in three visual-first increments so each layer can be verified on 
     - If `portal.targetSpawn` is defined (`portal-lvl1-ground-floor`): play `playNext()` and teleport the player to `{ x: 800, y: 840 }` at the Ground Floor white door.
     - If `portal.route` is defined: play `playExit()` (for `/worlds`) or `playNext()` (for `/about`, `/projects`, `/experiences`, `/contact`) and navigate via `goto(resolve(portal.route))`.
 
+### Increment 5D — Landscape Orientation Prompt (`< 1440px`), Mobile Camera Follow & PlayStation-Style Square Action Icon
+
+- **PlayStation-Style Square (`□`) Action Button Icon (`TouchControls.svelte`):** Replace the fist/punch SVG icon on the right action button with a crisp PlayStation-inspired geometric **Square (`□`)** stroke icon so players intuitively recognize it as a clean universal action/confirm/jump button.
+- **Landscape Orientation Overlay (`< 1440px` in Portrait):** Display a clean, theme-matched full-screen rotate-device overlay whenever `@media (max-width: 1439px) and (orientation: portrait)` matches, instructing mobile and tablet/iPad users to rotate their device horizontally to landscape mode for the intended side-scrolling experience.
+- **Mobile Landscape Camera Zoom & Horizontal Follow (`StartWorld.svelte`):**
+  - On mobile landscape viewports (`mobile-landscape:`), scale the `16:9` stage to fill `100%` of the available viewport height (`h-full aspect-video`, naturally displaying ~75–80% of the map width so the explorer character, ladders, and doorways appear closer and easier to read).
+  - Smoothly pan the stage container horizontally via `transform: translate3d(-cameraX, 0, 0)` centered on `player.x` and clamped between `0` and `stageWidth - viewportWidth` as the player walks left or right.
+  - On tablet landscape (`768px–1439px`) and desktop (`>= 1440px`) where `stageWidth <= viewportWidth`, keep `cameraX = 0` so 100% of the temple map remains visible at once.
+
 ---
 
 ## 2. Files to Create / Update
