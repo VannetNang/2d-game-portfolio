@@ -31,5 +31,5 @@ body {
 }
 
 @custom-variant mobile-landscape (@media (orientation: landscape) and (max-height: 767px));
-@custom-variant touch-device (@media (max-width: 1024px), (pointer: coarse));
+@custom-variant touch-device (@media (max-width: 1439px), (pointer: coarse));
 	
