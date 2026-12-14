@@ -3,7 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import NpcPortrait from '#lib/components/NpcPortrait.svelte';
-	import { DIALOG_CHROME, type DialogViewMode } from '#lib/data/aboutData.ts';
+	import { DIALOG_CHROME } from '#lib/data/aboutData.ts';
 	import { i18n } from '#lib/stores/i18n.svelte.ts';
 	import { playExit, playNext } from '#lib/utils/soundEngine.svelte.ts';
 
@@ -11,12 +11,9 @@
 		worldLabel: string;
 		narratorLines: ReadonlyArray<string>;
 		pageTitles?: ReadonlyArray<string>;
-		summaryTitle?: string;
-		summaryNarratorLine?: string;
 		advanceTick?: number;
 		totalPages: number;
 		currentPage?: number;
-		viewMode?: DialogViewMode;
 		showModeToggle?: boolean;
 		children?: Snippet;
 	}
@@ -25,12 +22,9 @@
 		worldLabel,
 		narratorLines,
 		pageTitles = [],
-		summaryTitle = 'SUMMARY',
-		summaryNarratorLine = '',
 		advanceTick = 0,
 		totalPages,
 		currentPage = $bindable(1),
-		viewMode = $bindable<DialogViewMode>('story'),
 		showModeToggle = false,
 		children
 	}: Props = $props();
@@ -39,18 +33,9 @@
 
 	let isJapanese = $derived(i18n.lang === 'ja');
 	let chrome = $derived(DIALOG_CHROME[i18n.lang]);
-	let isSummaryMode = $derived(showModeToggle && viewMode === 'summary');
-	let activeLine = $derived(
-		isSummaryMode && summaryNarratorLine
-			? summaryNarratorLine
-			: (narratorLines[currentPage - 1] ?? '')
-	);
-	let activeBoardTitle = $derived(
-		isSummaryMode ? summaryTitle : (pageTitles[currentPage - 1] ?? worldLabel)
-	);
+	let activeLine = $derived(narratorLines[currentPage - 1] ?? '');
+	let activeBoardTitle = $derived(pageTitles[currentPage - 1] ?? worldLabel);
 
-	// Split into words (with trailing spaces) for word-by-word typing;
-	// for Japanese (which rarely uses spaces), split on spaces/punctuation.
 	let wordTokens = $derived.by(() => {
 		if (!activeLine) return [];
 		if (/\s/.test(activeLine) && !isJapanese) {
@@ -61,24 +46,33 @@
 
 	let visibleWordCount = $state(0);
 	let isTyping = $state(false);
+	let skipTypingOnce = false;
 	let lastHandledTick = 0;
 
 	$effect(() => {
 		const totalWords = wordTokens.length;
-		visibleWordCount = 0;
 
 		if (totalWords === 0) {
+			visibleWordCount = 0;
+			isTyping = false;
+			skipTypingOnce = false;
+			return;
+		}
+
+		if (skipTypingOnce) {
+			skipTypingOnce = false;
+			visibleWordCount = totalWords;
 			isTyping = false;
 			return;
 		}
 
-		isTyping = true;
 		visibleWordCount = 1;
 		if (totalWords === 1) {
 			isTyping = false;
 			return;
 		}
 
+		isTyping = true;
 		const timer = setInterval(() => {
 			visibleWordCount += 1;
 			if (visibleWordCount >= totalWords) {
@@ -105,7 +99,7 @@
 			return;
 		}
 
-		if (!isFinalPage && !isSummaryMode) {
+		if (!isFinalPage) {
 			playNext();
 			currentPage += 1;
 		}
@@ -134,7 +128,7 @@
 		}
 
 		if (event.key === 'ArrowLeft') {
-			if (!isFirstPage && !isSummaryMode) {
+			if (!isFirstPage) {
 				event.preventDefault();
 				handleBack();
 			}
@@ -142,7 +136,7 @@
 		}
 
 		if (event.key === 'ArrowRight') {
-			if (!isFinalPage && !isSummaryMode) {
+			if (!isFinalPage) {
 				event.preventDefault();
 				stepForward();
 			}
@@ -158,27 +152,22 @@
 		}
 	}
 
-	function setMode(mode: DialogViewMode): void {
-		if (viewMode === mode) return;
+	function goToPage(page: number, skipTyping = true): void {
+		if (page < 1 || page > totalPages || page === currentPage) return;
 		playNext();
-		viewMode = mode;
-	}
-
-	function goToPage(page: number): void {
-		if (isSummaryMode || page === currentPage || page < 1 || page > totalPages) return;
-		playNext();
+		skipTypingOnce = skipTyping;
 		currentPage = page;
 	}
 
 	function handleBack(): void {
 		if (isFirstPage) return;
 		playNext();
+		skipTypingOnce = true;
 		currentPage -= 1;
 	}
 
 	function handleRestart(): void {
 		playNext();
-		viewMode = 'story';
 		currentPage = 1;
 	}
 
@@ -209,7 +198,7 @@
 			</span>
 		</div>
 
-		<!-- Floating Top-Right Timber Mode Toggle ("Story | Summary") -->
+		<!-- Floating Top-Right Timber Mode Toggle ("Story | Summary" -> jumps directly to page 1 or final page) -->
 		{#if showModeToggle}
 			<div
 				class="absolute -top-4.5 right-4 flex items-center rounded-lg border-2 border-[#C8964E] bg-[#3B2415] p-0.5 shadow-md mobile-landscape:-top-3.5"
@@ -219,10 +208,9 @@
 				<button
 					type="button"
 					role="tab"
-					aria-selected={viewMode === 'story'}
-					onclick={() => setMode('story')}
-					class="min-w-20 cursor-pointer rounded-md px-3 py-0.5 text-center text-xs font-bold whitespace-nowrap transition-colors sm:min-w-24 sm:text-sm mobile-landscape:min-w-16 mobile-landscape:px-2 mobile-landscape:text-[11px] {viewMode ===
-					'story'
+					aria-selected={!isFinalPage}
+					onclick={() => goToPage(1, false)}
+					class="min-w-20 cursor-pointer rounded-md px-3 py-0.5 text-center text-xs font-bold whitespace-nowrap transition-colors sm:min-w-24 sm:text-sm mobile-landscape:min-w-16 mobile-landscape:px-2 mobile-landscape:text-[11px] {!isFinalPage
 						? 'bg-[#8C5A32] text-white shadow-sm'
 						: 'text-slate-300 hover:text-[#F5D08A]'}"
 				>
@@ -231,10 +219,9 @@
 				<button
 					type="button"
 					role="tab"
-					aria-selected={viewMode === 'summary'}
-					onclick={() => setMode('summary')}
-					class="min-w-20 cursor-pointer rounded-md px-3 py-0.5 text-center text-xs font-bold whitespace-nowrap transition-colors sm:min-w-24 sm:text-sm mobile-landscape:min-w-16 mobile-landscape:px-2 mobile-landscape:text-[11px] {viewMode ===
-					'summary'
+					aria-selected={isFinalPage}
+					onclick={() => goToPage(totalPages, true)}
+					class="min-w-20 cursor-pointer rounded-md px-3 py-0.5 text-center text-xs font-bold whitespace-nowrap transition-colors sm:min-w-24 sm:text-sm mobile-landscape:min-w-16 mobile-landscape:px-2 mobile-landscape:text-[11px] {isFinalPage
 						? 'bg-[#8C5A32] text-white shadow-sm'
 						: 'text-slate-300 hover:text-[#F5D08A]'}"
 				>
@@ -246,7 +233,7 @@
 		<!-- NPC Portrait Component + Word-by-Word Speech -->
 		<div class="flex items-center gap-4 pt-1 mobile-landscape:gap-2.5">
 			<div
-				class="h-18 w-18 shrink-0 overflow-hidden rounded-xl border-2 border-[#A46E3E] bg-canvas shadow-inner sm:h-22 sm:w-22 mobile-landscape:h-14 mobile-landscape:w-14"
+				class="h-18 w-18 shrink-0 overflow-hidden rounded-xl border-2 border-[#A46E3E] bg-[#1A2029] p-1 shadow-inner sm:h-22 sm:w-22 mobile-landscape:h-14 mobile-landscape:w-14"
 			>
 				<NpcPortrait talking={isTyping} />
 			</div>
@@ -262,7 +249,7 @@
 		</div>
 
 		<!-- Bottom-Center Animated RPG "Tap or click anywhere to skip / continue" Pill -->
-		{#if isTyping || (!isFinalPage && !isSummaryMode)}
+		{#if isTyping || !isFinalPage}
 			<div
 				class="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-[#C8964E]/80 bg-[#3B2415] px-3.5 py-0.5 shadow-md"
 			>
@@ -278,8 +265,9 @@
 	<!-- BOTTOM: Castle Detail Board -->
 	{#if !isTyping}
 		<section
+			data-no-advance
 			aria-label={activeBoardTitle}
-			class="flex w-full flex-col overflow-hidden rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 shadow-[0_16px_40px_rgba(0,0,0,0.7)] backdrop-blur-sm"
+			class="flex w-full cursor-default flex-col overflow-hidden rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 shadow-[0_16px_40px_rgba(0,0,0,0.7)] backdrop-blur-sm"
 		>
 			<!-- Castle Oak Beam Header Bar ("◆ SECTION TITLE ◆") -->
 			<div
@@ -308,9 +296,8 @@
 					<button
 						type="button"
 						onclick={handleBack}
-						disabled={isFirstPage || isSummaryMode}
-						class="min-w-24 cursor-pointer rounded-lg border border-[#7C5232] bg-[#262D38] px-3.5 py-1.5 text-center text-xs font-bold whitespace-nowrap text-slate-100 transition-colors hover:border-[#C8964E] hover:bg-[#3B2415] sm:min-w-26 sm:text-sm mobile-landscape:min-w-18 mobile-landscape:py-1 {isFirstPage ||
-						isSummaryMode
+						disabled={isFirstPage}
+						class="min-w-24 cursor-pointer rounded-lg bg-[#262D38] px-3.5 py-1.5 text-center text-xs font-bold whitespace-nowrap text-slate-100 transition-colors hover:bg-[#3B2415] hover:text-[#F5D08A] sm:min-w-26 sm:text-sm mobile-landscape:min-w-18 mobile-landscape:py-1 {isFirstPage
 							? 'pointer-events-none invisible'
 							: ''}"
 					>
@@ -320,43 +307,35 @@
 
 				<!-- Column 2 (Center): Diamond Page Indicator Dots -->
 				<div class="flex items-center justify-center">
-					{#if isSummaryMode}
-						<span
-							class="rounded-md border border-[#7C5232] bg-[#1A2029] px-3 py-0.5 font-sans text-xs font-bold text-[#F5D08A] sm:text-sm"
-						>
-							1 / 1
-						</span>
-					{:else}
-						<div class="flex items-center gap-2.5" aria-label="Page {currentPage} of {totalPages}">
-							{#each Array.from({ length: totalPages }, (_, idx) => idx + 1) as pageNum (pageNum)}
-								<button
-									type="button"
-									onclick={() => goToPage(pageNum)}
-									aria-label="Go to page {pageNum}"
-									class="h-3 w-3 rotate-45 cursor-pointer transition-transform hover:scale-125 {pageNum ===
-									currentPage
-										? 'bg-[#E5B567] shadow-[0_0_8px_rgba(229,181,103,0.85)]'
-										: 'bg-slate-600 hover:bg-slate-400'}"
-								></button>
-							{/each}
-						</div>
-					{/if}
+					<div class="flex items-center gap-2.5" aria-label="Page {currentPage} of {totalPages}">
+						{#each Array.from({ length: totalPages }, (_, idx) => idx + 1) as pageNum (pageNum)}
+							<button
+								type="button"
+								onclick={() => goToPage(pageNum)}
+								aria-label="Go to page {pageNum}"
+								class="h-3 w-3 rotate-45 cursor-pointer transition-transform hover:scale-125 {pageNum ===
+								currentPage
+									? 'bg-[#E5B567] shadow-[0_0_8px_rgba(229,181,103,0.85)]'
+									: 'bg-slate-600 hover:bg-slate-400'}"
+							></button>
+						{/each}
+					</div>
 				</div>
 
-				<!-- Column 3 (Right): Restart + Done on Final Page / Summary Mode -->
+				<!-- Column 3 (Right): Restart + Done on Final Page -->
 				<div class="flex items-center justify-end gap-2">
-					{#if isFinalPage || isSummaryMode}
+					{#if isFinalPage}
 						<button
 							type="button"
 							onclick={handleRestart}
-							class="min-w-22 cursor-pointer rounded-lg border border-[#A46E3E] bg-[#5C3820] px-3 py-1.5 text-center text-xs font-bold whitespace-nowrap text-white transition-colors hover:bg-[#7C5232] sm:min-w-24 sm:text-sm mobile-landscape:min-w-18 mobile-landscape:py-1"
+							class="min-w-22 cursor-pointer rounded-lg bg-[#5C3820] px-3 py-1.5 text-center text-xs font-bold whitespace-nowrap text-white transition-colors hover:bg-[#7C5232] sm:min-w-24 sm:text-sm mobile-landscape:min-w-18 mobile-landscape:py-1"
 						>
 							{chrome.restart} ↺
 						</button>
 						<button
 							type="button"
 							onclick={handleDone}
-							class="min-w-22 cursor-pointer rounded-lg border border-emerald-400/70 bg-emerald-600 px-3.5 py-1.5 text-center text-xs font-bold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-emerald-500 sm:min-w-24 sm:text-sm mobile-landscape:min-w-18 mobile-landscape:py-1"
+							class="min-w-22 cursor-pointer rounded-lg bg-emerald-600 px-3.5 py-1.5 text-center text-xs font-bold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-emerald-500 sm:min-w-24 sm:text-sm mobile-landscape:min-w-18 mobile-landscape:py-1"
 						>
 							{chrome.done} ✓
 						</button>

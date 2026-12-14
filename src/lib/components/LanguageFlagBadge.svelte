@@ -9,9 +9,9 @@
 </script>
 
 <span
-	class="inline-flex items-center gap-2 rounded-md border border-[#7C5232]/80 bg-[#1A2029]/90 px-3 py-1.5 text-xs font-bold text-slate-100 sm:text-sm"
+	class="inline-flex items-center gap-2 rounded-md bg-[#1A2029]/85 px-3.5 py-1.5 text-base font-semibold text-slate-100 mobile-landscape:text-xs"
 >
-	<span class="flex h-4 w-5.5 shrink-0 overflow-hidden rounded-xs shadow-xs" aria-hidden="true">
+	<span class="flex h-4 w-5.5 shrink-0 overflow-hidden rounded-[2px] shadow-xs" aria-hidden="true">
 		{#if flagKey === 'kh'}
 			<!-- Cambodia Flag -->
 			<svg viewBox="0 0 24 16" class="h-full w-full">

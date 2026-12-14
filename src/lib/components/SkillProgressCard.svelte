@@ -210,6 +210,16 @@
 						fill="#F38020"
 					/>
 				</svg>
+			{:else if iconKey === 'vercel'}
+				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
+					<polygon points="12,4 21,19.5 3,19.5" />
+				</svg>
+			{:else if iconKey === 'render'}
+				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#46E3B7">
+					<path
+						d="M18.2 4A5.8 5.8 0 0 0 12.4 9.8v.4a5.8 5.8 0 0 1-5.8 5.8H4v4h8.4v-4.2A5.8 5.8 0 0 1 18.2 10H20V4h-1.8Z"
+					/>
+				</svg>
 			{:else if iconKey === 'keycloak'}
 				<svg viewBox="0 0 24 24" class="h-5 w-5">
 					<path

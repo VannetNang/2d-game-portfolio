@@ -27,6 +27,8 @@
 		github: 'bg-[#181717] text-white border-white/20',
 		ai: 'bg-[#6D28D9] text-white border-white/15',
 		cloudflare: 'bg-[#D96B16] text-white border-white/15',
+		vercel: 'bg-[#09090B] text-white border-white/25',
+		render: 'bg-[#46E3B7] text-[#091E1A] border-white/15',
 		keycloak: 'bg-[#0284C7] text-white border-white/15'
 	};
 
@@ -34,11 +36,11 @@
 </script>
 
 <span
-	class="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-bold tracking-wider uppercase shadow-xs mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[11px] {badgeTheme}"
+	class="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-bold tracking-wider uppercase shadow-xs sm:text-sm mobile-landscape:px-2.5 mobile-landscape:py-1 mobile-landscape:text-[11px] {badgeTheme}"
 >
-	<span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center" aria-hidden="true">
+	<span class="flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden="true">
 		{#if iconKey === 'typescript'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5">
+			<svg viewBox="0 0 24 24" class="h-4 w-4">
 				<rect x="2" y="2" width="20" height="20" rx="2" fill="#FFFFFF" />
 				<path
 					d="M6.5 10.5h6M9.5 10.5v7M14.2 17.2c.9.4 2.3.5 2.6-.7.3-1.2-2.5-1.3-2.5-2.7 0-1.2 1.3-1.5 2.4-1"
@@ -51,7 +53,7 @@
 		{:else if iconKey === 'sveltekit'}
 			<svg
 				viewBox="0 0 24 24"
-				class="h-3.5 w-3.5"
+				class="h-4 w-4"
 				fill="none"
 				stroke="#FFFFFF"
 				stroke-width="2.2"
@@ -61,7 +63,7 @@
 				<path d="M15 6.5 9 10.2l5.5 2.4-5.5 3.9" />
 			</svg>
 		{:else if iconKey === 'react' || iconKey === 'reactnative'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="#61DAFB" stroke-width="2">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#61DAFB" stroke-width="2">
 				<circle cx="12" cy="12" r="2.2" fill="#61DAFB" stroke="none" />
 				<ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
 				<ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
@@ -70,7 +72,7 @@
 		{:else if iconKey === 'nextjs'}
 			<svg
 				viewBox="0 0 24 24"
-				class="h-3.5 w-3.5"
+				class="h-4 w-4"
 				fill="none"
 				stroke="#FFFFFF"
 				stroke-width="2.2"
@@ -80,11 +82,11 @@
 				<path d="M7 17V7l10 11M17 7v6" />
 			</svg>
 		{:else if iconKey === 'vue'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5">
+			<svg viewBox="0 0 24 24" class="h-4 w-4">
 				<polygon points="2,4 12,21 22,4 17.5,4 12,13.5 6.5,4" fill="#FFFFFF" />
 			</svg>
 		{:else if iconKey === 'uxui'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="#FFFFFF">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
 				<circle cx="9" cy="7" r="3" />
 				<circle cx="15" cy="7" r="3" />
 				<circle cx="15" cy="13" r="3" />
@@ -94,7 +96,7 @@
 		{:else if iconKey === 'restapi'}
 			<svg
 				viewBox="0 0 24 24"
-				class="h-3.5 w-3.5"
+				class="h-4 w-4"
 				fill="none"
 				stroke="#FFFFFF"
 				stroke-width="2.2"
@@ -106,7 +108,7 @@
 		{:else if iconKey === 'websocket'}
 			<svg
 				viewBox="0 0 24 24"
-				class="h-3.5 w-3.5"
+				class="h-4 w-4"
 				fill="none"
 				stroke="#FFFFFF"
 				stroke-width="2.2"
@@ -118,7 +120,7 @@
 		{:else if iconKey === 'laravel'}
 			<svg
 				viewBox="0 0 24 24"
-				class="h-3.5 w-3.5"
+				class="h-4 w-4"
 				fill="none"
 				stroke="#FFFFFF"
 				stroke-width="2"
@@ -129,19 +131,19 @@
 				<polyline points="8.5,15.5 8.5,19 13.5,21.5 18.5,18.8 18.5,15.6" />
 			</svg>
 		{:else if iconKey === 'express'}
-			<span class="font-mono text-[10px] leading-none font-black text-white">ex</span>
+			<span class="font-mono text-xs leading-none font-black text-white">ex</span>
 		{:else if iconKey === 'fastapi'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="#FFFFFF">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
 				<polygon points="13,3 6.5,13 11.5,13 10.5,21 17.5,11 12.5,11" />
 			</svg>
 		{:else if iconKey === 'postgresql' || iconKey === 'mysql'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="#FFFFFF" stroke-width="2">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#FFFFFF" stroke-width="2">
 				<ellipse cx="12" cy="6" rx="7.5" ry="3" />
 				<path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" />
 				<path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
 			</svg>
 		{:else if iconKey === 'mongodb'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="#FFFFFF">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
 				<path
 					d="M12 2.5C9.2 6.2 7.5 9.4 7.5 13c0 3.3 2 5.9 4.5 7.2 2.5-1.3 4.5-3.9 4.5-7.2 0-3.6-1.7-6.8-4.5-10.5Z"
 				/>
@@ -149,7 +151,7 @@
 		{:else if iconKey === 'neon'}
 			<svg
 				viewBox="0 0 24 24"
-				class="h-3.5 w-3.5"
+				class="h-4 w-4"
 				fill="none"
 				stroke="#FFFFFF"
 				stroke-width="2.6"
@@ -159,11 +161,11 @@
 				<path d="M7 17V7l10 10V7" />
 			</svg>
 		{:else if iconKey === 'supabase'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="#FFFFFF">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
 				<polygon points="13.2,2.5 5,13.5 11.8,13.5 10.8,21.5 19,10.5 12.2,10.5" />
 			</svg>
 		{:else if iconKey === 'github'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="#FFFFFF">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
 				<path
 					fill-rule="evenodd"
 					clip-rule="evenodd"
@@ -171,21 +173,31 @@
 				/>
 			</svg>
 		{:else if iconKey === 'ai'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="#FFFFFF">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
 				<path d="M11.5 2.5 13.6 8l5.4 2-5.4 2.1-2.1 5.4-2-5.4L4 10l5.5-2z" />
 			</svg>
 		{:else if iconKey === 'cloudflare'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="#FFFFFF">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
 				<path d="M6.5 18.5h11.3a3.8 3.8 0 0 0 .7-7.5A5.3 5.3 0 0 0 8 8.7a4 4 0 0 0-1.5 9.8Z" />
 			</svg>
+		{:else if iconKey === 'vercel'}
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#FFFFFF">
+				<polygon points="12,4 21,19.5 3,19.5" />
+			</svg>
+		{:else if iconKey === 'render'}
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="#091E1A">
+				<path
+					d="M18.2 4A5.8 5.8 0 0 0 12.4 9.8v.4a5.8 5.8 0 0 1-5.8 5.8H4v4h8.4v-4.2A5.8 5.8 0 0 1 18.2 10H20V4h-1.8Z"
+				/>
+			</svg>
 		{:else if iconKey === 'keycloak'}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="#FFFFFF" stroke-width="2">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#FFFFFF" stroke-width="2">
 				<path d="M12 2.5 4.5 5.8v5.7c0 4.8 3.2 9.1 7.5 10.3 4.3-1.2 7.5-5.5 7.5-10.3V5.8L12 2.5Z" />
 				<circle cx="12" cy="10" r="2" />
 				<path d="M12 12v4.5" stroke-linecap="round" />
 			</svg>
 		{:else}
-			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="#FFFFFF" stroke-width="2.2">
+			<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="#FFFFFF" stroke-width="2.2">
 				<polyline points="8 8 4 12 8 16" />
 				<polyline points="16 8 20 12 16 16" />
 			</svg>

@@ -173,45 +173,46 @@ export const ABOUT_SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
 		id: 'frontend',
 		label: { en: 'Frontend', ja: 'フロントエンド' },
 		skills: [
+			{ id: 'typescript', name: 'TypeScript', iconKey: 'typescript', percent: 85 },
 			{ id: 'react', name: 'React', iconKey: 'react', percent: 85 },
 			{ id: 'nextjs', name: 'Next.js', iconKey: 'nextjs', percent: 85 },
-			{ id: 'typescript', name: 'TypeScript', iconKey: 'typescript', percent: 85 },
 			{ id: 'sveltekit', name: 'SvelteKit', iconKey: 'sveltekit', percent: 80 },
-			{ id: 'vue', name: 'Vue 3', iconKey: 'vue', percent: 75 },
-			{ id: 'uxui', name: 'UX / UI Design', iconKey: 'uxui', percent: 75 },
-			{ id: 'reactnative', name: 'React Native', iconKey: 'reactnative', percent: 60 }
+			{ id: 'vue', name: 'Vue 3', iconKey: 'vue', percent: 80 },
+			{ id: 'uxui', name: 'UX / UI', iconKey: 'uxui', percent: 80 }
 		]
 	},
 	{
 		id: 'backend',
 		label: { en: 'Backend', ja: 'バックエンド' },
 		skills: [
-			{ id: 'restapi', name: 'REST API', iconKey: 'restapi', percent: 90 },
-			{ id: 'laravel', name: 'Laravel', iconKey: 'laravel', percent: 85 },
 			{ id: 'express', name: 'Express.js', iconKey: 'express', percent: 80 },
-			{ id: 'websocket', name: 'WebSocket', iconKey: 'websocket', percent: 80 },
-			{ id: 'fastapi', name: 'FastAPI', iconKey: 'fastapi', percent: 75 }
+			{ id: 'laravel', name: 'Laravel', iconKey: 'laravel', percent: 80 },
+			{ id: 'fastapi', name: 'FastAPI', iconKey: 'fastapi', percent: 80 },
+			{ id: 'restapi', name: 'REST API', iconKey: 'restapi', percent: 90 },
+			{ id: 'websocket', name: 'WebSocket', iconKey: 'websocket', percent: 80 }
 		]
 	},
 	{
 		id: 'database',
 		label: { en: 'Database', ja: 'データベース' },
 		skills: [
-			{ id: 'postgresql', name: 'PostgreSQL', iconKey: 'postgresql', percent: 80 },
 			{ id: 'mysql', name: 'MySQL', iconKey: 'mysql', percent: 80 },
-			{ id: 'mongodb', name: 'MongoDB', iconKey: 'mongodb', percent: 75 },
-			{ id: 'supabase', name: 'Supabase', iconKey: 'supabase', percent: 75 },
-			{ id: 'neon', name: 'Neon', iconKey: 'neon', percent: 75 }
+			{ id: 'mongodb', name: 'MongoDB', iconKey: 'mongodb', percent: 80 },
+			{ id: 'postgresql', name: 'PostgreSQL', iconKey: 'postgresql', percent: 80 },
+			{ id: 'neon', name: 'Neon', iconKey: 'neon', percent: 80 },
+			{ id: 'supabase', name: 'Supabase', iconKey: 'supabase', percent: 70 }
 		]
 	},
 	{
 		id: 'tools',
-		label: { en: 'Tools, Auth & AI', ja: 'ツール・認証・AI' },
+		label: { en: 'Deployment', ja: 'デプロイ・ツール' },
 		skills: [
-			{ id: 'github', name: 'Git & GitHub', iconKey: 'github', percent: 85 },
-			{ id: 'ai', name: 'AI Agents & Workflows', iconKey: 'ai', percent: 80 },
-			{ id: 'cloudflare', name: 'Cloudflare & Vercel', iconKey: 'cloudflare', percent: 75 },
-			{ id: 'keycloak', name: 'Keycloak (IAM / SSO)', iconKey: 'keycloak', percent: 40 }
+			{ id: 'github', name: 'Git / GitHub', iconKey: 'github', percent: 85 },
+			{ id: 'vercel', name: 'Vercel', iconKey: 'vercel', percent: 80 },
+			{ id: 'render', name: 'Render', iconKey: 'render', percent: 80 },
+			{ id: 'cloudflare', name: 'Cloudflare', iconKey: 'cloudflare', percent: 70 },
+			{ id: 'keycloak', name: 'Keycloak', iconKey: 'keycloak', percent: 40 },
+			{ id: 'ai', name: 'AI Agents', iconKey: 'ai', percent: 80 },
 		]
 	}
 ];

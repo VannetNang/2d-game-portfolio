@@ -13,7 +13,6 @@
 		ABOUT_PROFILE,
 		ABOUT_SKILL_CATEGORIES,
 		DIALOG_CHROME,
-		type DialogViewMode,
 		type SkillCategoryId
 	} from '#lib/data/aboutData.ts';
 	import { i18n } from '#lib/stores/i18n.svelte.ts';
@@ -29,15 +28,12 @@
 
 	let advanceTick = $state(0);
 	let currentPage = $state(1);
-	let viewMode = $state<DialogViewMode>('story');
 	let activeCategory = $state<SkillCategoryId>('frontend');
 
 	let lang = $derived(i18n.lang);
 	let chrome = $derived(DIALOG_CHROME[lang]);
 	let narratorLines = $derived(ABOUT_NARRATOR_LINES[lang]);
 	let pageTitles = $derived(ABOUT_PAGE_TITLES[lang]);
-	let summaryTitle = $derived(ABOUT_PAGE_TITLES[lang][3] ?? 'SUMMARY');
-	let summaryNarratorLine = $derived(narratorLines[3] ?? '');
 	let selectedCategory = $derived(
 		ABOUT_SKILL_CATEGORIES.find((cat) => cat.id === activeCategory) ?? ABOUT_SKILL_CATEGORIES[0]
 	);
@@ -68,9 +64,9 @@
 	aria-label="About World Stage"
 >
 	<!--
-		- Desktop (1440px+): full-bleed h-full w-full (100% room, zero sidebars)
-		- Tablet (<1440px): aspect-video w-[125%] (80% zoom, zero aspect distortion)
-		- Mobile Landscape: aspect-video w-[154%] (65% zoom, zero aspect distortion)
+- Desktop (1440px+): full-bleed h-full w-full (100% room, zero sidebars)
+- Tablet (<1440px): aspect-video w-[125%] (80% zoom, zero aspect distortion)
+- Mobile Landscape: aspect-video w-[154%] (65% zoom, zero aspect distortion)
 	-->
 	<div
 		class="pointer-events-none relative aspect-video w-[125%] shrink-0 translate-x-[-4%] min-[1440px]:aspect-auto min-[1440px]:h-full min-[1440px]:w-full min-[1440px]:translate-x-0 mobile-landscape:w-[154%] mobile-landscape:translate-x-[-6%]"
@@ -102,31 +98,44 @@
 			worldLabel={chrome.worldLabel}
 			{narratorLines}
 			{pageTitles}
-			{summaryTitle}
-			{summaryNarratorLine}
 			{advanceTick}
 			totalPages={4}
 			showModeToggle={true}
 			bind:currentPage
-			bind:viewMode
 		>
-			{#if viewMode === 'summary' || currentPage === 4}
-				<!-- Summary View (Summary tab or Story Page 4) -->
+			{#if currentPage === 4}
+				<!-- Summary View (Final Story Page & Summary Tab) -->
 				<div class="flex flex-col gap-4">
-					<!-- Row 1: Name on left + Software Developer on right -->
-					<div
-						class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#7C5232]/50 pb-3"
-					>
-						<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
-							{ABOUT_PROFILE.name[lang]}
-						</h3>
-						<span class="text-base font-bold text-slate-100 sm:text-lg mobile-landscape:text-xs">
-							{ABOUT_PROFILE.role[lang]}
-						</span>
+					<!-- Row 1: Name on left + Software Developer on right + Education below -->
+					<div class="flex flex-col gap-2 pb-3.5">
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
+								{ABOUT_PROFILE.name[lang]}
+							</h3>
+							<span class="text-base font-bold text-slate-100 mobile-landscape:text-xs">
+								{ABOUT_PROFILE.role[lang]}
+							</span>
+						</div>
+
+						<!-- Education Summary Rows (text-base) -->
+						<div class="flex flex-col gap-1 pt-0.5">
+							{#each ABOUT_EDUCATION as edu (edu.id)}
+								<div class="flex flex-wrap items-baseline justify-between gap-2">
+									<span class="text-base font-medium text-slate-200 mobile-landscape:text-xs">
+										{edu.school[lang]}
+									</span>
+									<span
+										class="font-sans text-base font-semibold text-[#E5B567] mobile-landscape:text-xs"
+									>
+										{edu.period}
+									</span>
+								</div>
+							{/each}
+						</div>
 					</div>
 
 					<!-- Row 2: Language Flag Badges in one row -->
-					<div class="flex flex-wrap items-center gap-2 border-b border-[#7C5232]/50 pb-3">
+					<div class="flex flex-wrap items-center gap-2.5 pb-3.5">
 						{#each ABOUT_LANGUAGES as language (language.id)}
 							<LanguageFlagBadge
 								flagKey={language.flagKey}
@@ -136,12 +145,12 @@
 						{/each}
 					</div>
 
-					<!-- Categorized Brand Badges: Wrapped rows stay cleanly indented under the badge column -->
-					<div class="flex flex-col gap-3">
+					<!-- Categorized Brand Badges: Headings match Nang Vannet size; wrapped badges align cleanly -->
+					<div class="flex flex-col gap-3.5">
 						{#each ABOUT_SKILL_CATEGORIES as category (category.id)}
-							<div class="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-2">
+							<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
 								<span
-									class="w-36 shrink-0 pt-1 text-sm font-bold tracking-wide text-[#F5D08A] sm:text-base"
+									class="w-30 shrink-0 pt-0.5 text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base"
 								>
 									{category.label[lang]}:
 								</span>
@@ -157,13 +166,13 @@
 			{:else if currentPage === 1}
 				<!-- Story Page 1: Profile & Background -->
 				<div class="flex flex-col gap-5">
-					<!-- Section 1: Name + Role on Row 1, Description (Left) + Phnom Penh, Cambodia (Bottom-Right) on Row 2 -->
+					<!-- Section 1: Name + Role on Row 1, Description (Left, text-base) + Phnom Penh, Cambodia (Bottom-Right) on Row 2 -->
 					<div class="flex flex-col gap-2.5 border-b border-[#7C5232]/50 pb-4">
 						<div class="flex flex-wrap items-baseline justify-between gap-2">
 							<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 								{ABOUT_PROFILE.name[lang]}
 							</h3>
-							<span class="text-base font-bold text-slate-100 sm:text-lg mobile-landscape:text-xs">
+							<span class="text-base font-bold text-slate-100 mobile-landscape:text-xs">
 								{ABOUT_PROFILE.role[lang]}
 							</span>
 						</div>
@@ -174,13 +183,15 @@
 							>
 								{ABOUT_PROFILE.bio[lang]}
 							</p>
-							<span class="shrink-0 self-end text-sm font-bold text-[#E5B567] sm:text-base">
+							<span
+								class="shrink-0 self-end text-base font-bold text-[#E5B567] mobile-landscape:text-xs"
+							>
 								📍 {ABOUT_PROFILE.location[lang]}
 							</span>
 						</div>
 					</div>
 
-					<!-- Section 2: Outside of Coding (Same heading size as Nang Vannet) -->
+					<!-- Section 2: Outside of Coding (Borderless pills matching LanguageFlagBadge size) -->
 					<div class="flex flex-col gap-2.5 border-b border-[#7C5232]/50 pb-4">
 						<h4 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 							{ABOUT_PROFILE.interestsHeading[lang]}
@@ -188,7 +199,7 @@
 						<div class="flex flex-wrap items-center gap-2.5">
 							{#each ABOUT_INTERESTS as interest (interest.id)}
 								<span
-									class="inline-flex items-center gap-2 rounded-md border border-[#7C5232]/75 bg-[#1A2029]/85 px-3.5 py-1.5 text-base font-semibold text-slate-100 mobile-landscape:text-xs"
+									class="inline-flex items-center gap-2 rounded-md bg-[#1A2029]/85 px-3.5 py-1.5 text-base font-semibold text-slate-100 mobile-landscape:text-xs"
 								>
 									<span aria-hidden="true">{interest.icon}</span>
 									<span>{interest.label[lang]}</span>
@@ -197,7 +208,7 @@
 						</div>
 					</div>
 
-					<!-- Section 3: Languages (Same heading size as Nang Vannet) -->
+					<!-- Section 3: Languages -->
 					<div class="flex flex-col gap-2.5">
 						<h4 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 							{ABOUT_PROFILE.languagesHeading[lang]}
@@ -214,21 +225,23 @@
 					</div>
 				</div>
 			{:else if currentPage === 2}
-				<!-- Story Page 2: American University of Phnom Penh & Japanese IT Pathway Program (NEXTMAKE) -->
+				<!-- Story Page 2: Education & Pathway -->
 				<div class="flex flex-col divide-y divide-[#7C5232]/50">
 					{#each ABOUT_EDUCATION as edu (edu.id)}
 						<div class="py-4 first:pt-1 last:pb-1">
 							<div class="flex flex-wrap items-center justify-between gap-2">
-								<h3 class="text-lg font-bold text-slate-100 sm:text-xl mobile-landscape:text-base">
+								<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 									{edu.school[lang]}
 								</h3>
 								<span
-									class="rounded-md border border-[#A46E3E]/80 bg-[#3B2415] px-3 py-1 font-sans text-sm font-bold text-[#F5D08A] sm:text-base"
+									class="rounded-md bg-[#3B2415] px-3 py-1 font-sans text-base font-bold text-[#F5D08A] mobile-landscape:text-xs"
 								>
 									{edu.period}
 								</span>
 							</div>
-							<p class="mt-1.5 text-base font-semibold text-[#E5B567] mobile-landscape:text-xs">
+							<p
+								class="mt-1.5 text-base leading-relaxed font-medium text-slate-200 mobile-landscape:text-xs"
+							>
 								{edu.program[lang]}
 							</p>
 						</div>
