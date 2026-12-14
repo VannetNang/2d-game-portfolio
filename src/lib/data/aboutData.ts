@@ -143,6 +143,18 @@ export const ABOUT_LANGUAGES: ReadonlyArray<LanguageSkill> = [
 
 export const ABOUT_EDUCATION: ReadonlyArray<EducationItem> = [
 	{
+		id: 'google-ux',
+		school: {
+			en: 'Google UX / UI Design Certificate (Coursera)',
+			ja: 'Google UX / UI デザイン認定コース（Coursera）'
+		},
+		program: {
+			en: 'User Experience & Interface Design Specialization',
+			ja: 'ユーザー体験・インターフェース設計専門課程'
+		},
+		period: 'Completed'
+	},
+	{
 		id: 'aupp',
 		school: {
 			en: 'American University of Phnom Penh (AUPP)',
@@ -164,7 +176,7 @@ export const ABOUT_EDUCATION: ReadonlyArray<EducationItem> = [
 			en: 'Japan Software Engineering Career Track',
 			ja: '日本向けソフトウェアエンジニア育成コース'
 		},
-		period: 'Sep 2025 – Sep 2027'
+		period: 'Sep 2025 – Ongoing'
 	}
 ];
 
@@ -212,7 +224,7 @@ export const ABOUT_SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
 			{ id: 'render', name: 'Render', iconKey: 'render', percent: 80 },
 			{ id: 'cloudflare', name: 'Cloudflare', iconKey: 'cloudflare', percent: 70 },
 			{ id: 'keycloak', name: 'Keycloak', iconKey: 'keycloak', percent: 40 },
-			{ id: 'ai', name: 'AI Agents', iconKey: 'ai', percent: 80 },
+			{ id: 'ai', name: 'AI Agents', iconKey: 'ai', percent: 80 }
 		]
 	}
 ];

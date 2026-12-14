@@ -107,7 +107,7 @@
 				<!-- Summary View (Final Story Page & Summary Tab) -->
 				<div class="flex flex-col gap-4">
 					<!-- Row 1: Name on left + Software Developer on right + Education below -->
-					<div class="flex flex-col gap-2 pb-3.5">
+					<div class="flex flex-col gap-2 pb-2">
 						<div class="flex flex-wrap items-baseline justify-between gap-2">
 							<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 								{ABOUT_PROFILE.name[lang]}
@@ -135,7 +135,7 @@
 					</div>
 
 					<!-- Row 2: Language Flag Badges in one row -->
-					<div class="flex flex-wrap items-center gap-2.5 pb-3.5">
+					<div class="flex flex-wrap items-center gap-2.5 pb-2">
 						{#each ABOUT_LANGUAGES as language (language.id)}
 							<LanguageFlagBadge
 								flagKey={language.flagKey}
@@ -145,12 +145,12 @@
 						{/each}
 					</div>
 
-					<!-- Categorized Brand Badges: Headings match Nang Vannet size; wrapped badges align cleanly -->
+					<!-- Categorized Brand Badges -->
 					<div class="flex flex-col gap-3.5">
 						{#each ABOUT_SKILL_CATEGORIES as category (category.id)}
 							<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
 								<span
-									class="w-30 shrink-0 pt-0.5 text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base"
+									class="w-32 shrink-0 pt-0.5 text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base"
 								>
 									{category.label[lang]}:
 								</span>
@@ -164,10 +164,10 @@
 					</div>
 				</div>
 			{:else if currentPage === 1}
-				<!-- Story Page 1: Profile & Background -->
-				<div class="flex flex-col gap-5">
-					<!-- Section 1: Name + Role on Row 1, Description (Left, text-base) + Phnom Penh, Cambodia (Bottom-Right) on Row 2 -->
-					<div class="flex flex-col gap-2.5 border-b border-[#7C5232]/50 pb-4">
+				<!-- Story Page 1: Profile & Background (Clean borderless sections) -->
+				<div class="flex flex-col gap-6">
+					<!-- Section 1: Name + Role on Row 1, Description (Left) + Phnom Penh, Cambodia (Bottom-Right) on Row 2 -->
+					<div class="flex flex-col gap-2.5">
 						<div class="flex flex-wrap items-baseline justify-between gap-2">
 							<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 								{ABOUT_PROFILE.name[lang]}
@@ -191,8 +191,8 @@
 						</div>
 					</div>
 
-					<!-- Section 2: Outside of Coding (Borderless pills matching LanguageFlagBadge size) -->
-					<div class="flex flex-col gap-2.5 border-b border-[#7C5232]/50 pb-4">
+					<!-- Section 2: Outside of Coding -->
+					<div class="flex flex-col gap-2.5">
 						<h4 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 							{ABOUT_PROFILE.interestsHeading[lang]}
 						</h4>
@@ -228,7 +228,7 @@
 				<!-- Story Page 2: Education & Pathway -->
 				<div class="flex flex-col divide-y divide-[#7C5232]/50">
 					{#each ABOUT_EDUCATION as edu (edu.id)}
-						<div class="py-4 first:pt-1 last:pb-1">
+						<div class="py-3.5 first:pt-1 last:pb-1">
 							<div class="flex flex-wrap items-center justify-between gap-2">
 								<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-base">
 									{edu.school[lang]}
@@ -240,7 +240,7 @@
 								</span>
 							</div>
 							<p
-								class="mt-1.5 text-base leading-relaxed font-medium text-slate-200 mobile-landscape:text-xs"
+								class="mt-1 text-base leading-relaxed font-medium text-slate-200 mobile-landscape:text-xs"
 							>
 								{edu.program[lang]}
 							</p>
@@ -248,24 +248,24 @@
 					{/each}
 				</div>
 			{:else}
-				<!-- Story Page 3: Categorized Tech Stack -->
-				<div class="flex flex-col gap-3.5">
-					<div class="flex flex-wrap gap-2">
+				<!-- Story Page 3: Categorized Tech Stack (Larger borderless category tabs) -->
+				<div class="flex flex-col gap-4">
+					<div class="flex flex-wrap gap-3">
 						{#each ABOUT_SKILL_CATEGORIES as category (category.id)}
 							{@const isSelected = category.id === activeCategory}
 							<button
 								type="button"
 								onclick={() => selectCategory(category.id)}
-								class="cursor-pointer rounded-lg border px-3.5 py-1.5 text-base font-bold whitespace-nowrap transition-colors mobile-landscape:px-2.5 mobile-landscape:py-1 mobile-landscape:text-xs {isSelected
-									? 'border-[#C8964E] bg-[#8C5A32] text-white shadow-sm'
-									: 'border-[#7C5232]/75 bg-[#1E242E]/95 text-slate-300 hover:border-[#C8964E] hover:text-[#F5D08A]'}"
+								class="mb-2 cursor-pointer rounded-xl px-5 py-2.5 text-base font-bold whitespace-nowrap transition-all sm:text-lg mobile-landscape:px-3 mobile-landscape:py-1 mobile-landscape:text-xs {isSelected
+									? 'bg-[#8C5A32] text-white shadow-md'
+									: 'bg-[#1A2029]/90 text-slate-300 hover:bg-[#3B2415] hover:text-[#F5D08A]'}"
 							>
 								{category.label[lang]}
 							</button>
 						{/each}
 					</div>
 
-					<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+					<div class="grid grid-cols-2 gap-6">
 						{#each selectedCategory.skills as skill (skill.id)}
 							<SkillProgressCard
 								name={skill.name}
