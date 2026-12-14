@@ -36,7 +36,7 @@
 </script>
 
 <span
-	class="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-bold tracking-wider uppercase shadow-xs sm:text-sm mobile-landscape:px-2.5 mobile-landscape:py-1 mobile-landscape:text-[11px] {badgeTheme}"
+	class="inline-flex items-center gap-2 rounded-md border px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase shadow-xs sm:text-sm mobile-landscape:gap-1.5 mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[10px] {badgeTheme}"
 >
 	<span class="flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden="true">
 		{#if iconKey === 'typescript'}
