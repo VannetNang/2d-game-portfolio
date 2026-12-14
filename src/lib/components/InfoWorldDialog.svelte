@@ -184,10 +184,10 @@
 		? 'font-jp'
 		: ''}"
 >
-	<!-- TOP: Castle Timber & Stone NPC Guide Banner -->
+	<!-- TOP: Castle Timber & Stone NPC Guide Banner (mb-4 below 1440px, mb-6 at 1440px+) -->
 	<section
 		aria-label="{chrome.npcName} Speech"
-		class="relative mt-4 mb-6 w-full rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 p-4 pb-5 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-sm sm:p-5 sm:pb-6 mobile-landscape:mt-2.5 mobile-landscape:mb-2.5 mobile-landscape:p-2.5 mobile-landscape:pb-4"
+		class="relative mt-4 mb-4 w-full rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 p-4 pb-5 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-sm min-[1440px]:mb-6 sm:p-5 sm:pb-6 mobile-landscape:mt-2.5 mobile-landscape:mb-2.5 mobile-landscape:p-2.5 mobile-landscape:pb-4"
 	>
 		<!-- Floating Top-Left Timber Nameplate ("NPC Guide") -->
 		<div
@@ -198,10 +198,10 @@
 			</span>
 		</div>
 
-		<!-- Floating Top-Right Timber Mode Toggle ("Story | Summary" -> jumps directly to page 1 or final page) -->
+		<!-- Floating Top-Right Timber Mode Toggle ("Story | Summary") -->
 		{#if showModeToggle}
 			<div
-				class="absolute -top-4.5 right-4 flex items-center rounded-lg border-2 border-[#C8964E] bg-[#3B2415] p-0.5 shadow-md mobile-landscape:-top-3.5"
+				class="absolute -top-4.5 right-16 flex items-center rounded-lg border-2 border-[#C8964E] bg-[#3B2415] p-0.5 shadow-md min-[1440px]:right-4 sm:right-20 mobile-landscape:-top-3.5 mobile-landscape:right-14"
 				role="tablist"
 				aria-label="Content View Mode"
 			>
@@ -262,7 +262,7 @@
 		{/if}
 	</section>
 
-	<!-- BOTTOM: Castle Detail Board -->
+	<!-- BOTTOM: Castle Detail Board (data-no-advance prevents clicks inside from skipping/advancing) -->
 	{#if !isTyping}
 		<section
 			data-no-advance
@@ -287,7 +287,7 @@
 				{@render children?.()}
 			</div>
 
-			<!-- Consistent 3-Column Footer Bar: Left Back | Locked-Center Diamond Pips | Right Restart/Done -->
+			<!-- Consistent 3-Column Footer Bar: Left Back | Locked-Center Diamond Pips | Right Next or Restart/Done -->
 			<footer
 				class="grid shrink-0 grid-cols-3 items-center border-t border-[#C8964E]/45 bg-[#1E242E]/95 px-5 py-2.5 sm:px-7 mobile-landscape:px-4 mobile-landscape:py-1.5"
 			>
@@ -322,9 +322,17 @@
 					</div>
 				</div>
 
-				<!-- Column 3 (Right): Restart + Done on Final Page -->
+				<!-- Column 3 (Right): Next on pages 1..N-1; Restart + Done on Final Page -->
 				<div class="flex items-center justify-end gap-2">
-					{#if isFinalPage}
+					{#if !isFinalPage}
+						<button
+							type="button"
+							onclick={stepForward}
+							class="min-w-24 cursor-pointer rounded-lg bg-emerald-600 px-3.5 py-1.5 text-center text-xs font-bold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-emerald-500 sm:min-w-26 sm:text-sm mobile-landscape:min-w-18 mobile-landscape:py-1"
+						>
+							{chrome.next} ▶
+						</button>
+					{:else}
 						<button
 							type="button"
 							onclick={handleRestart}

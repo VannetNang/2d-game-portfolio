@@ -248,15 +248,15 @@
 					{/each}
 				</div>
 			{:else}
-				<!-- Story Page 3: Categorized Tech Stack (Larger borderless category tabs) -->
-				<div class="flex flex-col gap-4">
-					<div class="flex flex-wrap gap-3">
+				<!-- Story Page 3: Categorized Tech Stack (Compact on tablet, larger at 1440px+) -->
+				<div class="flex flex-col gap-3 min-[1440px]:gap-4">
+					<div class="flex flex-wrap gap-2 min-[1440px]:gap-2.5">
 						{#each ABOUT_SKILL_CATEGORIES as category (category.id)}
 							{@const isSelected = category.id === activeCategory}
 							<button
 								type="button"
 								onclick={() => selectCategory(category.id)}
-								class="mb-2 cursor-pointer rounded-xl px-5 py-2.5 text-base font-bold whitespace-nowrap transition-all sm:text-lg mobile-landscape:px-3 mobile-landscape:py-1 mobile-landscape:text-xs {isSelected
+								class="cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-bold whitespace-nowrap transition-all min-[1440px]:rounded-xl min-[1440px]:px-5 min-[1440px]:py-2.5 min-[1440px]:text-lg sm:text-base mobile-landscape:px-3 mobile-landscape:py-1 mobile-landscape:text-xs {isSelected
 									? 'bg-[#8C5A32] text-white shadow-md'
 									: 'bg-[#1A2029]/90 text-slate-300 hover:bg-[#3B2415] hover:text-[#F5D08A]'}"
 							>
@@ -265,7 +265,7 @@
 						{/each}
 					</div>
 
-					<div class="grid grid-cols-2 gap-6">
+					<div class="grid grid-cols-2 gap-2.5 min-[1440px]:gap-3 sm:grid-cols-3">
 						{#each selectedCategory.skills as skill (skill.id)}
 							<SkillProgressCard
 								name={skill.name}
