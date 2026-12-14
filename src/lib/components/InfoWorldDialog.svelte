@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import NpcPortrait from '#lib/components/NpcPortrait.svelte';
 	import { DIALOG_CHROME, type DialogViewMode } from '#lib/data/aboutData.ts';
 	import { i18n } from '#lib/stores/i18n.svelte.ts';
 	import { playExit, playNext } from '#lib/utils/soundEngine.svelte.ts';
@@ -34,6 +35,8 @@
 		children
 	}: Props = $props();
 
+	const WORD_SPEED_MS = 140;
+
 	let isJapanese = $derived(i18n.lang === 'ja');
 	let chrome = $derived(DIALOG_CHROME[i18n.lang]);
 	let isSummaryMode = $derived(showModeToggle && viewMode === 'summary');
@@ -46,27 +49,43 @@
 		isSummaryMode ? summaryTitle : (pageTitles[currentPage - 1] ?? worldLabel)
 	);
 
-	let typedLength = $state(0);
+	// Split into words (with trailing spaces) for word-by-word typing;
+	// for Japanese (which rarely uses spaces), split on spaces/punctuation.
+	let wordTokens = $derived.by(() => {
+		if (!activeLine) return [];
+		if (/\s/.test(activeLine) && !isJapanese) {
+			return activeLine.match(/\S+\s*/g) ?? [activeLine];
+		}
+		return activeLine.match(/[^\s、。！？]+[、。！？\s]*|\S+\s*/g) ?? [activeLine];
+	});
+
+	let visibleWordCount = $state(0);
 	let isTyping = $state(false);
 	let lastHandledTick = 0;
 
 	$effect(() => {
-		const target = activeLine;
-		typedLength = 0;
+		const totalWords = wordTokens.length;
+		visibleWordCount = 0;
 
-		if (target.length === 0) {
+		if (totalWords === 0) {
 			isTyping = false;
 			return;
 		}
 
 		isTyping = true;
+		visibleWordCount = 1;
+		if (totalWords === 1) {
+			isTyping = false;
+			return;
+		}
+
 		const timer = setInterval(() => {
-			typedLength += 1;
-			if (typedLength >= target.length) {
+			visibleWordCount += 1;
+			if (visibleWordCount >= totalWords) {
 				isTyping = false;
 				clearInterval(timer);
 			}
-		}, 20);
+		}, WORD_SPEED_MS);
 
 		return () => {
 			clearInterval(timer);
@@ -75,7 +94,7 @@
 
 	function completeTyping(): void {
 		if (!isTyping) return;
-		typedLength = activeLine.length;
+		visibleWordCount = wordTokens.length;
 		isTyping = false;
 	}
 
@@ -98,7 +117,7 @@
 		stepForward();
 	});
 
-	let displayedNarration = $derived(activeLine.slice(0, typedLength));
+	let displayedNarration = $derived(wordTokens.slice(0, visibleWordCount).join(''));
 	let isFirstPage = $derived(currentPage <= 1);
 	let isFinalPage = $derived(currentPage >= totalPages);
 
@@ -176,10 +195,10 @@
 		? 'font-jp'
 		: ''}"
 >
-	<!-- TOP: Castle Timber & Stone NPC Guide Banner (Narration + Tap/Click Prompt Only) -->
+	<!-- TOP: Castle Timber & Stone NPC Guide Banner -->
 	<section
 		aria-label="{chrome.npcName} Speech"
-		class="relative mt-4 w-full rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 p-4 pb-5 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-sm sm:p-5 sm:pb-6 mobile-landscape:mt-2.5 mobile-landscape:p-2.5 mobile-landscape:pb-4"
+		class="relative mt-4 mb-6 w-full rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 p-4 pb-5 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-sm sm:p-5 sm:pb-6 mobile-landscape:mt-2.5 mobile-landscape:mb-2.5 mobile-landscape:p-2.5 mobile-landscape:pb-4"
 	>
 		<!-- Floating Top-Left Timber Nameplate ("NPC Guide") -->
 		<div
@@ -224,30 +243,12 @@
 			</div>
 		{/if}
 
-		<!-- NPC Portrait + Typewriter Speech -->
+		<!-- NPC Portrait Component + Word-by-Word Speech -->
 		<div class="flex items-center gap-4 pt-1 mobile-landscape:gap-2.5">
 			<div
-				class="flex h-18 w-18 shrink-0 items-center justify-center rounded-xl border-2 border-[#A46E3E] bg-[#1A2029] shadow-inner sm:h-22 sm:w-22 mobile-landscape:h-14 mobile-landscape:w-14"
-				aria-hidden="true"
+				class="h-18 w-18 shrink-0 overflow-hidden rounded-xl border-2 border-[#A46E3E] bg-canvas shadow-inner sm:h-22 sm:w-22 mobile-landscape:h-14 mobile-landscape:w-14"
 			>
-				<svg
-					viewBox="0 0 16 16"
-					class="h-14 w-14 sm:h-18 sm:w-18 mobile-landscape:h-11 mobile-landscape:w-11"
-				>
-					<rect x="4" y="1" width="8" height="2" fill="#5C3820" />
-					<rect x="3" y="3" width="10" height="2" fill="#7C5232" />
-					<rect x="2" y="5" width="2" height="6" fill="#5C3820" />
-					<rect x="12" y="5" width="2" height="6" fill="#5C3820" />
-					<rect x="4" y="5" width="8" height="5" fill="#F6D0B0" />
-					<rect x="5" y="6" width="2" height="2" fill="#1E242E" />
-					<rect x="9" y="6" width="2" height="2" fill="#1E242E" />
-					<rect x="7" y="6" width="2" height="1" fill="#4A2E1B" />
-					<rect x="4" y="9" width="8" height="3" fill="#E2E8F0" />
-					<rect x="5" y="12" width="6" height="1" fill="#CBD5E1" />
-					<rect x="7" y="10" width="2" height="1" fill="#475569" />
-					<rect x="2" y="13" width="12" height="3" fill="#4A2E1B" />
-					<rect x="7" y="13" width="2" height="3" fill="#E5B567" />
-				</svg>
+				<NpcPortrait talking={isTyping} />
 			</div>
 
 			<p
@@ -274,12 +275,11 @@
 		{/if}
 	</section>
 
-	<!-- BOTTOM: Castle Detail Board (Locked position & width; reveals content once NPC finishes typing) -->
+	<!-- BOTTOM: Castle Detail Board -->
 	{#if !isTyping}
 		<section
-			data-no-advance
 			aria-label={activeBoardTitle}
-			class="mt-3 flex w-full cursor-default flex-col overflow-hidden rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 shadow-[0_16px_40px_rgba(0,0,0,0.7)] backdrop-blur-sm mobile-landscape:mt-2"
+			class="flex w-full flex-col overflow-hidden rounded-2xl border-2 border-[#C8964E] bg-[#262D38]/95 shadow-[0_16px_40px_rgba(0,0,0,0.7)] backdrop-blur-sm"
 		>
 			<!-- Castle Oak Beam Header Bar ("◆ SECTION TITLE ◆") -->
 			<div
@@ -292,7 +292,7 @@
 				</h2>
 			</div>
 
-			<!-- Fixed-Height Detail Content Area (starts top-left, consistent across all pages) -->
+			<!-- Fixed-Height Detail Content Area -->
 			<div
 				class="h-92 overflow-y-auto px-6 py-5 text-left text-base sm:h-104 sm:px-7 mobile-landscape:h-38 mobile-landscape:px-4 mobile-landscape:py-3 mobile-landscape:text-xs tablet-landscape:h-76"
 			>
@@ -303,7 +303,7 @@
 			<footer
 				class="grid shrink-0 grid-cols-3 items-center border-t border-[#C8964E]/45 bg-[#1E242E]/95 px-5 py-2.5 sm:px-7 mobile-landscape:px-4 mobile-landscape:py-1.5"
 			>
-				<!-- Column 1 (Left): Back Button (Hidden on Page 1 & Summary, preserves exact column width) -->
+				<!-- Column 1 (Left): Back Button -->
 				<div class="flex items-center justify-start">
 					<button
 						type="button"
@@ -318,7 +318,7 @@
 					</button>
 				</div>
 
-				<!-- Column 2 (Center): Diamond Page Indicator Dots (Always dead-center in the exact same spot) -->
+				<!-- Column 2 (Center): Diamond Page Indicator Dots -->
 				<div class="flex items-center justify-center">
 					{#if isSummaryMode}
 						<span
@@ -343,7 +343,7 @@
 					{/if}
 				</div>
 
-				<!-- Column 3 (Right): Restart + Done on Final Page / Summary Mode (Invisible placeholder on Pages 1..3) -->
+				<!-- Column 3 (Right): Restart + Done on Final Page / Summary Mode -->
 				<div class="flex items-center justify-end gap-2">
 					{#if isFinalPage || isSummaryMode}
 						<button
