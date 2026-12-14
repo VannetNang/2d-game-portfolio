@@ -8,7 +8,7 @@ const BGM_LOBBY_SRC = '/audios/world-lobby-chill.mp3';
 const SFX_CLICK_VOLUME = 0.45;
 const SFX_EXIT_VOLUME = 0.55;
 const BGM_WORLD_VOLUME = 0.25;
-const BGM_LOBBY_VOLUME = 0.35;
+const BGM_LOBBY_VOLUME = 0.55;
 const BGM_ENTRY_DELAY_MS = 500;
 
 const UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'click'] as const;

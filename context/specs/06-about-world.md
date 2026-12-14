@@ -1,5 +1,3 @@
-git checkout -b feat/unit-06-about-world && mkdir -p context/specs && cat << 'EOF' > context/specs/06-about-world.md
-
 # Unit 06 Specification — `/about` Scenic World & Reusable RPG Narrator Dialogue (`InfoWorldDialog.svelte`)
 
 ## 1. Overview & Incremental Roadmap

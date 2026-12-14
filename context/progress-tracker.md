@@ -51,14 +51,15 @@ Update this file after every meaningful implementation change.
   - Added `viewport-fit=cover` to `src/app.html` with `env(safe-area-inset-left/right)` padding in `Topbar.svelte` and `TopbarEyeToggle.svelte` for notched iOS devices, capped `@custom-variant mobile-landscape` at `max-width: 960px` in `src/routes/layout.css` so iPad on-screen keyboards don't trigger phone-landscape layouts, kept `text-base` (`16px`) across all breakpoints on the `/worlds` search `<input>` to prevent iOS focus auto-zoom, and converted `errorMessage` in `src/routes/worlds/+page.svelte` to `$derived` for live EN / 日本語 translation.
 - **Unit 05 Complete.**
 - **Unit 06 — Planning & Spec (`context/specs/06-about-world.md`):** Finalized Unit 06 incremental breakdown (`6A` scenic stage & idle door placement, `6B` reusable `InfoWorldDialog.svelte` + `SkillProgressCard.svelte` + `aboutData.ts`, `6C` 5-page About content rendering, `6D` remaining worlds).
+- **Unit 06 — Increment 6A:** Branch `feat/unit-06-about-world` + `/about` bottom-anchored `16:9` background (`static/images/about-bg.jpeg`) and idle `PlayerCharacter` centered on the bottom-left wooden door.
+- **Unit 06 — Increment 6B:** Created `src/lib/data/aboutData.ts` (typed bilingual `en` & N4 `ja` data for all 5 pages + dialog chrome labels), `src/lib/components/SkillProgressCard.svelte` (inline SVG icons + RPG percentage progress bar), and `src/lib/components/InfoWorldDialog.svelte` (reusable NPC narrator dialogue shell with `1 / N` header, typewriter effect + click/`Enter`/`Space` instant complete, zero-shift fixed geometry, `◀ Back`, `Skip` + `Next ▶`, `Restart ↺` + `Done ✓`); verified with `npm run check` and `npm run build`.
 
 ## In Progress
 
-- **Unit 06 — Increment 6A:** Branch `feat/unit-06-about-world` + `/about` bottom-anchored `16:9` background (`static/images/about-bg.jpeg`) and idle `PlayerCharacter` centered on the bottom-left wooden door.
+- **Unit 06 — Increment 6C:** Wire all 5 `/about` dialogue pages (`Welcome`, `Profile & Languages`, `Education & Courses`, `Categorized Tech Skills`, `Summary`) into `InfoWorldDialog` on `src/routes/about/+page.svelte`.
 
 ## Next Up
 
-- **Unit 06 — Increment 6B:** Reusable `InfoWorldDialog.svelte`, `SkillProgressCard.svelte`, and bilingual `src/lib/data/aboutData.ts`.
 - **Unit 06 — Increment 6C:** Render all 5 `/about` dialogue pages (`Welcome`, `Profile & Languages`, `Education & Courses`, `Categorized Tech Skills`, `Summary`) inside `InfoWorldDialog`.
 - **Unit 07 — Increment 7A:** Implement `/projects` reusing `InfoWorldDialog.svelte`.
 
