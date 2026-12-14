@@ -1,40 +1,33 @@
-import type { Lang } from '#lib/stores/i18n.svelte.ts';
-
-export interface DialogChromeLabels {
-	npcName: string;
-	worldLabel: string;
-	back: string;
-	skip: string;
-	next: string;
-	restart: string;
-	done: string;
-}
-
-export interface LanguageProficiency {
-	id: 'khmer' | 'english' | 'japanese';
-	name: Record<Lang, string>;
-	levelLabel: Record<Lang, string>;
-	percent: number;
-}
-
-export interface EducationEntry {
-	id: string;
-	school: Record<Lang, string>;
-	period: string;
-	degree: Record<Lang, string>;
-	description: Record<Lang, string>;
-}
-
-export interface CourseEntry {
-	id: string;
-	title: Record<Lang, string>;
-	provider: string;
-	date: Record<Lang, string>;
-}
+export type DialogViewMode = 'story' | 'summary';
 
 export type SkillCategoryId = 'frontend' | 'backend' | 'database' | 'tools';
 
-export interface SkillItem {
+export interface BilingualText {
+	en: string;
+	ja: string;
+}
+
+export interface LanguageSkill {
+	id: string;
+	flagKey: 'kh' | 'en' | 'ja';
+	name: BilingualText;
+	levelLabel: BilingualText;
+}
+
+export interface InterestItem {
+	id: string;
+	icon: string;
+	label: BilingualText;
+}
+
+export interface EducationItem {
+	id: string;
+	school: BilingualText;
+	program: BilingualText;
+	period: string;
+}
+
+export interface TechSkillItem {
 	id: string;
 	name: string;
 	iconKey: string;
@@ -43,137 +36,135 @@ export interface SkillItem {
 
 export interface SkillCategory {
 	id: SkillCategoryId;
-	label: Record<Lang, string>;
-	skills: ReadonlyArray<SkillItem>;
+	label: BilingualText;
+	skills: ReadonlyArray<TechSkillItem>;
 }
 
-export const DIALOG_CHROME: Record<Lang, DialogChromeLabels> = {
+export const DIALOG_CHROME = {
 	en: {
 		npcName: 'NPC Guide',
 		worldLabel: 'ABOUT',
+		storyTab: 'Story',
+		summaryTab: 'Summary',
 		back: 'Back',
-		skip: 'Skip',
-		next: 'Next',
 		restart: 'Restart',
-		done: 'Done'
+		done: 'Done',
+		tapToContinue: 'Tap or click anywhere to continue ▼',
+		tapToSkip: 'Tap or click anywhere to skip ▸'
 	},
 	ja: {
 		npcName: '案内人NPC',
 		worldLabel: '自己紹介',
+		storyTab: 'ストーリー',
+		summaryTab: 'まとめ',
 		back: 'もどる',
-		skip: 'スキップ',
-		next: '次へ',
 		restart: '最初へ',
-		done: '完了'
+		done: '完了',
+		tapToContinue: '画面をタップ・クリックで次へ ▼',
+		tapToSkip: '画面をタップ・クリックでスキップ ▸'
 	}
-};
+} as const;
 
-export const ABOUT_NARRATOR_LINES: Record<Lang, readonly [string, string, string, string, string]> =
+export const ABOUT_NARRATOR_LINES = {
+	en: [
+		"Welcome to Vannet's study, traveler! Step closer—this scroll reveals who he is, what drives him, and his life beyond code.",
+		'Every builder needs a training ground. Behold the academies and pathways where his engineering craft was forged.',
+		'Now open the armory—inspect the languages, frameworks, and tools he wields to bring worlds to life.',
+		'The full adventurer dossier, condensed onto a single parchment for quick inspection.'
+	],
+	ja: [
+		'ようこそ 旅人さん！ヴァンネットの 研究室へ 案内しましょう。この 巻物には 彼の 人柄と コード以外の 興味が 記されています。',
+		'すべての 作り手には 鍛錬の場が あります。彼が 技術を 磨いた 学び舎と パスウェイを ご覧ください。',
+		'武器庫を 開きましょう。彼が 世界を 形にするために 使いこなす 言語と フレームワークの 数々です。',
+		'冒険者の すべてを 一枚の 羊皮紙に まとめた クイック・ドシエです。'
+	]
+} as const;
+
+export const ABOUT_PAGE_TITLES = {
+	en: ['PROFILE & BACKGROUND', 'EDUCATION & PATHWAY', 'TECH ARSENAL', 'ADVENTURER SUMMARY'],
+	ja: ['プロフィール・背景', '学歴・ITパスウェイ', '技術スタック', '冒険者まとめ']
+} as const;
+
+export const ABOUT_PROFILE = {
+	name: { en: 'Nang Vannet', ja: 'ナン・ヴァンネット（Nang Vannet）' },
+	role: { en: 'Software Developer', ja: 'ソフトウェア開発者' },
+	bio: {
+		en: 'Loves turning ideas into real products people can actually use—crafting clean interfaces, dependable APIs, and interactive experiences from scratch.',
+		ja: 'アイデアを「実際に使えるプロダクト」へと形にすることが好きです。洗練されたUI、堅牢なAPI、そして遊び心ある体験をゼロから作り上げます。'
+	},
+	location: { en: 'Phnom Penh, Cambodia', ja: 'プノンペン・カンボジア' },
+	interestsHeading: { en: 'Outside of Coding', ja: 'コード以外の趣味・興味' },
+	languagesHeading: { en: 'Languages', ja: '言語スキル' }
+} as const;
+
+export const ABOUT_INTERESTS: ReadonlyArray<InterestItem> = [
 	{
-		en: [
-			"Welcome to the About World! Step inside the developer's study room. Click Next to explore who I am, my education, my core tech stack, and an at-a-glance summary.",
-			"Hello, I'm Nang Vannet—a Full-Stack Web & Systems Developer based in Phnom Penh, Cambodia, turning ideas into usable digital products with thoughtful UX/UI.",
-			'Here is my academic background and certified training path.',
-			'Explore my core engineering toolkit by category below.',
-			'Here is a quick summary of my profile, languages, and core tech stack.'
-		],
-		ja: [
-			'ABOUTワールドへ ようこそ！ここは 私の 部屋です。『次へ』を 押して、私の こと、学校、使える 技術を 見てください。',
-			'初めまして、ナン・ヴァンネット (Nang Vannet) です。カンボジアの プノンペンで Webや システムを 作っています。使いやすい デザイン (UX/UI)で アイデアを 形に します。',
-			'私の 学校と オンラインコースの 勉強です。',
-			'カテゴリごとに 私の 使える 技術を 見てください。',
-			'私の 自己紹介、言語、得意な 技術の まとめです。'
-		]
-	};
-
-export const ABOUT_PAGE_TITLES: Record<Lang, readonly [string, string, string, string, string]> = {
-	en: ['Welcome', 'Profile & Languages', 'Education & Courses', 'Tech Skills', 'Summary'],
-	ja: ['ようこそ', '私について', '学校・勉強', '使える 技術', 'まとめ']
-};
-
-export const ABOUT_LANGUAGES: ReadonlyArray<LanguageProficiency> = [
-	{
-		id: 'khmer',
-		name: { en: 'Khmer', ja: 'クメール語' },
-		levelLabel: { en: 'Native', ja: '母国語' },
-		percent: 100
+		id: 'gaming',
+		icon: '🎮',
+		label: { en: 'Gaming', ja: 'ゲーム' }
 	},
 	{
-		id: 'english',
-		name: { en: 'English', ja: '英語' },
-		levelLabel: { en: 'Fluent', ja: '上手' },
-		percent: 80
+		id: 'hangout',
+		icon: '☕',
+		label: { en: 'Hanging Out', ja: '友人との時間' }
 	},
 	{
-		id: 'japanese',
-		name: { en: 'Japanese', ja: '日本語' },
-		levelLabel: { en: 'JLPT N4 Level — Active Learning', ja: 'N4レベル・勉強中' },
-		percent: 50
+		id: 'building',
+		icon: '🛠️',
+		label: { en: 'Building Projects', ja: '個人開発・プロジェクト制作' }
+	},
+	{
+		id: 'discover',
+		icon: '🧭',
+		label: { en: 'Discovering New Tech', ja: '新しい技術の発見' }
 	}
 ];
 
-export const ABOUT_EDUCATION: ReadonlyArray<EducationEntry> = [
+export const ABOUT_LANGUAGES: ReadonlyArray<LanguageSkill> = [
+	{
+		id: 'khmer',
+		flagKey: 'kh',
+		name: { en: 'Khmer', ja: 'クメール語' },
+		levelLabel: { en: 'Native', ja: 'Native' }
+	},
+	{
+		id: 'english',
+		flagKey: 'en',
+		name: { en: 'English', ja: '英語' },
+		levelLabel: { en: 'Fluent', ja: 'Fluent' }
+	},
+	{
+		id: 'japanese',
+		flagKey: 'ja',
+		name: { en: 'Japanese', ja: '日本語' },
+		levelLabel: { en: 'N4 Level', ja: 'N4レベル' }
+	}
+];
+
+export const ABOUT_EDUCATION: ReadonlyArray<EducationItem> = [
 	{
 		id: 'aupp',
 		school: {
 			en: 'American University of Phnom Penh (AUPP)',
-			ja: 'American University of Phnom Penh (AUPP)'
+			ja: 'American University of Phnom Penh（AUPP）'
 		},
-		period: '2023 - 2026',
-		degree: {
+		program: {
 			en: 'Bachelor of Science in Software Development',
-			ja: 'ソフトウェアかいはつ (Bachelor of Science in Software Development)'
+			ja: 'ソフトウェア開発学士課程'
 		},
-		description: {
-			en: 'Majoring in full-stack modern web and mobile development.',
-			ja: 'Webや アプリの 作り方を 勉強しました。'
-		}
+		period: 'Sep 2023 – Dec 2026'
 	},
 	{
-		id: 'beltei',
+		id: 'nextmake',
 		school: {
-			en: 'BELTEI International School',
-			ja: 'BELTEI International School'
+			en: 'Japanese IT Pathway Program (NEXTMAKE)',
+			ja: '日本ITパスウェイプログラム（NEXTMAKE）'
 		},
-		period: '2017 - 2022',
-		degree: {
-			en: 'High School Diploma',
-			ja: '高校 卒業'
+		program: {
+			en: 'Japan Software Engineering Career Track',
+			ja: '日本向けソフトウェアエンジニア育成コース'
 		},
-		description: {
-			en: 'Completed secondary studies.',
-			ja: '高校の 勉強を 終わりました。'
-		}
-	}
-];
-
-export const ABOUT_COURSES: ReadonlyArray<CourseEntry> = [
-	{
-		id: 'meta-rn',
-		title: {
-			en: 'React Native Programming',
-			ja: 'React Native Programming'
-		},
-		provider: 'Meta',
-		date: { en: 'July 2025', ja: '2025年 7月' }
-	},
-	{
-		id: 'google-ux',
-		title: {
-			en: 'Google UX/UI Design Certificate',
-			ja: 'Google UX/UI Design Certificate'
-		},
-		provider: 'Google',
-		date: { en: 'April 2025', ja: '2025年 4月' }
-	},
-	{
-		id: 'meta-react',
-		title: {
-			en: 'Frontend Programming with React',
-			ja: 'React Programming with React'
-		},
-		provider: 'Meta',
-		date: { en: 'January 2025', ja: '2025年 1月' }
+		period: 'Sep 2025 – Sep 2027'
 	}
 ];
 
@@ -182,22 +173,24 @@ export const ABOUT_SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
 		id: 'frontend',
 		label: { en: 'Frontend', ja: 'フロントエンド' },
 		skills: [
-			{ id: 'typescript', name: 'TypeScript', iconKey: 'typescript', percent: 90 },
+			{ id: 'react', name: 'React', iconKey: 'react', percent: 85 },
+			{ id: 'nextjs', name: 'Next.js', iconKey: 'nextjs', percent: 85 },
+			{ id: 'typescript', name: 'TypeScript', iconKey: 'typescript', percent: 85 },
 			{ id: 'sveltekit', name: 'SvelteKit', iconKey: 'sveltekit', percent: 80 },
-			{ id: 'react', name: 'React', iconKey: 'react', percent: 80 },
-			{ id: 'nextjs', name: 'Next.js', iconKey: 'nextjs', percent: 80 },
-			{ id: 'vue3', name: 'Vue 3', iconKey: 'vue', percent: 80 },
-			{ id: 'uxui', name: 'UX/UI Design', iconKey: 'uxui', percent: 80 },
-			{ id: 'react-native', name: 'React Native', iconKey: 'reactnative', percent: 50 }
+			{ id: 'vue', name: 'Vue 3', iconKey: 'vue', percent: 75 },
+			{ id: 'uxui', name: 'UX / UI Design', iconKey: 'uxui', percent: 75 },
+			{ id: 'reactnative', name: 'React Native', iconKey: 'reactnative', percent: 60 }
 		]
 	},
 	{
 		id: 'backend',
 		label: { en: 'Backend', ja: 'バックエンド' },
 		skills: [
-			{ id: 'laravel', name: 'Laravel (PHP)', iconKey: 'laravel', percent: 80 },
+			{ id: 'restapi', name: 'REST API', iconKey: 'restapi', percent: 90 },
+			{ id: 'laravel', name: 'Laravel', iconKey: 'laravel', percent: 85 },
 			{ id: 'express', name: 'Express.js', iconKey: 'express', percent: 80 },
-			{ id: 'fastapi', name: 'FastAPI', iconKey: 'fastapi', percent: 80 }
+			{ id: 'websocket', name: 'WebSocket', iconKey: 'websocket', percent: 80 },
+			{ id: 'fastapi', name: 'FastAPI', iconKey: 'fastapi', percent: 75 }
 		]
 	},
 	{
@@ -206,51 +199,19 @@ export const ABOUT_SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
 		skills: [
 			{ id: 'postgresql', name: 'PostgreSQL', iconKey: 'postgresql', percent: 80 },
 			{ id: 'mysql', name: 'MySQL', iconKey: 'mysql', percent: 80 },
-			{ id: 'mongodb', name: 'MongoDB', iconKey: 'mongodb', percent: 80 },
-			{ id: 'neon', name: 'Neon', iconKey: 'neon', percent: 80 },
-			{ id: 'supabase', name: 'Supabase', iconKey: 'supabase', percent: 60 }
+			{ id: 'mongodb', name: 'MongoDB', iconKey: 'mongodb', percent: 75 },
+			{ id: 'supabase', name: 'Supabase', iconKey: 'supabase', percent: 75 },
+			{ id: 'neon', name: 'Neon', iconKey: 'neon', percent: 75 }
 		]
 	},
 	{
 		id: 'tools',
-		label: { en: 'Tools & AI', ja: 'ツール・AI' },
+		label: { en: 'Tools, Auth & AI', ja: 'ツール・認証・AI' },
 		skills: [
-			{ id: 'github', name: 'GitHub', iconKey: 'github', percent: 90 },
-			{ id: 'vercel', name: 'Vercel', iconKey: 'vercel', percent: 90 },
-			{ id: 'ai-agent', name: 'AI Agent', iconKey: 'ai', percent: 90 },
-			{ id: 'render', name: 'Render', iconKey: 'render', percent: 80 },
-			{ id: 'cloudflare', name: 'Cloudflare', iconKey: 'cloudflare', percent: 70 }
+			{ id: 'github', name: 'Git & GitHub', iconKey: 'github', percent: 85 },
+			{ id: 'ai', name: 'AI Agents & Workflows', iconKey: 'ai', percent: 80 },
+			{ id: 'cloudflare', name: 'Cloudflare & Vercel', iconKey: 'cloudflare', percent: 75 },
+			{ id: 'keycloak', name: 'Keycloak (IAM / SSO)', iconKey: 'keycloak', percent: 40 }
 		]
 	}
 ];
-
-export const ABOUT_SUMMARY = {
-	name: {
-		en: 'Nang Vannet',
-		ja: 'ナン・ヴァンネット (Nang Vannet)'
-	},
-	role: {
-		en: 'Full-Stack Web & Systems Developer',
-		ja: 'フルスタックWeb開発者'
-	},
-	education: {
-		en: 'B.S. in Software Development — American University of Phnom Penh (AUPP)',
-		ja: 'AUPPだいがく ソフトウェア開発 卒業'
-	},
-	coreStack: [
-		{ id: 'sum-ts', name: 'TypeScript', iconKey: 'typescript', percent: 90 },
-		{ id: 'sum-sveltekit', name: 'SvelteKit', iconKey: 'sveltekit', percent: 80 },
-		{ id: 'sum-react', name: 'React', iconKey: 'react', percent: 80 },
-		{ id: 'sum-nextjs', name: 'Next.js', iconKey: 'nextjs', percent: 80 },
-		{ id: 'sum-vue3', name: 'Vue 3', iconKey: 'vue', percent: 80 },
-		{ id: 'sum-laravel', name: 'Laravel', iconKey: 'laravel', percent: 80 },
-		{ id: 'sum-express', name: 'Express.js', iconKey: 'express', percent: 80 },
-		{ id: 'sum-fastapi', name: 'FastAPI', iconKey: 'fastapi', percent: 80 },
-		{ id: 'sum-postgresql', name: 'PostgreSQL', iconKey: 'postgresql', percent: 80 },
-		{ id: 'sum-mysql', name: 'MySQL', iconKey: 'mysql', percent: 80 },
-		{ id: 'sum-mongodb', name: 'MongoDB', iconKey: 'mongodb', percent: 80 },
-		{ id: 'sum-github', name: 'GitHub', iconKey: 'github', percent: 90 },
-		{ id: 'sum-vercel', name: 'Vercel', iconKey: 'vercel', percent: 90 },
-		{ id: 'sum-ai', name: 'AI Agent', iconKey: 'ai', percent: 90 }
-	] as ReadonlyArray<SkillItem>
-} as const;
