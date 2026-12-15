@@ -12,6 +12,7 @@
 		narratorLines: ReadonlyArray<string>;
 		pageTitles?: ReadonlyArray<string>;
 		advanceTick?: number;
+		instantTick?: number;
 		totalPages: number;
 		currentPage?: number;
 		showModeToggle?: boolean;
@@ -23,6 +24,7 @@
 		narratorLines,
 		pageTitles = [],
 		advanceTick = 0,
+		instantTick = 0,
 		totalPages,
 		currentPage = $bindable(1),
 		showModeToggle = false,
@@ -50,6 +52,7 @@
 	let mobileShowBoard = $state(false);
 	let skipTypingOnce = false;
 	let lastHandledTick = 0;
+	let lastInstantTick = 0;
 
 	$effect(() => {
 		const totalWords = wordTokens.length;
@@ -123,6 +126,15 @@
 		if (advanceTick === 0 || advanceTick === lastHandledTick) return;
 		lastHandledTick = advanceTick;
 		stepForward();
+	});
+
+	$effect(() => {
+		if (instantTick === 0 || instantTick === lastInstantTick) return;
+		lastInstantTick = instantTick;
+		skipTypingOnce = true;
+		visibleWordCount = wordTokens.length;
+		isTyping = false;
+		mobileShowBoard = true;
 	});
 
 	let displayedNarration = $derived(wordTokens.slice(0, visibleWordCount).join(''));
@@ -331,7 +343,7 @@
 
 			<!-- Fixed-Height Detail Content Area (Full room on mobile-landscape since NPC box hides!) -->
 			<div
-				class="h-92 overflow-y-auto px-6 py-5 text-left text-base sm:h-104 sm:px-7 mobile-landscape:h-52 mobile-landscape:px-4 mobile-landscape:py-2.5 mobile-landscape:text-xs tablet-landscape:h-76"
+				class="h-92 scrollbar-none overflow-y-auto px-6 py-5 text-left text-base sm:h-104 sm:px-7 mobile-landscape:h-52 mobile-landscape:px-4 mobile-landscape:py-2.5 mobile-landscape:text-xs tablet-landscape:h-76 [&::-webkit-scrollbar]:hidden"
 			>
 				{@render children?.()}
 			</div>
