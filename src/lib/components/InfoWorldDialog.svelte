@@ -309,7 +309,7 @@
 					◆ {activeBoardTitle} ◆
 				</h2>
 
-				{#if showModeToggle}
+				<!-- {#if showModeToggle}
 					<div
 						class="hidden items-center rounded-md border border-[#C8964E] bg-[#3B2415] p-0.5 mobile-landscape:flex"
 						role="tablist"
@@ -338,7 +338,7 @@
 							{chrome.summaryTab}
 						</button>
 					</div>
-				{/if}
+				{/if} -->
 			</div>
 
 			<!-- Fixed-Height Detail Content Area (Full room on mobile-landscape since NPC box hides!) -->
