@@ -343,7 +343,7 @@
 
 			<!-- Fixed-Height Detail Content Area (Full room on mobile-landscape since NPC box hides!) -->
 			<div
-				class="h-92 [scrollbar-width:none] overflow-y-auto px-6 py-5 text-left text-base sm:h-104 sm:px-7 mobile-landscape:h-52 mobile-landscape:px-4 mobile-landscape:py-2.5 mobile-landscape:text-xs tablet-landscape:h-76 [&::-webkit-scrollbar]:hidden"
+				class="h-92 scrollbar-none overflow-y-auto px-6 py-5 text-left text-base sm:h-104 sm:px-7 mobile-landscape:h-52 mobile-landscape:px-4 mobile-landscape:py-2.5 mobile-landscape:text-xs tablet-landscape:h-76 [&::-webkit-scrollbar]:hidden"
 			>
 				{@render children?.()}
 			</div>
