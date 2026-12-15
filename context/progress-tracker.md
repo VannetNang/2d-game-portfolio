@@ -1,5 +1,3 @@
-cat << 'EOF' > context/progress-tracker.md
-
 # Progress Tracker
 
 Update this file after every meaningful implementation change.
@@ -11,11 +9,12 @@ Update this file after every meaningful implementation change.
 - Completed — Unit 03: World Selection Lobby (`/worlds`) & Zero-Shift HUD Polish
 - Completed — Unit 04: 2D `START` Temple World Map & Calibrated Hitbox Data
 - Completed — Unit 05: Player Sprite, Slope-Aware Physics Engine & Controls
-- In Progress — Unit 06: RPG Dialogue & Portfolio Content Worlds (`/about` broken into Increments `6A`, `6B`, `6C`, then `/projects`, `/experiences`, `/contact` in `6D`)
+- Completed — Unit 06: `/about` World RPG NPC Guide & Detail Board (`/about`)
+- In Progress — Unit 07: `/projects` World (`Increment 7A` & `Increment 7B`)
 
 ## Current Goal
 
-- Execute **Unit 06 — Increment 6A**: Checkout `feat/unit-06-about-world`, mount `/images/about-bg.jpeg` on `/about` (`100%` desktop, `80%` tablet landscape, `65%` mobile landscape), and position `PlayerCharacter` in idle stance centered on the bottom-left door.
+- Execute **Unit 07 — Increment 7A**: Checkout `feat/unit-07-projects-world`, finalize `context/specs/07-projects-world.md`, create `src/lib/data/projectsData.ts`, and mount `/images/projects-bg.jpeg` with idle `PlayerCharacter` at the bottom-left entrance door.
 
 ## Completed
 
@@ -50,18 +49,26 @@ Update this file after every meaningful implementation change.
   - Built `src/lib/components/TopbarEyeToggle.svelte` (`inline` and `floating` variants) and `src/lib/utils/topbarCookie.ts` (`voki_eye_toggle`), loaded `topbarOpen` in `src/routes/+layout.server.ts`, initialized `Topbar.svelte` via `untrack(() => initialOpen)`, and moved `portrait-gate` gating to pure CSS wrappers in `src/routes/+layout.svelte` for zero-flash SSR/SEO hydration.
   - Added `viewport-fit=cover` to `src/app.html` with `env(safe-area-inset-left/right)` padding in `Topbar.svelte` and `TopbarEyeToggle.svelte` for notched iOS devices, capped `@custom-variant mobile-landscape` at `max-width: 960px` in `src/routes/layout.css` so iPad on-screen keyboards don't trigger phone-landscape layouts, kept `text-base` (`16px`) across all breakpoints on the `/worlds` search `<input>` to prevent iOS focus auto-zoom, and converted `errorMessage` in `src/routes/worlds/+page.svelte` to `$derived` for live EN / 日本語 translation.
 - **Unit 05 Complete.**
-- **Unit 06 — Planning & Spec (`context/specs/06-about-world.md`):** Finalized Unit 06 incremental breakdown (`6A` scenic stage & idle door placement, `6B` reusable `InfoWorldDialog.svelte` + `SkillProgressCard.svelte` + `aboutData.ts`, `6C` 5-page About content rendering, `6D` remaining worlds).
-- **Unit 06 — Increment 6A:** Branch `feat/unit-06-about-world` + `/about` bottom-anchored `16:9` background (`static/images/about-bg.jpeg`) and idle `PlayerCharacter` centered on the bottom-left wooden door.
+- **Unit 06 — Increment 6A:** Created `feat/unit-06-about-world` branch, mounted `/images/about-bg.jpeg` (`100%` desktop, `80%` tablet landscape, `65%` mobile landscape) on `/about`, and positioned `PlayerCharacter` in idle stance centered on the bottom-left wooden door.
 - **Unit 06 — Increment 6B:** Created `src/lib/data/aboutData.ts` (typed bilingual `en` & N4 `ja` data for all 5 pages + dialog chrome labels), `src/lib/components/SkillProgressCard.svelte` (inline SVG icons + RPG percentage progress bar), and `src/lib/components/InfoWorldDialog.svelte` (reusable NPC narrator dialogue shell with `1 / N` header, typewriter effect + click/`Enter`/`Space` instant complete, zero-shift fixed geometry, `◀ Back`, `Skip` + `Next ▶`, `Restart ↺` + `Done ✓`); verified with `npm run check` and `npm run build`.
+- **Unit 06 — Increment 6C (RPG NPC Guide Banner, Detail Board & Responsive Polish):**
+  - Updated `src/lib/data/aboutData.ts` with 4 bilingual (`en` & N4 `ja`) story pages (`PROFILE & BACKGROUND`, `EDUCATION & PATHWAY`, `TECH ARSENAL`, `ADVENTURER SUMMARY`), `Google UX / UI Design Certificate (Coursera)` above `AUPP` and `NEXTMAKE` (`Sep 2025 – Ongoing`), and categorized skills (`Frontend`, `Backend`, `Database`, `Deployment` with separate `Cloudflare`, `Vercel`, and `Render` entries).
+  - Built `src/lib/components/NpcPortrait.svelte` (talking mouth animation synced with word-by-word typing), `src/lib/components/LanguageFlagBadge.svelte` (Cambodia, UK, Japan inline SVG flags), `src/lib/components/SkillBadge.svelte` (Shields.io-style brand badges), and `src/lib/components/SkillProgressCard.svelte` (borderless proficiency cards).
+  - Redesigned `src/lib/components/InfoWorldDialog.svelte` into a two-tier Castle Timber & Stone layout (top **NPC Guide** speech banner with animated skip/continue pill + bottom **Detail Board** with `data-no-advance` click isolation, unified `Story | Summary` tab routing directly to Page 4 without duplicate state, instant typing bypass on `◀ Back` or diamond page indicator clicks, and a locked 3-column footer with `◀ Back`, diamond pips, and `Next ▶` / `Restart ↺` + `Done ✓`).
+  - Added sequential mobile-landscape UX (`mobileShowBoard` swaps between NPC Guide speech and full-height Detail Board with a compact header `Story | Summary` toggle, scaled-down typography/badges/controls, and horizontal safe-area insets clearing the notch and HUD eye toggle) plus tablet-landscape spacing and tab offset polish; verified with `npm run check` and `npm run build`.
+- **Unit 06 Complete.**
 
 ## In Progress
 
-- **Unit 06 — Increment 6C:** Wire all 5 `/about` dialogue pages (`Welcome`, `Profile & Languages`, `Education & Courses`, `Categorized Tech Skills`, `Summary`) into `InfoWorldDialog` on `src/routes/about/+page.svelte`.
+- **Unit 07 — Increment 7A (Spec, Data & Stage Setup):** Checkout `feat/unit-07-projects-world`, finalize `context/specs/07-projects-world.md` (5 personal projects, `<SkillBadge />` core tech stacks, uniform 2-button links), create `src/lib/data/projectsData.ts`, and mount `/images/projects-bg.jpeg` with idle `PlayerCharacter` at `(228, 824)`.
+- **Unit 07 — Increment 7B (6-Page Projects UI & Responsive Polish):** Render Pages 1–5 project detail boards and Page 6 2-column Summary grid inside `InfoWorldDialog.svelte`, verify door alignment and desktop/tablet/mobile-landscape layouts with `npm run check` and `npm run build`.
 
 ## Next Up
 
-- **Unit 06 — Increment 6C:** Render all 5 `/about` dialogue pages (`Welcome`, `Profile & Languages`, `Education & Courses`, `Categorized Tech Skills`, `Summary`) inside `InfoWorldDialog`.
-- **Unit 07 — Increment 7A:** Implement `/projects` reusing `InfoWorldDialog.svelte`.
+- **Unit 07 — Increment 7A:** Finalize `context/specs/07-projects-world.md`, create `src/lib/data/projectsData.ts`, and mount `/images/projects-bg.jpeg` with idle `PlayerCharacter` on `/projects`.
+- **Unit 07 — Increment 7B:** Wire all 6 pages (`Online Shopping System`, `POS & Inventory System`, `Course Management System`, `Khmer Festival Digital Archive`, `3D Developer Portfolio`, and `Projects Summary`) into `InfoWorldDialog` on `src/routes/projects/+page.svelte` and verify across viewports.
+- **Unit 08:** Implement `/experiences` reusing `InfoWorldDialog.svelte` (internship & work systems).
+- **Unit 09:** Implement `/contact` reusing `InfoWorldDialog.svelte` (direct social buttons + PDF resume download).
 
 ## Open Questions
 
@@ -74,14 +81,14 @@ Update this file after every meaningful implementation change.
 - **Edge-to-edge iOS safe-area handling (`viewport-fit=cover`):** Enabled `viewport-fit=cover` in `src/app.html` paired with `env(safe-area-inset-left/right)` padding in `Topbar.svelte` and `TopbarEyeToggle.svelte`, and enforced `text-base` (`16px`) on text inputs to prevent iOS Safari focus pinch-zoom.
 - **Fixed-width right Topbar container (`min-[1440px]:w-114 justify-end`):** Keeps center navigation tabs pinned in the exact same position across all routes while allowing `EN | 日本語` and `Sound` controls to slide flush right when `Exit` is hidden in `/worlds`.
 - **Normalized `1600 × 900` world coordinate grid & frame-0 camera alignment:** `StartWorld.svelte` preloads `/images/world-bg.jpeg` in `<svelte:head>`, aligns initial frame-0 viewport offsets via CSS (`items-end` + `translate-x-[-10%]` / `translate-x-[-17.53%]`) before handing off to `translate3d` camera tracking, and maps `PLATFORMS` (with optional `yEnd` slopes), `LADDERS`, and `PORTALS` (`route` or intra-map `targetSpawn`) via percentage CSS.
-- **Static scenic interior worlds (`/about`, `/projects`, `/experiences`, `/contact`):** Content worlds reuse the `16:9` bottom-anchored stage (`items-end`, `100%` desktop, `80%` tablet landscape, `65%` mobile landscape) with an idle `PlayerCharacter` centered on the bottom-left entrance door—no platformer physics, walking, or touch joystick—and float a universal `InfoWorldDialog.svelte` (`1 / N` pagination, `NPC Guide` / `案内人NPC` header, typewriter text with click/`Enter`/`Space` instant complete, `Skip` + `Next ▶` / `Restart ↺` + `Done ✓` controls, and fixed dimensions so toggling EN / N4 JA never shifts or stretches the UI).
-- **Skills in `/about`:** Kept skills (Frontend, Backend, Database, Tools & AI) inside `/about` using shared `SkillProgressCard.svelte` badges (`[Icon] + [Title]` on top, `[Progress Bar with % inside]` below) rather than adding a 6th door or extra Topbar link.
+- **Static scenic interior worlds (`/about`, `/projects`, `/experiences`, `/contact`):** Content worlds reuse the `16:9` bottom-anchored stage (`items-end`, `100%` desktop, `80%` tablet landscape, `65%` mobile landscape) with an idle `PlayerCharacter` centered on the bottom-left entrance door—no platformer physics, walking, or touch joystick—and render `InfoWorldDialog.svelte` (top **NPC Guide** speech banner with `NpcPortrait` + word-by-word typing, bottom **Detail Board** protected by `data-no-advance`, unified `Story | Summary` tab jumping straight to the final page, diamond page indicators, and sequential single-card toggling on `mobile-landscape` to prevent vertical clipping).
+- **Personal projects vs. experiences separation:** `/projects` showcases personal builds exclusively with uniform 2-button links (`Live Demo` / `Video Demo` + `Source Code`) and handles demo credentials inside the deployed apps; internal internship and work systems live in `/experiences`.
+- **Skills in `/about`:** Kept skills (`Frontend`, `Backend`, `Database`, `Deployment`) inside `/about` using shared `SkillProgressCard.svelte` badges (`[Icon] + [Title]` on top, `[Progress Bar with % inside]` below) rather than adding a 6th door or extra Topbar link.
 - **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
-- **Data format:** Using TypeScript (`aboutData.ts`, etc.) instead of JSON for compile-time type safety on bilingual content (`en` and N4 `ja`).
+- **Data format:** Using TypeScript (`aboutData.ts`, `projectsData.ts`, etc.) instead of JSON for compile-time type safety on bilingual content (`en` and N4 `ja`).
 - **Audio architecture:** Using `.mp3` assets in `static/audios/` (`button-click.mp3` shared across UI interactions, `exit-sound.mp3` for leaving a world, `main-world-bgm-chill.mp3` for in-world routes with a 500ms entry delay from `/worlds`, and `world-lobby-chill.mp3` for `/worlds`).
 - **Theme token naming:** `--color-canvas` (`bg-canvas`) is used for the `#0D253F` background so Tailwind's `text-base` font-size utility can be used without CSS property collisions.
 
 ## Session Notes
 
-- Unit 05 merged; starting Increment 6A on `feat/unit-06-about-world` with `/about` background stage and idle door placement.
-  EOF
+- Unit 06 (`/about`) merged; starting Unit 07 (`Increment 7A` & `Increment 7B`) on `feat/unit-07-projects-world`.
