@@ -18,6 +18,10 @@
 	const leftPct = `${(DOOR_PLAYER_X / 1600) * 100}%`;
 	const topPct = `${(DOOR_PLAYER_Y / 900) * 100}%`;
 
+	// Matches SkillBadge.svelte exact height, min-width, and horizontal padding
+	const ACTION_BADGE_BASE =
+		'inline-flex h-9 min-w-32 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-bold tracking-wider uppercase shadow-xs transition-colors select-none mobile-landscape:h-6 mobile-landscape:min-w-22 mobile-landscape:gap-1 mobile-landscape:px-2 mobile-landscape:text-[10px]';
+
 	let advanceTick = $state(0);
 	let currentPage = $state(1);
 
@@ -26,6 +30,7 @@
 	let narratorLines = $derived(PROJECTS_NARRATOR_LINES[lang]);
 	let pageTitles = $derived(PROJECTS_PAGE_TITLES[lang]);
 	let activeProject = $derived(PERSONAL_PROJECTS[currentPage - 1] ?? PERSONAL_PROJECTS[0]);
+	let activeDemoUrl = $derived(activeProject.liveUrl || activeProject.youtubeUrl || '');
 
 	function handleStageClick(event: MouseEvent): void {
 		const target = event.target as HTMLElement | null;
@@ -86,14 +91,14 @@
 			bind:currentPage
 		>
 			{#if currentPage === 6}
-				<!-- Page 6: Summary Grid (Title + Core Tech Stack + Action Links) -->
+				<!-- Page 6: Summary Grid (Title + Core Tech Stack + SkillBadge-Matched Action Links) -->
 				<div
 					class="grid grid-cols-1 gap-3 sm:grid-cols-2 mobile-landscape:grid-cols-2 mobile-landscape:gap-2"
 				>
 					{#each PERSONAL_PROJECTS as project (project.id)}
 						{@const hasAnyLink = Boolean(project.liveUrl || project.youtubeUrl || project.repoUrl)}
 						<div
-							class="flex flex-col justify-between gap-2.5 rounded-xl bg-[#1A2029]/90 p-3.5 mobile-landscape:gap-1.5 mobile-landscape:p-2.5"
+							class="flex flex-col justify-between gap-2.5 rounded-xl border border-white/5 bg-[#1A2029]/90 p-3.5 mobile-landscape:gap-1.5 mobile-landscape:p-2.5"
 						>
 							<div class="flex flex-col gap-2 mobile-landscape:gap-1.5">
 								<h3 class="text-base font-bold text-[#F5D08A] sm:text-lg mobile-landscape:text-xs">
@@ -113,7 +118,7 @@
 									<button
 										type="button"
 										onclick={() => openExternalLink(url)}
-										class="inline-flex cursor-pointer items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-emerald-500 mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[10px]"
+										class="{ACTION_BADGE_BASE} border-emerald-400/30 bg-emerald-600 text-white hover:bg-emerald-500"
 									>
 										<span>↗</span>
 										<span>{projectChrome.liveDemo}</span>
@@ -125,7 +130,7 @@
 									<button
 										type="button"
 										onclick={() => openExternalLink(url)}
-										class="inline-flex cursor-pointer items-center gap-1 rounded-md bg-red-600 px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-red-500 mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[10px]"
+										class="{ACTION_BADGE_BASE} border-red-400/30 bg-red-600 text-white hover:bg-red-500"
 									>
 										<span>▶</span>
 										<span>{projectChrome.videoDemo}</span>
@@ -137,7 +142,7 @@
 									<button
 										type="button"
 										onclick={() => openExternalLink(url)}
-										class="inline-flex cursor-pointer items-center gap-1 rounded-md bg-[#262D38] px-2.5 py-1 text-xs font-bold text-slate-100 transition-colors hover:bg-[#3B2415] hover:text-[#F5D08A] mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[10px]"
+										class="{ACTION_BADGE_BASE} border-slate-500/40 bg-[#262D38] text-slate-100 hover:border-[#E5B567]/60 hover:bg-[#3B2415] hover:text-[#F5D08A]"
 									>
 										<span>&lt;/&gt;</span>
 										<span>{projectChrome.sourceCode}</span>
@@ -146,7 +151,7 @@
 
 								{#if !hasAnyLink}
 									<span
-										class="rounded-md bg-[#262D38]/80 px-2.5 py-1 text-xs font-semibold text-slate-400 mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[10px]"
+										class="inline-flex h-9 min-w-32 items-center justify-center rounded-md border border-slate-600/30 bg-[#262D38]/80 px-3 text-xs font-semibold tracking-wider text-slate-400 uppercase mobile-landscape:h-6 mobile-landscape:min-w-22 mobile-landscape:px-2 mobile-landscape:text-[10px]"
 									>
 										{projectChrome.comingSoon}
 									</span>
@@ -156,83 +161,128 @@
 					{/each}
 				</div>
 			{:else}
-				<!-- Pages 1–5: Individual Project Detail -->
-				<div class="flex flex-col gap-4 mobile-landscape:gap-2">
-					<!-- Header: Title + 1-Sentence Summary + Action Buttons -->
-					<div class="flex flex-col gap-2 mobile-landscape:gap-1">
-						<div class="flex flex-wrap items-center justify-between gap-2">
+				<!-- Pages 1–5: 55% / 45% Split — Left Details + SkillBadge-Matched Buttons | Top-Locked 45% Preview -->
+				<div
+					class="grid grid-cols-1 gap-3 sm:grid-cols-[55fr_45fr] sm:items-start sm:gap-5 mobile-landscape:grid-cols-[55fr_45fr] mobile-landscape:gap-3"
+				>
+					<!-- Left Column (55%): Title, Summary, Tech Badges, What I Built & Action Buttons -->
+					<div class="flex flex-col gap-4 mobile-landscape:gap-1.5">
+						<div class="flex flex-col gap-1 mobile-landscape:gap-0.5">
 							<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-sm">
 								{activeProject.title[lang]}
 							</h3>
-
-							<div class="flex flex-wrap items-center gap-2 mobile-landscape:gap-1.5">
-								{#if activeProject.liveUrl}
-									{@const url = activeProject.liveUrl}
-									<button
-										type="button"
-										onclick={() => openExternalLink(url)}
-										class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-500 sm:text-sm mobile-landscape:rounded-md mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[11px]"
-									>
-										<span>↗</span>
-										<span>{projectChrome.liveDemo}</span>
-									</button>
-								{/if}
-
-								{#if activeProject.youtubeUrl}
-									{@const url = activeProject.youtubeUrl}
-									<button
-										type="button"
-										onclick={() => openExternalLink(url)}
-										class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1 text-xs font-bold text-white shadow-xs transition-colors hover:bg-red-500 sm:text-sm mobile-landscape:rounded-md mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[11px]"
-									>
-										<span>▶</span>
-										<span>{projectChrome.videoDemo}</span>
-									</button>
-								{/if}
-
-								{#if activeProject.repoUrl}
-									{@const url = activeProject.repoUrl}
-									<button
-										type="button"
-										onclick={() => openExternalLink(url)}
-										class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#1A2029] px-3 py-1 text-xs font-bold text-slate-100 transition-colors hover:bg-[#3B2415] hover:text-[#F5D08A] sm:text-sm mobile-landscape:rounded-md mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[11px]"
-									>
-										<span>&lt;/&gt;</span>
-										<span>{projectChrome.sourceCode}</span>
-									</button>
-								{/if}
-							</div>
+							<p
+								class="text-sm leading-snug text-slate-200 sm:text-base mobile-landscape:text-[11px] mobile-landscape:leading-snug"
+							>
+								{activeProject.summary[lang]}
+							</p>
 						</div>
 
-						<p
-							class="text-base leading-relaxed text-slate-200 mobile-landscape:text-[11px] mobile-landscape:leading-snug"
-						>
-							{activeProject.summary[lang]}
-						</p>
-					</div>
-
-					<!-- Core Tech Stack Badges -->
-					<div class="flex flex-wrap items-center gap-2 mobile-landscape:gap-1.5">
-						{#each activeProject.techStack as tech (tech.id)}
-							<SkillBadge name={tech.name} iconKey={tech.iconKey} />
-						{/each}
-					</div>
-
-					<!-- What I Built Bullets -->
-					<div class="flex flex-col gap-1.5 mobile-landscape:gap-1">
-						<h4 class="text-base font-bold text-[#F5D08A] sm:text-lg mobile-landscape:text-xs">
-							{projectChrome.builtHeading}
-						</h4>
-						<ul
-							class="flex flex-col gap-1.5 text-base text-slate-200 mobile-landscape:gap-1 mobile-landscape:text-[11px]"
-						>
-							{#each activeProject.highlights[lang] as bullet (bullet)}
-								<li class="flex items-start gap-2">
-									<span class="mt-0.5 text-xs text-[#E5B567]" aria-hidden="true">◆</span>
-									<span>{bullet}</span>
-								</li>
+						<!-- Core Tech Stack Badges -->
+						<div class="flex flex-wrap items-center gap-2 mobile-landscape:gap-1">
+							{#each activeProject.techStack as tech (tech.id)}
+								<SkillBadge name={tech.name} iconKey={tech.iconKey} />
 							{/each}
-						</ul>
+						</div>
+
+						<!-- What I Built Bullets -->
+						<div class="flex flex-col gap-1 mobile-landscape:gap-0.5">
+							<h4 class="text-sm font-bold text-[#F5D08A] sm:text-base mobile-landscape:text-xs">
+								{projectChrome.builtHeading}
+							</h4>
+							<ul
+								class="flex flex-col gap-1 text-sm text-slate-200 sm:text-base mobile-landscape:gap-0.5 mobile-landscape:text-[11px]"
+							>
+								{#each activeProject.highlights[lang] as bullet (bullet)}
+									<li class="flex items-start gap-2">
+										<span class="mt-1 text-xs text-[#E5B567]" aria-hidden="true">◆</span>
+										<span>{bullet}</span>
+									</li>
+								{/each}
+							</ul>
+						</div>
+
+						<!-- Action Buttons Below "What I Built" (Exact SkillBadge Height, Width & Padding) -->
+						<div class="flex flex-wrap items-center gap-2 pt-0.5 mobile-landscape:gap-1.5">
+							{#if activeProject.liveUrl}
+								{@const url = activeProject.liveUrl}
+								<button
+									type="button"
+									onclick={() => openExternalLink(url)}
+									class="{ACTION_BADGE_BASE} border-emerald-400/30 bg-emerald-600 text-white hover:bg-emerald-500"
+								>
+									<span>↗</span>
+									<span>{projectChrome.liveDemo}</span>
+								</button>
+							{/if}
+
+							{#if activeProject.youtubeUrl}
+								{@const url = activeProject.youtubeUrl}
+								<button
+									type="button"
+									onclick={() => openExternalLink(url)}
+									class="{ACTION_BADGE_BASE} border-red-400/30 bg-red-600 text-white hover:bg-red-500"
+								>
+									<span>▶</span>
+									<span>{projectChrome.videoDemo}</span>
+								</button>
+							{/if}
+
+							{#if activeProject.repoUrl}
+								{@const url = activeProject.repoUrl}
+								<button
+									type="button"
+									onclick={() => openExternalLink(url)}
+									class="{ACTION_BADGE_BASE} border-slate-500/40 bg-[#1A2029] text-slate-100 hover:border-[#E5B567]/60 hover:bg-[#3B2415] hover:text-[#F5D08A]"
+								>
+									<span>&lt;/&gt;</span>
+									<span>{projectChrome.sourceCode}</span>
+								</button>
+							{/if}
+						</div>
+					</div>
+
+					<!-- Right Column (45%): Top-Locked First-Page Screenshot Preview Frame -->
+					<div>
+						{#if activeProject.previewImage}
+							{#if activeDemoUrl}
+								<button
+									type="button"
+									onclick={() => openExternalLink(activeDemoUrl)}
+									class="group relative aspect-16/11 w-full cursor-pointer overflow-hidden rounded-xl border-2 border-[#E5B567]/40 bg-[#1A2029] shadow-md transition-colors hover:border-[#F5D08A] mobile-landscape:rounded-lg"
+									aria-label="{activeProject.title[lang]} — {projectChrome.previewLabel}"
+								>
+									<img
+										src={activeProject.previewImage}
+										alt="{activeProject.title[lang]} first page"
+										class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-103"
+									/>
+								</button>
+							{:else}
+								<div
+									class="relative aspect-16/11 w-full overflow-hidden rounded-xl border-2 border-[#E5B567]/30 bg-[#1A2029] shadow-md mobile-landscape:rounded-lg"
+								>
+									<img
+										src={activeProject.previewImage}
+										alt="{activeProject.title[lang]} first page"
+										class="h-full w-full object-cover object-top"
+									/>
+								</div>
+							{/if}
+						{:else}
+							<div
+								class="flex aspect-16/11 w-full flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#E5B567]/30 bg-[#1A2029]/75 p-4 text-center mobile-landscape:rounded-lg mobile-landscape:p-2"
+							>
+								<span
+									class="text-xs font-bold tracking-wider text-[#F5D08A]/80 uppercase mobile-landscape:text-[10px]"
+								>
+									{projectChrome.previewLabel}
+								</span>
+								<span class="text-xs text-slate-400 mobile-landscape:text-[9px]">
+									{projectChrome.previewPending}
+								</span>
+							</div>
+						{/if}
 					</div>
 				</div>
 			{/if}

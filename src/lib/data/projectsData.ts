@@ -15,6 +15,7 @@ export interface ProjectItem {
 		en: ReadonlyArray<string>;
 		ja: ReadonlyArray<string>;
 	};
+	previewImage?: string;
 	liveUrl?: string;
 	youtubeUrl?: string;
 	repoUrl?: string;
@@ -27,7 +28,9 @@ export const PROJECTS_CHROME = {
 		liveDemo: 'Live Demo',
 		videoDemo: 'Video Demo',
 		sourceCode: 'Source Code',
-		comingSoon: 'Links Soon'
+		comingSoon: 'Links Soon',
+		previewLabel: 'First Page Preview',
+		previewPending: 'Preview Coming Soon'
 	},
 	ja: {
 		techHeading: '技術スタック',
@@ -35,7 +38,9 @@ export const PROJECTS_CHROME = {
 		liveDemo: 'ライブデモ',
 		videoDemo: 'デモ動画',
 		sourceCode: 'ソースコード',
-		comingSoon: '準備中'
+		comingSoon: '準備中',
+		previewLabel: 'トップ画面プレビュー',
+		previewPending: 'プレビュー準備中'
 	}
 } as const;
 
@@ -107,6 +112,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'RESTful APIを設計・実装'
 			]
 		},
+		previewImage: '',
 		liveUrl: 'https://online-shopping-eta-nine.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/online-shopping.git'
 	},
@@ -140,7 +146,8 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'売上集計・在庫自動更新・レシート履歴機能を構築'
 			]
 		},
-		liveUrl: '',
+		previewImage: '',
+		liveUrl: 'https://khmer-festival-beta.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/pos-system.git'
 	},
 	{
@@ -174,6 +181,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'R2とCloudinaryで動画・ファイルストレージを連携'
 			]
 		},
+		previewImage: '',
 		youtubeUrl: 'https://youtu.be/6AT3ktaC1zk?si=_CgBXt1z21jYOkpM',
 		repoUrl: 'https://github.com/VannetNang/course-management-system.git'
 	},
@@ -204,6 +212,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'祭りのストーリー・日程・写真ギャラリーを分かりやすく整理'
 			]
 		},
+		previewImage: '',
 		liveUrl: 'https://khmer-festival-beta.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/khmer-festival.git'
 	},
@@ -233,7 +242,8 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'ブラウザで快適に動作するよう3Dモデルとライティングを最適化'
 			]
 		},
-		liveUrl: '',
+		previewImage: '',
+		liveUrl: 'https://khmer-festival-beta.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/3d-portfolio.git'
 	}
 ];

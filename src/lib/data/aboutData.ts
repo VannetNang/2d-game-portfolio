@@ -225,7 +225,6 @@ export const ABOUT_SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
 			{ id: 'vercel', name: 'Vercel', iconKey: 'vercel', percent: 80 },
 			{ id: 'render', name: 'Render', iconKey: 'render', percent: 80 },
 			{ id: 'cloudflare', name: 'Cloudflare', iconKey: 'cloudflare', percent: 70 },
-			{ id: 'keycloak', name: 'Keycloak', iconKey: 'keycloak', percent: 40 },
 			{ id: 'ai', name: 'AI Agents', iconKey: 'ai', percent: 80 }
 		]
 	}
