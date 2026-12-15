@@ -23,6 +23,7 @@
 		'inline-flex h-9 min-w-32 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-bold tracking-wider uppercase shadow-xs transition-colors select-none mobile-landscape:h-6 mobile-landscape:min-w-22 mobile-landscape:gap-1 mobile-landscape:px-2 mobile-landscape:text-[10px]';
 
 	let advanceTick = $state(0);
+	let instantTick = $state(0);
 	let currentPage = $state(1);
 
 	let lang = $derived(i18n.lang);
@@ -41,6 +42,12 @@
 	function openExternalLink(url: string): void {
 		playNext();
 		window.open(url, '_blank', 'noopener,noreferrer');
+	}
+
+	function inspectProject(pageNumber: number): void {
+		playNext();
+		instantTick += 1;
+		currentPage = pageNumber;
 	}
 </script>
 
@@ -86,76 +93,122 @@
 			{narratorLines}
 			{pageTitles}
 			{advanceTick}
+			{instantTick}
 			totalPages={6}
 			showModeToggle={true}
 			bind:currentPage
 		>
 			{#if currentPage === 6}
-				<!-- Page 6: Summary Grid (Title + Core Tech Stack + SkillBadge-Matched Action Links) -->
+				<!-- Page 6: Flush-Thumbnail Project Cards (Full Card Height, Zero Overflow) -->
 				<div
-					class="grid grid-cols-1 gap-3 sm:grid-cols-2 mobile-landscape:grid-cols-2 mobile-landscape:gap-2"
+					class="grid grid-cols-1 gap-2 sm:grid-cols-2 mobile-landscape:grid-cols-2 mobile-landscape:gap-1.5"
 				>
-					{#each PERSONAL_PROJECTS as project (project.id)}
+					{#each PERSONAL_PROJECTS as project, idx (project.id)}
 						{@const hasAnyLink = Boolean(project.liveUrl || project.youtubeUrl || project.repoUrl)}
 						<div
-							class="flex flex-col justify-between gap-2.5 rounded-xl border border-white/5 bg-[#1A2029]/90 p-3.5 mobile-landscape:gap-1.5 mobile-landscape:p-2.5"
+							class="group flex items-stretch overflow-hidden rounded-xl border border-white/8 bg-[#1A2029]/95 transition-colors hover:border-[#E5B567]/40 mobile-landscape:rounded-lg"
 						>
-							<div class="flex flex-col gap-2 mobile-landscape:gap-1.5">
-								<h3 class="text-base font-bold text-[#F5D08A] sm:text-lg mobile-landscape:text-xs">
-									{project.title[lang]}
-								</h3>
+							<!-- Left: Borderless Full-Height Thumbnail Flush with Card Background -->
+							<button
+								type="button"
+								onclick={() => inspectProject(idx + 1)}
+								class="relative w-30 shrink-0 cursor-pointer self-stretch overflow-hidden bg-[#12171F] sm:w-36 mobile-landscape:w-22"
+								aria-label="Inspect {project.title[lang]}"
+							>
+								{#if project.previewImage}
+									<img
+										src={project.previewImage}
+										alt="{project.title[lang]} preview"
+										class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+									/>
+								{:else}
+									<div
+										class="flex h-full w-full flex-col items-center justify-center gap-0.5 bg-linear-to-br from-[#232B38] to-[#12171F] px-2"
+									>
+										<span
+											class="font-sans text-base font-extrabold tracking-widest text-[#F5D08A]/90 mobile-landscape:text-xs"
+										>
+											0{idx + 1}
+										</span>
+										<span
+											class="text-[9px] font-semibold tracking-wider text-slate-400 uppercase mobile-landscape:hidden"
+										>
+											{project.techStack[0]?.name ?? 'Project'}
+										</span>
+									</div>
+								{/if}
+							</button>
 
-								<div class="flex flex-wrap items-center gap-1.5 mobile-landscape:gap-1">
-									{#each project.techStack as tech (tech.id)}
-										<SkillBadge name={tech.name} iconKey={tech.iconKey} />
-									{/each}
+							<!-- Right: Title, 1-Line Summary, Inline Tech Stack & Compact Action Buttons -->
+							<div
+								class="flex min-w-0 flex-1 flex-col justify-between gap-1.5 px-3 py-2.5 mobile-landscape:gap-1 mobile-landscape:px-2 mobile-landscape:py-1.5"
+							>
+								<div class="flex flex-col gap-0.5">
+									<button
+										type="button"
+										onclick={() => inspectProject(idx + 1)}
+										class="cursor-pointer truncate text-left text-sm font-bold text-[#F5D08A] transition-colors hover:underline sm:text-[15px] mobile-landscape:text-xs"
+									>
+										{project.title[lang]}
+									</button>
+
+									<p class="line-clamp-1 text-xs text-slate-300 mobile-landscape:text-[10px]">
+										{project.summary[lang]}
+									</p>
+
+									<p
+										class="truncate text-[11px] font-semibold tracking-wide text-[#E5B567]/85 mobile-landscape:text-[9px]"
+									>
+										{project.techStack.map((t) => t.name).join(' · ')}
+									</p>
 								</div>
-							</div>
 
-							<div class="flex flex-wrap items-center gap-2 pt-0.5 mobile-landscape:gap-1.5">
-								{#if project.liveUrl}
-									{@const url = project.liveUrl}
-									<button
-										type="button"
-										onclick={() => openExternalLink(url)}
-										class="{ACTION_BADGE_BASE} border-emerald-400/30 bg-emerald-600 text-white hover:bg-emerald-500"
-									>
-										<span>↗</span>
-										<span>{projectChrome.liveDemo}</span>
-									</button>
-								{/if}
+								<!-- Compact Action Links -->
+								<div class="flex flex-wrap items-center gap-1.5 mobile-landscape:gap-1">
+									{#if project.liveUrl}
+										{@const url = project.liveUrl}
+										<button
+											type="button"
+											onclick={() => openExternalLink(url)}
+											class="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-md border border-emerald-400/30 bg-emerald-600 px-2.5 text-[10px] font-bold tracking-wider text-white uppercase transition-colors hover:bg-emerald-500 mobile-landscape:h-5 mobile-landscape:px-1.5 mobile-landscape:text-[9px]"
+										>
+											<span>↗</span>
+											<span>{projectChrome.liveDemo}</span>
+										</button>
+									{/if}
 
-								{#if project.youtubeUrl}
-									{@const url = project.youtubeUrl}
-									<button
-										type="button"
-										onclick={() => openExternalLink(url)}
-										class="{ACTION_BADGE_BASE} border-red-400/30 bg-red-600 text-white hover:bg-red-500"
-									>
-										<span>▶</span>
-										<span>{projectChrome.videoDemo}</span>
-									</button>
-								{/if}
+									{#if project.youtubeUrl}
+										{@const url = project.youtubeUrl}
+										<button
+											type="button"
+											onclick={() => openExternalLink(url)}
+											class="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-md border border-red-400/30 bg-red-600 px-2.5 text-[10px] font-bold tracking-wider text-white uppercase transition-colors hover:bg-red-500 mobile-landscape:h-5 mobile-landscape:px-1.5 mobile-landscape:text-[9px]"
+										>
+											<span>▶</span>
+											<span>{projectChrome.videoDemo}</span>
+										</button>
+									{/if}
 
-								{#if project.repoUrl}
-									{@const url = project.repoUrl}
-									<button
-										type="button"
-										onclick={() => openExternalLink(url)}
-										class="{ACTION_BADGE_BASE} border-slate-500/40 bg-[#262D38] text-slate-100 hover:border-[#E5B567]/60 hover:bg-[#3B2415] hover:text-[#F5D08A]"
-									>
-										<span>&lt;/&gt;</span>
-										<span>{projectChrome.sourceCode}</span>
-									</button>
-								{/if}
+									{#if project.repoUrl}
+										{@const url = project.repoUrl}
+										<button
+											type="button"
+											onclick={() => openExternalLink(url)}
+											class="inline-flex h-6.5 cursor-pointer items-center gap-1 rounded-md border border-slate-500/40 bg-[#262D38] px-2.5 text-[10px] font-bold tracking-wider text-slate-100 uppercase transition-colors hover:border-[#E5B567]/60 hover:bg-[#3B2415] hover:text-[#F5D08A] mobile-landscape:h-5 mobile-landscape:px-1.5 mobile-landscape:text-[9px]"
+										>
+											<span>&lt;/&gt;</span>
+											<span>{projectChrome.sourceCode}</span>
+										</button>
+									{/if}
 
-								{#if !hasAnyLink}
-									<span
-										class="inline-flex h-9 min-w-32 items-center justify-center rounded-md border border-slate-600/30 bg-[#262D38]/80 px-3 text-xs font-semibold tracking-wider text-slate-400 uppercase mobile-landscape:h-6 mobile-landscape:min-w-22 mobile-landscape:px-2 mobile-landscape:text-[10px]"
-									>
-										{projectChrome.comingSoon}
-									</span>
-								{/if}
+									{#if !hasAnyLink}
+										<span
+											class="inline-flex h-6.5 items-center rounded-md bg-[#262D38]/80 px-2.5 text-[10px] font-semibold tracking-wider text-slate-400 uppercase mobile-landscape:h-5 mobile-landscape:px-1.5 mobile-landscape:text-[9px]"
+										>
+											{projectChrome.comingSoon}
+										</span>
+									{/if}
+								</div>
 							</div>
 						</div>
 					{/each}
@@ -166,7 +219,7 @@
 					class="grid grid-cols-1 gap-3 sm:grid-cols-[55fr_45fr] sm:items-start sm:gap-5 mobile-landscape:grid-cols-[55fr_45fr] mobile-landscape:gap-3"
 				>
 					<!-- Left Column (55%): Title, Summary, Tech Badges, What I Built & Action Buttons -->
-					<div class="flex flex-col gap-4 mobile-landscape:gap-1.5">
+					<div class="flex flex-col gap-2.5 mobile-landscape:gap-1.5">
 						<div class="flex flex-col gap-1 mobile-landscape:gap-0.5">
 							<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-sm">
 								{activeProject.title[lang]}
