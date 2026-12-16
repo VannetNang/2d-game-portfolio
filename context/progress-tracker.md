@@ -13,11 +13,12 @@ Update this file after every meaningful implementation change.
 - Completed — Unit 07: `/projects` World Showcase & Visual Summary (`/projects`)
 - Completed — Unit 08: `/experiences` World Career & Internship Timeline (`/experiences`)
 - Completed — Unit 09: `/contact` World Direct Social Links, PDF Resume & Cross-World Polish (`/contact`)
-- Completed — Branding & Custom Favicons (`feat/favicon-branding`)
+- Completed — Branding & Custom Favicons (`feat/favicon-branding` merged to `main`)
+- Completed — Dual Production Deployment (`vannetnang.cv` on Vercel + Cloudflare Workers Mirror) & Documentation
 
 ## Current Goal
 
-- Merge `feat/favicon-branding` into `main` for final production deployment.
+- Project complete and live in production at `https://vannetnang.cv` (with parallel mirror on Cloudflare Workers).
 
 ## Completed
 
@@ -81,10 +82,13 @@ Update this file after every meaningful implementation change.
   - Updated `src/routes/about/+page.svelte` Summary view to place the `Languages` flag row directly beneath `Deployment` with fixed `whitespace-nowrap` label columns (`w-48 sm:w-52`) so Japanese labels fit on one line without vertical scroll, and updated dark-themed `SkillBadge.svelte` colors (`React`, `Next.js`, `GitHub`, `Vercel`) for crisp contrast against the dark board; merged `feat/unit-09-contact-world` into `main` after verifying with `npm run check` and `npm run build`.
 - **Unit 09 Complete.**
 - **Branding & Custom Favicons (`feat/favicon-branding`):**
-  - Created `feat/favicon-branding` off `main`.
-  - Created `static/favicon.svg` featuring a gold-bordered rounded navy badge with a connected geometric `"VoKi"` ligature emblem (`V -> o -> K -> i`) and rendered it as the Topbar left brand mark in `src/lib/components/Topbar.svelte`.
-  - Created `static/favicon-web.svg` featuring a full-bleed bold `"VK"` geometric monogram for high legibility at `16×16` browser tab sizes and linked it in `src/app.html` (`<link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/favicon-web.svg" />`).
+  - Created `feat/favicon-branding` off `main`, implemented `static/favicon.svg` (`VoKi` ligature badge in `Topbar.svelte`) and `static/favicon-web.svg` (`VK` monogram linked in `src/app.html`), and merged `feat/favicon-branding` into `main`.
 - **Branding Complete.**
+- **Dual Production Deployment & Documentation (`vannetnang.cv` + Cloudflare Workers):**
+  - Installed `@sveltejs/adapter-vercel` alongside `@sveltejs/adapter-cloudflare` and configured `vite.config.ts` to switch automatically via `process.env.VERCEL ? vercelAdapter() : cloudflareAdapter()`, enabling zero-conflict parallel deployments from `main`.
+  - Connected `vannetnang.cv` directly to Vercel (`Production` environment) and configured apex `A` (`76.76.21.21`) and `CNAME` DNS records in Ola.cv (replacing registrar redirects while preserving the live Cloudflare Workers deployment at `https://2d-game-portfolio.nangvannet59.workers.dev`).
+  - Updated `README.md`, project overview/architecture documentation, and GitHub repository metadata (`https://vannetnang.cv` + live demo links).
+- **Deployment & Launch Complete.**
 
 ## In Progress
 
@@ -92,7 +96,7 @@ Update this file after every meaningful implementation change.
 
 ## Next Up
 
-- Merge `feat/favicon-branding` into `main` and deploy to production.
+- Optional post-launch SEO verification (`vannetnang.cv` property verification & indexing request in Google Search Console).
 
 ## Open Questions
 
@@ -100,6 +104,7 @@ Update this file after every meaningful implementation change.
 
 ## Architecture Decisions
 
+- **Environment-aware dual-adapter builds (`vite.config.ts`):** Uses `process.env.VERCEL ? vercelAdapter() : cloudflareAdapter()` so Vercel builds (`VERCEL=1`) serve `https://vannetnang.cv` natively without a `public/` static fallback error, while Cloudflare Workers builds (`VERCEL` unset) continue deploying the parallel `*.workers.dev` grading mirror from the exact same `main` branch.
 - **Split geometric VoKi brand marks (`favicon.svg` vs `favicon-web.svg`):** Uses a full-bleed bold `"VK"` monogram (`static/favicon-web.svg`) in `src/app.html` for crisp `16×16` browser tab legibility, paired with the gold-bordered connected `"VoKi"` ligature emblem (`static/favicon.svg`) at `44×44` (`32×32` on `mobile-landscape`) in `Topbar.svelte`.
 - **Cookie-only SSR state (`voki_lang`, `voki_sfx`, `voki_eye_toggle`):** Language, sound, and mobile/tablet Topbar visibility preferences persist exclusively via HTTP cookies parsed in `hooks.server.ts` / `+layout.server.ts` and hydrated via `initLang`, `initSound`, and `untrack(() => initialOpen)` with zero `localStorage` duplication, full SEO crawlability, and zero Frame-1 flicker.
 - **Pure CSS responsive & orientation gating (`mobile-landscape`, `tablet-landscape`, `portrait-gate`):** Defined `@custom-variant portrait-gate (@media (max-width: 1439px) and (orientation: portrait));` and capped `mobile-landscape` at `max-width: 960px` in `src/routes/layout.css` so portrait locks, tablet/mobile scaling, and iPad virtual keyboard focus render synchronously on Frame 1 with zero hydration flash or layout jumps.
@@ -116,4 +121,4 @@ Update this file after every meaningful implementation change.
 
 ## Session Notes
 
-- All 9 units (`Unit 01`–`Unit 09`), cross-world UI polish, and custom `VoKi` / `VK` branding assets (`feat/favicon-branding`) are complete; ready to merge into `main`.
+- All 9 units (`Unit 01`–`Unit 09`), custom `VoKi` / `VK` branding, dual Vercel + Cloudflare Workers adapter setup, `vannetnang.cv` DNS configuration, and repository documentation are complete and deployed to production.

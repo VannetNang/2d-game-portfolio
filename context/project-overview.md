@@ -6,7 +6,7 @@
 
 ## Project Architecture
 
-- `src/hooks.server.ts` & `src/routes/+layout.server.ts` — Owns server-side HTTP cookie parsing (`voki_lang`, `voki_sfx`, `voki_eye_toggle`) so language, audio, and mobile/tablet Topbar visibility hydrate synchronously on Frame 1 with zero flash and full SEO crawlability.
+- `vite.config.ts` & `src/hooks.server.ts` & `src/routes/+layout.server.ts` — Handles environment-aware adapter selection (`@sveltejs/adapter-vercel` when `process.env.VERCEL` is set, defaulting to `@sveltejs/adapter-cloudflare` for Cloudflare Workers) and server-side HTTP cookie parsing (`voki_lang`, `voki_sfx`, `voki_eye_toggle`) so language, audio, and mobile/tablet Topbar visibility hydrate synchronously on Frame 1 with zero flash and full SEO crawlability.
 - `src/lib/components` — Owns reusable UI and stage elements across the application, including:
   - **HUD & Gating:** `Topbar.svelte` (fixed-height `56px` mobile landscape / `72px` tablet & desktop with custom `VoKi` emblem, `Home` + 4 world links, `EN | 日本語`, `Sound`, and `Exit`), `TopbarEyeToggle.svelte`, and `OrientationGate.svelte`.
   - **2D Temple Stage:** `StartWorld.svelte` (`1600×900` logical coordinate stage with frame-0 CSS camera alignment and `translate3d` viewport tracking), `PlayerCharacter.svelte` (`36×54` layered SVG developer avatar), and `TouchControls.svelte` (3×3 directional D-pad + geometric Square `□` action button).
@@ -56,7 +56,7 @@
 
 ### In Scope
 
-- SvelteKit routing (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`) deployed on Cloudflare Workers (`@sveltejs/adapter-cloudflare`).
+- SvelteKit routing (`/`, `/worlds`, `/about`, `/projects`, `/experiences`, `/contact`) built from a single repository with dynamic adapter switching: `@sveltejs/adapter-vercel` for primary production hosting (`vannetnang.cv`) and `@sveltejs/adapter-cloudflare` for Cloudflare Workers (`*.workers.dev`).
 - Layered SVG / CSS percentage 2D stage with slope-aware platformer physics, ladder climbing, and portal navigation.
 - Bilingual `EN` / `日本語` portfolio content, cookie-only SSR preferences, and route-aware `.mp3` BGM & UI sound effects (`static/audios/`).
 
