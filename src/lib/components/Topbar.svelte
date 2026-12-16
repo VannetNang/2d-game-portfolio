@@ -13,7 +13,7 @@
 	} from '#lib/utils/soundEngine.svelte.ts';
 	import { writeTopbarOpenCookie } from '#lib/utils/topbarCookie.ts';
 
-	type NavRoute = '/about' | '/projects' | '/experiences' | '/contact';
+	type NavRoute = '/' | '/about' | '/projects' | '/experiences' | '/contact';
 
 	interface Props {
 		initialOpen?: boolean;
@@ -22,6 +22,7 @@
 	let { initialOpen = true }: Props = $props();
 
 	const navLinks: ReadonlyArray<{ href: NavRoute; key: TranslationKey }> = [
+		{ href: '/', key: 'home' },
 		{ href: '/about', key: 'about' },
 		{ href: '/projects', key: 'projects' },
 		{ href: '/experiences', key: 'experiences' },
@@ -111,7 +112,7 @@
 
 	<!-- Center: Fixed-Width Zero-Shift Desktop Navigation Links (>= 1440px, hidden on mobile-landscape) -->
 	<nav
-		class="hidden items-center gap-3 min-[1440px]:flex mobile-landscape:hidden"
+		class="hidden items-center gap-2 min-[1440px]:flex mobile-landscape:hidden"
 		aria-label="Primary navigation"
 	>
 		{#each navLinks as link (link.href)}
@@ -119,7 +120,7 @@
 			<a
 				href={resolve(link.href)}
 				onclick={() => playNext()}
-				class="flex h-10 w-36 items-center justify-center rounded-lg border px-4 text-base leading-none font-semibold whitespace-nowrap transition-colors {active
+				class="flex h-10 w-30 items-center justify-center rounded-lg border px-3 text-base leading-none font-semibold whitespace-nowrap transition-colors {active
 					? 'border-accent-primary bg-accent-primary/20 text-accent-gold'
 					: 'border-transparent text-primary hover:border-border-default/40 hover:bg-canvas/60 hover:text-accent-primary'}"
 				aria-current={active ? 'page' : undefined}
@@ -203,10 +204,10 @@
 		<TopbarEyeToggle open={true} variant="inline" ontoggle={handleToggleTopbar} />
 	</div>
 
-	<!-- Compact Navigation Popover (< 1440px or mobile-landscape) -->
+	<!-- Compact Navigation Popover (< 1440px or mobile-landscape: 3 columns x 2 rows) -->
 	{#if menuOpen}
 		<nav
-			class="absolute top-full right-4 left-4 z-50 mt-2 flex flex-col gap-1.5 rounded-xl border-2 border-border-default bg-surface p-2.5 shadow-lg min-[1440px]:hidden sm:right-6 sm:left-auto sm:w-64 mobile-landscape:right-3 mobile-landscape:left-3 mobile-landscape:mt-1.5 mobile-landscape:grid mobile-landscape:w-auto mobile-landscape:grid-cols-2 mobile-landscape:gap-1.5 mobile-landscape:p-2"
+			class="absolute top-full right-4 left-4 z-50 mt-2 flex flex-col gap-1.5 rounded-xl border-2 border-border-default bg-surface p-2.5 shadow-lg min-[1440px]:hidden sm:right-6 sm:left-auto sm:w-64 mobile-landscape:right-3 mobile-landscape:left-3 mobile-landscape:mt-1.5 mobile-landscape:grid mobile-landscape:w-auto mobile-landscape:grid-cols-3 mobile-landscape:gap-1.5 mobile-landscape:p-2"
 			aria-label="Mobile and tablet navigation"
 		>
 			{#each navLinks as link (link.href)}
@@ -214,7 +215,7 @@
 				<a
 					href={resolve(link.href)}
 					onclick={handleMobileNavClick}
-					class="w-full rounded-lg border px-4 py-2.5 text-center text-base leading-tight font-semibold whitespace-nowrap transition-colors mobile-landscape:px-2.5 mobile-landscape:py-2 mobile-landscape:text-xs {active
+					class="w-full rounded-lg border px-4 py-2.5 text-center text-base leading-tight font-semibold whitespace-nowrap transition-colors mobile-landscape:px-2 mobile-landscape:py-2 mobile-landscape:text-xs {active
 						? 'border-accent-primary bg-accent-primary/20 text-accent-gold'
 						: 'border-transparent text-primary hover:border-border-default/40 hover:bg-canvas/60 hover:text-accent-primary'}"
 					aria-current={active ? 'page' : undefined}

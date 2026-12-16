@@ -151,10 +151,10 @@
 					<div class="flex flex-col gap-3.5 mobile-landscape:gap-2">
 						{#each ABOUT_SKILL_CATEGORIES as category (category.id)}
 							<div
-								class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3 mobile-landscape:gap-1"
+								class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-0 mobile-landscape:gap-1"
 							>
 								<span
-									class="w-32 shrink-0 pt-0.5 text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:w-24 mobile-landscape:text-xs"
+									class="w-46 shrink-0 pt-0.5 text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:w-24 mobile-landscape:text-xs"
 								>
 									{category.label[lang]}:
 								</span>

@@ -5,6 +5,7 @@ const LANG_COOKIE_NAME = 'voki_lang';
 const dictionary = {
 	en: {
 		role: 'Software Developer',
+		home: 'Home',
 		about: 'About',
 		projects: 'Projects',
 		experiences: 'Experiences',
@@ -37,6 +38,7 @@ const dictionary = {
 	},
 	ja: {
 		role: 'ソフトウェア開発者',
+		home: 'ホーム',
 		about: '自己紹介',
 		projects: '制作実績',
 		experiences: '職務経歴',
