@@ -2,11 +2,14 @@
 
 ## Theme
 
-Growtopia-inspired 2D retro sandbox UI. Deep navy translucent panels (`#0D253F` / `#16385C`) layered over a bright daytime pixel-art world, paired with crisp cyan borders (`#4CC9F0`), gold accents (`#FFD166`), and tactile arcade-style action buttons.
+Growtopia-inspired 2D retro sandbox UI combining two complementary palettes:
+
+- **HUD & World Lobby:** Deep navy translucent panels (`#0D253F` / `#16385C`) layered over a bright daytime pixel-art world, paired with crisp cyan borders (`#4CC9F0`), gold accents (`#FFD166`), and tactile arcade-style action buttons.
+- **Interior World Dialogue Boards:** Two-tier Castle Timber & Stone RPG panels (`#3B2415` / `#7C5232` / `#8C5A32` timber frames and `#1A2029` slate stone boards) with warm parchment gold headings (`#F5D08A` / `#E5B567`) and diamond page indicators.
 
 ## Colors
 
-Define all color tokens using Tailwind CSS v4 `@theme` in `src/routes/layout.css`. Components must reference these tokens rather than hardcoded hex values.
+Define core HUD and world tokens using Tailwind CSS v4 `@theme` in `src/routes/layout.css`.
 
 | Role                                | CSS Variable               | Value     |
 | ----------------------------------- | -------------------------- | --------- |
@@ -28,6 +31,15 @@ Define all color tokens using Tailwind CSS v4 `@theme` in `src/routes/layout.css
 | English UI & Headers          | `Outfit`            | `--font-sans` |
 | Japanese UI & Body (`日本語`)  | `M PLUS Rounded 1c` | `--font-jp`   |
 
+## Responsive Custom Variants (`src/routes/layout.css`)
+
+Pure-CSS `@custom-variant` rules ensure zero Frame-1 hydration flashes across breakpoints:
+
+- **`portrait-gate`:** `@media (max-width: 1439px) and (orientation: portrait)` — Locks handheld/tablet portrait screens to `<OrientationGate />`.
+- **`mobile-landscape`:** `@media (max-width: 960px) and (orientation: landscape)` — Capped at `960px` so iPad virtual keyboards do not trigger phone-landscape layouts.
+- **`tablet-landscape`:** `@media (min-width: 961px) and (max-width: 1439px) and (orientation: landscape)`
+- **`touch-device`:** `@media (hover: none) and (pointer: coarse)` — Enables on-screen touch controls on phones and tablets.
+
 ## Border Radius
 
 | Context                                    | Class         |
@@ -38,17 +50,28 @@ Define all color tokens using Tailwind CSS v4 `@theme` in `src/routes/layout.css
 
 ## Component Library
 
-Custom Svelte 5 + Tailwind CSS v4 components. No external UI library—reusable components live in `src/lib/components/` and use Svelte 5 runes (`$state`, `$derived`, `$props`).
+Custom Svelte 5 + Tailwind CSS v4 components using Svelte 5 runes (`$state`, `$derived`, `$props`). Reusable components live in `src/lib/components/`:
+
+- `Topbar.svelte` & `TopbarEyeToggle.svelte`
+- `OrientationGate.svelte`
+- `StartWorld.svelte`, `PlayerCharacter.svelte`, `TouchControls.svelte`
+- `InfoWorldDialog.svelte`, `NpcPortrait.svelte`
+- `SkillBadge.svelte`, `SkillProgressCard.svelte`, `LanguageFlagBadge.svelte`
 
 ## Layout Patterns
 
-- **App Shell:** Persistent fixed-height Topbar (`h-14` / `56px` mobile landscape, `h-18` / `72px` tablet & desktop) above a `flex-1 min-h-0` full-bleed world viewport (`<main>`) inside a locked `h-dvh overflow-hidden` shell.
-- **Topbar:** Left static portrait + `Nang Vannet` / `Software Developer` identity block, center fixed-width 1-click route links (`About`, `Projects`, `Experiences`, `Contact` inline at `>= 1440px`, hamburger popover `< 1440px`), right `EN | 日本語` segmented toggle, Sound ON/OFF toggle, and `Exit` button.
-- **Mobile Orientation Gate (`shortSide < 768px`):** Full-screen rotate-to-landscape prompt when a handheld phone is held vertically (`innerHeight > innerWidth`).
-- **RPG Dialogue Modal:** Centered, fixed-height (`h-[300px] sm:h-[320px]`) container with top-left Growtopia-style portrait, top-right `Story | Summary` segmented toggle + slide counter, and bottom action bar (`← Back`, `Skip`, `Next →` / `Done ✓`).
-- **Touch Controls (`lg:hidden`):** Bottom-left 4-way D-pad (`▲`, `▼`, `◀`, `▶`) and bottom-right interact button (`👊`), safeguarded with `select-none`, `touch-none`, and `[-webkit-touch-callout:none]`.
-- **Route Transitions:** 300ms full-screen `WarpOverlay` flash/fade when entering doors or clicking `Exit`.
+- **App Shell (`src/routes/+layout.svelte`):** Persistent fixed-height Topbar (`h-14` / `56px` mobile landscape, `h-18` / `72px` tablet & desktop) above a `flex-1 min-h-0` full-bleed world viewport (`<main>`) inside a locked `h-dvh overflow-hidden` shell with `viewport-fit=cover` safe-area insets.
+- **Topbar (`Topbar.svelte`):**
+  - **Left:** Custom gold-bordered `VoKi` SVG emblem (`/favicon.svg`) + static `Nang Vannet` / `Software Developer` identity block.
+  - **Center:** Fixed-width 1-click route links (`Home`, `About`, `Projects`, `Experiences`, `Contact` inline at `w-30 gap-2` on `>= 1440px`; `grid-cols-3` popover below `1440px`).
+  - **Right (`min-[1440px]:w-114 justify-end`):** `EN | 日本語` segmented toggle, Sound `ON / OFF` toggle, `Exit` button (hidden on `/worlds`), and `TopbarEyeToggle` on mobile/tablet landscape.
+- **Mobile & Tablet Orientation Gate (`portrait-gate`):** Pure-CSS full-screen rotate-to-landscape prompt (`<OrientationGate />`) when a device `< 1440px` is held in portrait orientation.
+- **Two-Tier RPG Dialogue (`InfoWorldDialog.svelte`):**
+  - **Top Banner (`NPC Guide`):** Animated `NpcPortrait` synced with word-by-word typewriter narration and click/`Enter`/`Space` instant completion.
+  - **Bottom Detail Board (`data-no-advance`):** Scrollbar-hidden interactive content board with unified `Story | Summary` tab routing straight to the final summary page, `instantTick` jump support, diamond page pips, conditional `Restart ↺` hiding when `totalPages <= 1`, and sequential single-card toggling (`mobileShowBoard`) on `mobile-landscape` to prevent vertical clipping.
+- **Touch Controls (`touch-device`):** Bottom-left 3×3 directional D-pad (`▲`, `▼`, `◀`, `▶`) and bottom-right PlayStation-style geometric Square (`□`) action button, safeguarded with `select-none`, `touch-none`, and `[-webkit-touch-callout:none]`.
 
-## Icons
+## Icons & Branding
 
-Lightweight inline SVGs and retro game glyphs (`▲`, `▼`, `◀`, `▶`, `👊`, `🔊`, `✕`, `☰`) matching the pixel-art aesthetic. Standardize sizes to `h-4 w-4` for inline/header icons and `h-5 w-5` for primary action buttons.
+- **Favicons:** Split geometric brand marks—full-bleed bold `VK` SVG (`static/favicon-web.svg`) for crisp `16×16` browser tab legibility, and gold-bordered connected `VoKi` SVG (`static/favicon.svg`) for the Topbar identity badge.
+- **UI & Badge Icons:** Lightweight inline SVGs (`NpcPortrait`, `SkillBadge`, `SkillProgressCard`, `LanguageFlagBadge`, social links) and retro directional glyphs (`▲`, `▼`, `◀`, `▶`, `□`, `🔊`, `✕`, `☰`).
