@@ -7,9 +7,9 @@
 	let { name, iconKey }: Props = $props();
 
 	const BRAND_BG: Record<string, string> = {
-		react: 'bg-[#20232A] text-white border-[#61DAFB]/45',
-		reactnative: 'bg-[#1D2B36] text-white border-[#61DAFB]/45',
-		nextjs: 'bg-[#111827] text-white border-white/25',
+		react: 'bg-[#0284C7] text-white border-[#61DAFB]/45',
+		reactnative: 'bg-[#0369A1] text-white border-[#61DAFB]/45',
+		nextjs: 'bg-[#0369A1] text-white border-white/25',
 		typescript: 'bg-[#3178C6] text-white border-white/15',
 		sveltekit: 'bg-[#FF3E00] text-white border-white/15',
 		vue: 'bg-[#358E66] text-white border-white/15',
@@ -24,10 +24,10 @@
 		mongodb: 'bg-[#3B873E] text-white border-white/15',
 		supabase: 'bg-[#1D7A54] text-white border-white/15',
 		neon: 'bg-[#0F766E] text-white border-white/15',
-		github: 'bg-[#181717] text-white border-white/20',
+		github: 'bg-[#334155] text-white border-white/20',
 		ai: 'bg-[#6D28D9] text-white border-white/15',
 		cloudflare: 'bg-[#D96B16] text-white border-white/15',
-		vercel: 'bg-[#09090B] text-white border-white/25',
+		vercel: 'bg-[#2563EB] text-white border-white/25',
 		render: 'bg-[#46E3B7] text-[#091E1A] border-white/15',
 		keycloak: 'bg-[#0284C7] text-white border-white/15'
 	};
