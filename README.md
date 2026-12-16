@@ -2,6 +2,11 @@
 
 An interactive, 2D Growtopia-inspired developer portfolio built with **SvelteKit (Svelte 5)**, **TypeScript**, and **Tailwind CSS v4**. Explore the pixel-art temple hub, climb ladders, enter portals, and browse projects, experiences, and contact links through an RPG-style NPC dialogue system.
 
+## Live Demo
+
+- **Primary Portfolio (Vercel):** [https://vannetnang.cv](https://vannetnang.cv)
+- **Cloudflare Workers Mirror:** [https://2d-game-portfolio.nangvannet59.workers.dev](https://2d-game-portfolio.nangvannet59.workers.dev)
+
 ## Features
 
 - **2D Temple Hub (`/`):** Slope-aware platformer physics with keyboard (`A`/`D` or `←`/`→` move, `W`/`S` or `↑`/`↓` climb, `Space` jump, `Enter` enter portal) and clickable doorways.
@@ -17,7 +22,7 @@ An interactive, 2D Growtopia-inspired developer portfolio built with **SvelteKit
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4 (`@fontsource/outfit`, `@fontsource/m-plus-rounded-1c`)
 - **Graphics & Audio:** Layered SVG / CSS Percentage Stage + HTML5 Audio Engine
-- **Deployment:** Cloudflare Workers (`@sveltejs/adapter-cloudflare`)
+- **Deployment:** Vercel (`@sveltejs/adapter-vercel`) & Cloudflare Workers (`@sveltejs/adapter-cloudflare`)
 
 ## Getting Started
 
@@ -28,7 +33,8 @@ An interactive, 2D Growtopia-inspired developer portfolio built with **SvelteKit
 ### Installation
 
 ```bash
-git clone [https://github.com/VannetNang/2d-game-portfolio.git](https://github.com/VannetNang/2d-game-portfolio.git)
+git clone https://github.com/VannetNang/2d-game-portfolio.git
 cd 2d-game-portfolio
 npm install
+npm run dev
 ```
