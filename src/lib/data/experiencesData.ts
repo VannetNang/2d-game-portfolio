@@ -69,7 +69,7 @@ export const WORK_EXPERIENCES: ReadonlyArray<ExperienceItem> = [
 			ja: '2026年5月 - 2026年8月'
 		},
 		summary: {
-			en: 'Built OMR Smart Order & Delivery, a live GPS tracking web app for delivery drivers and customers, and upgraded the main POS system so cashiers can assign drivers and share tracking links.',
+			en: 'Built OMR Smart Order & Delivery, a live GPS tracking PWA for delivery drivers and customers, and upgraded the main POS system so cashiers can assign drivers and share tracking links.',
 			ja: 'ドライバーのリアルタイムGPS追跡ができる配送Webアプリ「OMR Smart Order & Delivery」を開発し、レジ担当者がドライバーの割り当てや追跡リンクの発行を行えるよう既存POSシステムを拡張しました。'
 		},
 		techStack: [
@@ -112,8 +112,8 @@ export const WORK_EXPERIENCES: ReadonlyArray<ExperienceItem> = [
 			ja: '2026年1月 - 2026年4月'
 		},
 		summary: {
-			en: 'Built OMR Web App, a Telegram Mini App where customers scan a QR code to order food directly, with automatic account creation upon Telegram login.',
-			ja: 'QRコードを読み取るだけでTelegramミニアプリから直接注文でき、Telegramログイン時に自動でアカウントが作成される「OMR Web App」を開発しました。'
+			en: 'As a Full-Stack Developer (Volunteer), built OMR Web App, a Telegram Mini App where customers scan a QR code to order food directly, with automatic account creation upon Telegram login.',
+			ja: 'フルスタック開発（ボランティア）として、QRコードを読み取るだけでTelegramミニアプリから直接注文でき、Telegramログイン時に自動でアカウントが作成される「OMR Web App」を開発しました。'
 		},
 		techStack: [
 			{ id: 'vue', name: 'Vue 3', iconKey: 'vue' },

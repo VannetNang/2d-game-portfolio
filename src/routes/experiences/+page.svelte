@@ -117,35 +117,43 @@
 								{/if}
 							</div>
 
-							<!-- Right Content: Role Title, Date Below & Responsibilities -->
+							<!-- Right Content: Company Name + Right-Aligned Date, Role Below & Responsibilities -->
 							<div
 								class="min-w-0 flex-1 {isLast ? 'pb-1' : 'pb-5 sm:pb-6 mobile-landscape:pb-3.5'}"
 							>
-								<button
-									type="button"
-									onclick={() => inspectExperience(idx + 1)}
-									class="block cursor-pointer text-left text-base font-extrabold tracking-wide text-[#F5D08A] transition-colors hover:underline sm:text-lg mobile-landscape:text-xs"
+								<div class="flex flex-wrap items-center justify-between gap-2">
+									<button
+										type="button"
+										onclick={() => inspectExperience(idx + 1)}
+										class="cursor-pointer text-left text-base font-extrabold tracking-wide text-[#F5D08A] transition-colors hover:underline sm:text-lg mobile-landscape:text-xs"
+									>
+										{exp.company[lang]}
+									</button>
+
+									<span
+										class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 sm:text-base mobile-landscape:text-xs"
+									>
+										<svg
+											viewBox="0 0 16 16"
+											class="h-4 w-4 shrink-0 text-sky-300 mobile-landscape:h-3 mobile-landscape:w-3"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.5"
+											aria-hidden="true"
+										>
+											<rect x="2" y="3" width="12" height="11" rx="2" />
+											<path d="M5 1.5v3M11 1.5v3M2 6.5h12" />
+										</svg>
+										<span>{exp.period[lang]}</span>
+									</span>
+								</div>
+
+								<!-- Role Subtitle Directly Below Company Name -->
+								<p
+									class="mt-0.5 text-sm font-bold text-slate-200 sm:text-base mobile-landscape:text-[11px]"
 								>
 									{exp.role[lang]}
-								</button>
-
-								<!-- Borderless Date Row Directly Below Title -->
-								<div
-									class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-sky-300 sm:text-base mobile-landscape:mt-0.5 mobile-landscape:text-xs"
-								>
-									<svg
-										viewBox="0 0 16 16"
-										class="h-4 w-4 shrink-0 text-sky-300 mobile-landscape:h-3 mobile-landscape:w-3"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="1.5"
-										aria-hidden="true"
-									>
-										<rect x="2" y="3" width="12" height="11" rx="2" />
-										<path d="M5 1.5v3M11 1.5v3M2 6.5h12" />
-									</svg>
-									<span>{exp.period[lang]}</span>
-								</div>
+								</p>
 
 								<p
 									class="mt-2 text-xs font-semibold text-slate-400 italic sm:text-sm mobile-landscape:mt-1 mobile-landscape:text-[10px]"
@@ -181,13 +189,12 @@
 								class="h-full w-full object-cover"
 							/>
 						</div>
-
 						<div class="min-w-0 flex-1">
 							<div class="flex flex-wrap items-center justify-between gap-2">
 								<h3
 									class="text-lg font-extrabold tracking-wide text-[#F5D08A] sm:text-xl mobile-landscape:text-sm"
 								>
-									{activeExperience.role[lang]}
+									{activeExperience.company[lang]}
 								</h3>
 
 								<span
@@ -207,6 +214,12 @@
 									<span>{activeExperience.period[lang]}</span>
 								</span>
 							</div>
+
+							<p
+								class="mt-0.5 text-sm font-bold text-slate-200 sm:text-base mobile-landscape:text-xs"
+							>
+								{activeExperience.role[lang]}
+							</p>
 						</div>
 					</div>
 

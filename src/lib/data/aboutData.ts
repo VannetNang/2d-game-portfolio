@@ -127,13 +127,13 @@ export const ABOUT_LANGUAGES: ReadonlyArray<LanguageSkill> = [
 		id: 'khmer',
 		flagKey: 'kh',
 		name: { en: 'Khmer', ja: 'クメール語' },
-		levelLabel: { en: 'Native', ja: 'Native' }
+		levelLabel: { en: 'Native', ja: '母国語' }
 	},
 	{
 		id: 'english',
 		flagKey: 'en',
 		name: { en: 'English', ja: '英語' },
-		levelLabel: { en: 'Fluent', ja: 'Fluent' }
+		levelLabel: { en: 'Advanced', ja: '上手' }
 	},
 	{
 		id: 'japanese',

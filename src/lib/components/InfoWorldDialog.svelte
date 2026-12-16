@@ -386,7 +386,7 @@
 					</div>
 				</div>
 
-				<!-- Column 3 (Right): Next on pages 1..N-1; Restart + Done on Final Page -->
+				<!-- Column 3 (Right): Next on pages 1..N-1; Restart (multi-page) + Done on Final Page -->
 				<div class="flex items-center justify-end gap-2 mobile-landscape:gap-1.5">
 					{#if !isFinalPage}
 						<button
@@ -397,13 +397,15 @@
 							{chrome.next} ▶
 						</button>
 					{:else}
-						<button
-							type="button"
-							onclick={handleRestart}
-							class="min-w-22 cursor-pointer rounded-lg bg-[#5C3820] px-3 py-1.5 text-center text-xs font-bold whitespace-nowrap text-white transition-colors hover:bg-[#7C5232] sm:min-w-24 sm:text-sm mobile-landscape:min-w-14 mobile-landscape:rounded-md mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[11px]"
-						>
-							{chrome.restart} ↺
-						</button>
+						{#if totalPages > 1}
+							<button
+								type="button"
+								onclick={handleRestart}
+								class="min-w-22 cursor-pointer rounded-lg bg-[#5C3820] px-3 py-1.5 text-center text-xs font-bold whitespace-nowrap text-white transition-colors hover:bg-[#7C5232] sm:min-w-24 sm:text-sm mobile-landscape:min-w-14 mobile-landscape:rounded-md mobile-landscape:px-2 mobile-landscape:py-0.5 mobile-landscape:text-[11px]"
+							>
+								{chrome.restart} ↺
+							</button>
+						{/if}
 						<button
 							type="button"
 							onclick={handleDone}

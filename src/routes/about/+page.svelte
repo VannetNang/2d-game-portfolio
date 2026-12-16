@@ -105,9 +105,9 @@
 		>
 			{#if currentPage === 4}
 				<!-- Summary View (Final Story Page & Summary Tab) -->
-				<div class="flex flex-col gap-4 mobile-landscape:gap-2">
+				<div class="flex flex-col gap-3 mobile-landscape:gap-1.5">
 					<!-- Row 1: Name on left + Software Developer on right + Education below -->
-					<div class="flex flex-col gap-2 pb-2 mobile-landscape:gap-1 mobile-landscape:pb-1">
+					<div class="flex flex-col gap-1.5 pb-1 mobile-landscape:gap-0.5 mobile-landscape:pb-0.5">
 						<div class="flex flex-wrap items-baseline justify-between gap-2">
 							<h3 class="text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:text-sm">
 								{ABOUT_PROFILE.name[lang]}
@@ -118,7 +118,7 @@
 						</div>
 
 						<!-- Education Summary Rows -->
-						<div class="flex flex-col gap-1 pt-0.5 mobile-landscape:gap-0.5">
+						<div class="flex flex-col gap-0.5">
 							{#each ABOUT_EDUCATION as edu (edu.id)}
 								<div class="flex flex-wrap items-baseline justify-between gap-2">
 									<span class="text-base font-medium text-slate-200 mobile-landscape:text-[11px]">
@@ -134,27 +134,14 @@
 						</div>
 					</div>
 
-					<!-- Row 2: Language Flag Badges in one row -->
-					<div
-						class="flex flex-wrap items-center gap-2.5 pb-2 mobile-landscape:gap-1.5 mobile-landscape:pb-1"
-					>
-						{#each ABOUT_LANGUAGES as language (language.id)}
-							<LanguageFlagBadge
-								flagKey={language.flagKey}
-								name={language.name[lang]}
-								level={language.levelLabel[lang]}
-							/>
-						{/each}
-					</div>
-
-					<!-- Categorized Brand Badges -->
-					<div class="flex flex-col gap-3.5 mobile-landscape:gap-2">
+					<!-- Categorized Brand Badges + Languages Row at Bottom -->
+					<div class="flex flex-col gap-2.5 mobile-landscape:gap-1.5">
 						{#each ABOUT_SKILL_CATEGORIES as category (category.id)}
 							<div
-								class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3 mobile-landscape:gap-1"
+								class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-0 mobile-landscape:gap-1"
 							>
 								<span
-									class="w-32 shrink-0 pt-0.5 text-lg font-bold text-[#F5D08A] sm:text-xl mobile-landscape:w-24 mobile-landscape:text-xs"
+									class="w-48 shrink-0 text-base font-bold whitespace-nowrap text-[#F5D08A] sm:w-46 sm:text-lg mobile-landscape:w-28 mobile-landscape:text-xs"
 								>
 									{category.label[lang]}:
 								</span>
@@ -165,6 +152,26 @@
 								</div>
 							</div>
 						{/each}
+
+						<!-- Languages Row (Aligned Under Deployment) -->
+						<div
+							class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-0 mobile-landscape:gap-1"
+						>
+							<span
+								class="w-48 shrink-0 text-base font-bold whitespace-nowrap text-[#F5D08A] sm:w-46 sm:text-lg mobile-landscape:w-28 mobile-landscape:text-xs"
+							>
+								{ABOUT_PROFILE.languagesHeading[lang]}:
+							</span>
+							<div class="flex flex-1 flex-wrap items-center gap-2 mobile-landscape:gap-1.5">
+								{#each ABOUT_LANGUAGES as language (language.id)}
+									<LanguageFlagBadge
+										flagKey={language.flagKey}
+										name={language.name[lang]}
+										level={language.levelLabel[lang]}
+									/>
+								{/each}
+							</div>
+						</div>
 					</div>
 				</div>
 			{:else if currentPage === 1}

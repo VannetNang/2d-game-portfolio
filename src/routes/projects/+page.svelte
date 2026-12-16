@@ -118,7 +118,7 @@
 								{#if project.previewImage}
 									<img
 										src={project.previewImage}
-										alt="{project.title[lang]} preview"
+										alt={project.title[lang]}
 										class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
 									/>
 								{:else}
@@ -297,25 +297,25 @@
 						</div>
 					</div>
 
-					<!-- Right Column (45%): Top-Locked First-Page Screenshot Preview Frame -->
-					<div>
+					<!-- Right Column (45%): Clean 16:9 Screenshot Preview Frame (Zero Extra Padding) -->
+					<div class="flex items-center">
 						{#if activeProject.previewImage}
 							{#if activeDemoUrl}
 								<button
 									type="button"
 									onclick={() => openExternalLink(activeDemoUrl)}
-									class="group relative aspect-16/11 w-full cursor-pointer overflow-hidden rounded-xl border-2 border-[#E5B567]/40 bg-[#1A2029] shadow-md transition-colors hover:border-[#F5D08A] mobile-landscape:rounded-lg"
+									class="group relative aspect-video w-full cursor-pointer overflow-hidden rounded-xl border-2 border-[#E5B567]/40 bg-[#1A2029] shadow-md transition-colors hover:border-[#F5D08A] mobile-landscape:rounded-lg"
 									aria-label="{activeProject.title[lang]} — {projectChrome.previewLabel}"
 								>
 									<img
 										src={activeProject.previewImage}
 										alt="{activeProject.title[lang]} first page"
-										class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-103"
+										class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
 									/>
 								</button>
 							{:else}
 								<div
-									class="relative aspect-16/11 w-full overflow-hidden rounded-xl border-2 border-[#E5B567]/30 bg-[#1A2029] shadow-md mobile-landscape:rounded-lg"
+									class="relative aspect-video w-full overflow-hidden rounded-xl border-2 border-[#E5B567]/30 bg-[#1A2029] shadow-md mobile-landscape:rounded-lg"
 								>
 									<img
 										src={activeProject.previewImage}
@@ -326,7 +326,7 @@
 							{/if}
 						{:else}
 							<div
-								class="flex aspect-16/11 w-full flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#E5B567]/30 bg-[#1A2029]/75 p-4 text-center mobile-landscape:rounded-lg mobile-landscape:p-2"
+								class="flex aspect-video w-full flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[#E5B567]/30 bg-[#1A2029]/75 p-4 text-center mobile-landscape:rounded-lg mobile-landscape:p-2"
 							>
 								<span
 									class="text-xs font-bold tracking-wider text-[#F5D08A]/80 uppercase mobile-landscape:text-[10px]"
