@@ -12,11 +12,11 @@ Update this file after every meaningful implementation change.
 - Completed — Unit 06: `/about` World RPG NPC Guide & Detail Board (`/about`)
 - Completed — Unit 07: `/projects` World Showcase & Visual Summary (`/projects`)
 - Completed — Unit 08: `/experiences` World Career & Internship Timeline (`/experiences`)
-- Next Up — Unit 09: `/contact` World Direct Social Links & PDF Resume Download (`/contact`)
+- Completed — Unit 09: `/contact` World Direct Social Links, PDF Resume & Cross-World Polish (`/contact`)
 
 ## Current Goal
 
-- Begin **Unit 09 (`/contact`)**: Checkout `feat/unit-09-contact-world`, finalize `context/specs/09-contact-world.md`, create `src/lib/data/contactData.ts`, and implement `src/routes/contact/+page.svelte` reusing `InfoWorldDialog.svelte` with direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
+- Merge `feat/unit-09-contact-world` into `main` and prepare a dedicated `feat/favicon-branding` branch for custom site favicon and logo assets.
 
 ## Completed
 
@@ -61,7 +61,7 @@ Update this file after every meaningful implementation change.
 - **Unit 06 Complete.**
 - **Unit 07 — Increment 7A:** Finalized `context/specs/07-projects-world.md`, created `src/lib/data/projectsData.ts` with bilingual (`en` & N4 `ja`) data for all 5 personal projects (_Online Shopping System_, _POS System_, _Course Management System (CMS)_, _Khmer Festival Digital Archive_, _3D Developer Portfolio_), `<SkillBadge />` core tech stacks, `previewImage` fields, and uniform external link actions, and mounted `/images/projects-bg.jpg` with idle `PlayerCharacter` at `(228, 824)` on `src/routes/projects/+page.svelte`.
 - **Unit 07 — Increment 7B:** Implemented the 6-page `/projects` dialog inside `InfoWorldDialog.svelte`:
-  - Pages 1–5 use a **55% / 45% split** with left-aligned title, summary, `<SkillBadge />` tech stack, _What I Built_ bullets, and `SkillBadge`-matched action buttons (`Live Demo` / `Video Demo` + `Source Code`) paired with a top-locked `aspect-16/11` right-hand preview frame.
+  - Pages 1–5 use a **55% / 45% split** with left-aligned title, summary, `<SkillBadge />` tech stack, _What I Built_ bullets, and `SkillBadge`-matched action buttons (`Live Demo` / `Video Demo` + `Source Code`) paired with a top-locked right-hand preview frame.
   - Page 6 (`Projects Summary`) renders full-height borderless flush thumbnails (`01`–`05` / preview image), 1-line summaries, inline tech stacks (`React · Express.js · MongoDB`), and compact action links—fitted cleanly across 3 rows with zero scrolling on laptop/desktop while preserving natural scroll on `tablet-landscape` and `mobile-landscape`.
   - Updated `src/lib/components/InfoWorldDialog.svelte` with `instantTick` support (skipping typewriter replay when clicking a project card from Summary) and hidden OS scrollbars (`[scrollbar-width:none] [&::-webkit-scrollbar]:hidden`); verified with `npm run check` and `npm run build`.
 - **Unit 07 Complete.**
@@ -71,35 +71,6 @@ Update this file after every meaningful implementation change.
   - Built Pages 1–2 role detail boards with borderless circular company logos (`/images/one-more-limited-logo.jpg`, `/images/one-more-restaurant-logo.jpg`), borderless sky-blue calendar dates, `<SkillBadge />` tech stacks, and responsibility bullets.
   - Built Page 3 (`Summary` tab) as a connected vertical career timeline featuring enlarged circular company logo nodes (`+4px`), vertical connector lines, non-uppercase role titles, stacked calendar dates directly below each title, responsibility bullet lists, and `instantTick` jump navigation; verified with `npm run check` and `npm run build`.
 - **Unit 08 Complete.**
-
-## In Progress
-
-- None.
-
-## Next Up
-
-- **Unit 09 — Increment 9A (Spec, Data & Stage Setup):** Checkout `feat/unit-09-contact-world`, finalize `context/specs/09-contact-world.md`, create `src/lib/data/contactData.ts` (bilingual `en` & N4 `ja` narrator lines, direct social links for Telegram, GitHub, Email, and LinkedIn, plus PDF resume download metadata), and mount `/images/contact-bg.*` with idle `PlayerCharacter` at `(228, 824)` on `src/routes/contact/+page.svelte`.
-- **Unit 09 — Increment 9B (Contact Board UI & Final Verification):** Render the `/contact` dialog inside `InfoWorldDialog.svelte` with interactive social action cards/buttons, copy-email feedback, and PDF resume download trigger (`static/resume/`), and run full cross-viewport and `npm run check` / `npm run build` verification.
-
-## Open Questions
-
-- None.
-
-## Architecture Decisions
-
-- **Cookie-only SSR state (`voki_lang`, `voki_sfx`, `voki_eye_toggle`):** Language, sound, and mobile/tablet Topbar visibility preferences persist exclusively via HTTP cookies parsed in `hooks.server.ts` / `+layout.server.ts` and hydrated via `initLang`, `initSound`, and `untrack(() => initialOpen)` with zero `localStorage` duplication, full SEO crawlability, and zero Frame-1 flicker.
-- **Pure CSS responsive & orientation gating (`mobile-landscape`, `tablet-landscape`, `portrait-gate`):** Defined `@custom-variant portrait-gate (@media (max-width: 1439px) and (orientation: portrait));` and capped `mobile-landscape` at `max-width: 960px` in `src/routes/layout.css` so portrait locks, tablet/mobile scaling, and iPad virtual keyboard focus render synchronously on Frame 1 with zero hydration flash or layout jumps.
-- **Edge-to-edge iOS safe-area handling (`viewport-fit=cover`):** Enabled `viewport-fit=cover` in `src/app.html` paired with `env(safe-area-inset-left/right)` padding in `Topbar.svelte` and `TopbarEyeToggle.svelte`, and enforced `text-base` (`16px`) on text inputs to prevent iOS Safari focus pinch-zoom.
-- **Fixed-width right Topbar container (`min-[1440px]:w-114 justify-end`):** Keeps center navigation tabs pinned in the exact same position across all routes while allowing `EN | 日本語` and `Sound` controls to slide flush right when `Exit` is hidden in `/worlds`.
-- **Normalized `1600 × 900` world coordinate grid & frame-0 camera alignment:** `StartWorld.svelte` preloads `/images/world-bg.jpeg` in `<svelte:head>`, aligns initial frame-0 viewport offsets via CSS (`items-end` + `translate-x-[-10%]` / `translate-x-[-17.53%]`) before handing off to `translate3d` camera tracking, and maps `PLATFORMS` (with optional `yEnd` slopes), `LADDERS`, and `PORTALS` (`route` or intra-map `targetSpawn`) via percentage CSS.
-- **Static scenic interior worlds (`/about`, `/projects`, `/experiences`, `/contact`):** Content worlds reuse the `16:9` bottom-anchored stage (`items-end`, `100%` desktop, `80%` tablet landscape, `65%` mobile landscape) with an idle `PlayerCharacter` centered on the bottom-left entrance door—no platformer physics, walking, or touch joystick—and render `InfoWorldDialog.svelte` (top **NPC Guide** speech banner with `NpcPortrait` + word-by-word typing, bottom **Detail Board** protected by `data-no-advance`, unified `Story | Summary` tab jumping straight to the final page, `instantTick` immediate jump support, diamond page indicators, hidden OS scrollbars, and sequential single-card toggling on `mobile-landscape` to prevent vertical clipping).
-- **Personal projects vs. experiences separation:** `/projects` showcases personal builds exclusively with uniform 2-button links (`Live Demo` / `Video Demo` + `Source Code`) and handles demo credentials inside the deployed apps; internal internship and work systems live in `/experiences` using a connected vertical career timeline.
-- **Skills in `/about`:** Kept skills (`Frontend`, `Backend`, `Database`, `Deployment`) inside `/about` using shared `SkillProgressCard.svelte` badges (`[Icon] + [Title]` on top, `[Progress Bar with % inside]` below) rather than adding a 6th door or extra Topbar link.
-- **`/contact` scope:** Dedicated to direct social buttons (Telegram, GitHub, Email, LinkedIn) and a PDF resume download button.
-- **Data format:** Using TypeScript (`aboutData.ts`, `projectsData.ts`, `experiencesData.ts`, `contactData.ts`) instead of JSON for compile-time type safety on bilingual content (`en` and N4 `ja`).
-- **Audio architecture:** Using `.mp3` assets in `static/audios/` (`button-click.mp3` shared across UI interactions, `exit-sound.mp3` for leaving a world, `main-world-bgm-chill.mp3` for in-world routes with a 500ms entry delay from `/worlds`, and `world-lobby-chill.mp3` for `/worlds`).
-- **Theme token naming:** `--color-canvas` (`bg-canvas`) is used for the `#0D253F` background so Tailwind's `text-base` font-size utility can be used without CSS property collisions.
-
-## Session Notes
-
-- Unit 08 (`/experiences`) completed; ready to begin Unit 09 (`/contact`) on `feat/unit-09-contact-world`.
+- **Unit 09 — Implementation & Cross-World Polish (`/contact` & Final UI Refinements):**
+  - Created `feat/unit-09-contact-world`, finalized `context/specs/09-contact-world.md`, created `src/lib/data/contactData.ts`, and implemented `src/routes/contact/+page.svelte` mounted on `/images/contact-bg.jpeg` with `totalPages = 1`, bilingual availability status (borderless/no pill background), 4 borderless direct social icons (`Telegram`, `GitHub`, `Email`, `LinkedIn`), and a full-width PDF resume download button (`static/resume/developer-resume.pdf`).
+  - Updated `src/
