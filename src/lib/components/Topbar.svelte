@@ -87,14 +87,10 @@
 	<!-- Left: Static Identity Block (Non-Clickable, No Sound) -->
 	<div class="flex shrink-0 items-center select-none">
 		<div
-			class="flex aspect-square h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 border-accent-gold/70 bg-canvas mobile-landscape:h-8 mobile-landscape:w-8"
+			class="flex aspect-square h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg mobile-landscape:h-8 mobile-landscape:w-8"
 			aria-hidden="true"
 		>
-			<span
-				class="font-sans text-sm font-bold tracking-wider text-accent-gold mobile-landscape:text-xs"
-			>
-				NV
-			</span>
+			<img src="/favicon.svg" alt="" class="h-full w-full object-contain" />
 		</div>
 		<div class="w-44 pl-3.5 sm:w-48 mobile-landscape:w-30 mobile-landscape:pl-2">
 			<p
