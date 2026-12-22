@@ -209,7 +209,7 @@
 <svelte:window onkeydown={handleKeyDown} onkeyup={handleKeyUp} onblur={resetInputs} />
 
 <svelte:head>
-	<link rel="preload" as="image" href="/images/world-bg.jpeg" fetchpriority="high" />
+	<link rel="preload" as="image" href="/images/world-bg.webp" fetchpriority="high" />
 </svelte:head>
 
 <div
@@ -233,7 +233,7 @@
 			: ''}"
 	>
 		<img
-			src="/images/world-bg.jpeg"
+			src="/images/world-bg.webp"
 			alt="START Temple World"
 			width={WORLD_WIDTH}
 			height={WORLD_HEIGHT}

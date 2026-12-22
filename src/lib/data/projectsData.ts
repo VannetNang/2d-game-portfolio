@@ -112,7 +112,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'RESTful APIを設計・実装'
 			]
 		},
-		previewImage: '/thumbnails/online-shopping.png',
+		previewImage: '/thumbnails/online-shopping.webp',
 		liveUrl: 'https://online-shopping-eta-nine.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/online-shopping.git'
 	},
@@ -146,7 +146,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'売上集計・在庫自動更新・レシート履歴機能を構築'
 			]
 		},
-		previewImage: '/thumbnails/pos-system.png',
+		previewImage: '/thumbnails/pos-system.webp',
 		liveUrl: 'https://khmer-festival-beta.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/pos-system.git'
 	},
@@ -181,7 +181,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'R2とCloudinaryで動画・ファイルストレージを連携'
 			]
 		},
-		previewImage: '/thumbnails/course-management.png',
+		previewImage: '/thumbnails/course-management.webp',
 		youtubeUrl: 'https://youtu.be/6AT3ktaC1zk?si=_CgBXt1z21jYOkpM',
 		repoUrl: 'https://github.com/VannetNang/course-management-system.git'
 	},
@@ -212,7 +212,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'祭りのストーリー・日程・写真ギャラリーを分かりやすく整理'
 			]
 		},
-		previewImage: '/thumbnails/khmer-festival.png',
+		previewImage: '/thumbnails/khmer-festival.webp',
 		liveUrl: 'https://khmer-festival-beta.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/khmer-festival.git'
 	},
@@ -242,7 +242,7 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'ブラウザで快適に動作するよう3Dモデルとライティングを最適化'
 			]
 		},
-		previewImage: '/thumbnails/3d-portfolio.png',
+		previewImage: '/thumbnails/3d-portfolio.webp',
 		liveUrl: 'https://khmer-festival-beta.vercel.app/',
 		repoUrl: 'https://github.com/VannetNang/3d-portfolio.git'
 	}
