@@ -208,10 +208,6 @@
 
 <svelte:window onkeydown={handleKeyDown} onkeyup={handleKeyUp} onblur={resetInputs} />
 
-<svelte:head>
-	<link rel="preload" as="image" href="/images/world-bg.webp" fetchpriority="high" />
-</svelte:head>
-
 <div
 	bind:clientWidth={viewportWidth}
 	bind:clientHeight={viewportHeight}
@@ -238,6 +234,7 @@
 			width={WORLD_WIDTH}
 			height={WORLD_HEIGHT}
 			decoding="sync"
+			loading="eager"
 			fetchpriority="high"
 			draggable="false"
 			class="h-full w-full object-fill"

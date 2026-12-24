@@ -1,6 +1,6 @@
 <script lang="ts">
 	import './layout.css';
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
 	import OrientationGate from '#lib/components/OrientationGate.svelte';
@@ -15,8 +15,39 @@
 		initSound(data.soundEnabled);
 	});
 
+	const TIER_2_IMAGES: ReadonlyArray<string> = [
+		'/images/about-bg.webp',
+		'/images/contact-bg.webp',
+		'/images/experiences-bg.webp',
+		'/images/projects-bg.webp',
+		'/images/one-more-limited-logo.webp',
+		'/images/one-more-restaurant-logo.webp',
+		'/thumbnails/3d-portfolio.webp',
+		'/thumbnails/course-management.webp',
+		'/thumbnails/khmer-festival.webp',
+		'/thumbnails/online-shopping.webp',
+		'/thumbnails/pos-system.webp'
+	];
+
 	$effect(() => {
 		syncBgm(page.url.pathname);
+	});
+
+	onMount(() => {
+		const preloadRemaining = () => {
+			for (const src of TIER_2_IMAGES) {
+				const img = new Image();
+				img.src = src;
+			}
+		};
+
+		if (typeof window.requestIdleCallback === 'function') {
+			const idleId = window.requestIdleCallback(preloadRemaining);
+			return () => window.cancelIdleCallback(idleId);
+		}
+
+		const timerId = window.setTimeout(preloadRemaining, 300);
+		return () => window.clearTimeout(timerId);
 	});
 </script>
 
