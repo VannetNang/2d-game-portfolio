@@ -53,7 +53,7 @@
 
 <svelte:head>
 	<title>Projects | Nang Vannet</title>
-	<link rel="preload" as="image" href="/images/projects-bg.jpg" fetchpriority="high" />
+	<link rel="preload" as="image" href="/images/projects-bg.webp" fetchpriority="high" />
 </svelte:head>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -67,7 +67,7 @@
 		class="pointer-events-none relative aspect-video w-[125%] shrink-0 translate-x-[-4%] min-[1440px]:aspect-auto min-[1440px]:h-full min-[1440px]:w-full min-[1440px]:translate-x-0 mobile-landscape:w-[154%] mobile-landscape:translate-x-[-6%]"
 	>
 		<img
-			src="/images/projects-bg.jpg"
+			src="/images/projects-bg.webp"
 			alt="Medieval RPG Workshop Room"
 			decoding="sync"
 			fetchpriority="high"
@@ -119,6 +119,8 @@
 									<img
 										src={project.previewImage}
 										alt={project.title[lang]}
+										loading="lazy"
+										decoding="async"
 										class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
 									/>
 								{:else}
@@ -310,6 +312,8 @@
 									<img
 										src={activeProject.previewImage}
 										alt="{activeProject.title[lang]} first page"
+										loading="lazy"
+										decoding="async"
 										class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
 									/>
 								</button>
@@ -320,6 +324,8 @@
 									<img
 										src={activeProject.previewImage}
 										alt="{activeProject.title[lang]} first page"
+										loading="lazy"
+										decoding="async"
 										class="h-full w-full object-cover object-top"
 									/>
 								</div>

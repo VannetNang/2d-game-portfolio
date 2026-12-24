@@ -43,7 +43,7 @@
 
 <svelte:head>
 	<title>Experiences | Nang Vannet</title>
-	<link rel="preload" as="image" href="/images/experiences-bg.jpeg" fetchpriority="high" />
+	<link rel="preload" as="image" href="/images/experiences-bg.webp" fetchpriority="high" />
 </svelte:head>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -57,7 +57,7 @@
 		class="pointer-events-none relative aspect-video w-[125%] shrink-0 translate-x-[-4%] min-[1440px]:aspect-auto min-[1440px]:h-full min-[1440px]:w-full min-[1440px]:translate-x-0 mobile-landscape:w-[154%] mobile-landscape:translate-x-[-6%]"
 	>
 		<img
-			src="/images/experiences-bg.jpeg"
+			src="/images/experiences-bg.webp"
 			alt="Medieval RPG Guild Hall"
 			decoding="sync"
 			fetchpriority="high"
@@ -105,6 +105,8 @@
 									<img
 										src={exp.logo}
 										alt="{exp.company[lang]} logo"
+										loading="lazy"
+										decoding="async"
 										class="h-full w-full object-cover"
 									/>
 								</button>
@@ -186,6 +188,8 @@
 							<img
 								src={activeExperience.logo}
 								alt="{activeExperience.company[lang]} logo"
+								loading="lazy"
+								decoding="async"
 								class="h-full w-full object-cover"
 							/>
 						</div>

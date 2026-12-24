@@ -55,7 +55,7 @@ export const EXPERIENCES_PAGE_TITLES = {
 export const WORK_EXPERIENCES: ReadonlyArray<ExperienceItem> = [
 	{
 		id: 'one-more-limited',
-		logo: '/images/one-more-limited-logo.jpg',
+		logo: '/images/one-more-limited-logo.webp',
 		role: {
 			en: 'Developer, Application Development (Intern)',
 			ja: 'フルスタック開発 (インターン)'
@@ -98,7 +98,7 @@ export const WORK_EXPERIENCES: ReadonlyArray<ExperienceItem> = [
 	},
 	{
 		id: 'one-more-restaurant',
-		logo: '/images/one-more-restaurant-logo.jpg',
+		logo: '/images/one-more-restaurant-logo.webp',
 		role: {
 			en: 'Full-Stack Developer (Volunteer)',
 			ja: 'フルスタック開発 (ボランティア)'

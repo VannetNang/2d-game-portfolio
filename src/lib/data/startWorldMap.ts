@@ -77,7 +77,7 @@ export const LADDERS: ReadonlyArray<LadderBox> = [
 ];
 
 export const PORTALS: ReadonlyArray<PortalBox> = [
-	// Ground Floor World Doors (Signs already drawn in world-bg.jpeg, so label is omitted)
+	// Ground Floor World Doors (Signs already drawn in world-bg.webp, so label is omitted)
 	{ id: 'portal-about', route: '/about', x: 332, y: 740, width: 82, height: 100 },
 	{ id: 'portal-projects', route: '/projects', x: 542, y: 740, width: 82, height: 100 },
 	{ id: 'portal-exit', route: '/worlds', x: 754, y: 734, width: 92, height: 106 },
