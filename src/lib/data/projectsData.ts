@@ -119,8 +119,8 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 	{
 		id: 'pos-system',
 		title: {
-			en: 'POS System',
-			ja: 'POSシステム'
+			en: 'POS Mini Mart',
+			ja: 'POSミニマート'
 		},
 		summary: {
 			en: 'A single-domain retail checkout and inventory system built for fast counter operations.',
@@ -146,9 +146,9 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 				'売上集計・在庫自動更新・レシート履歴機能を構築'
 			]
 		},
-		previewImage: '/thumbnails/pos-system.webp',
-		liveUrl: 'https://khmer-festival-beta.vercel.app/',
-		repoUrl: 'https://github.com/VannetNang/pos-system.git'
+		previewImage: '/thumbnails/pos-mini-mart.webp',
+		liveUrl: 'https://pos-system-one-umber.vercel.app/',
+		repoUrl: 'https://github.com/VannetNang/pos-mini-mart-system.git'
 	},
 	{
 		id: 'course-management',
