@@ -26,7 +26,7 @@
 		'/thumbnails/course-management.webp',
 		'/thumbnails/khmer-festival.webp',
 		'/thumbnails/online-shopping.webp',
-		'/thumbnails/pos-system.webp'
+		'/thumbnails/pos-mini-mart.webp'
 	];
 
 	$effect(() => {
