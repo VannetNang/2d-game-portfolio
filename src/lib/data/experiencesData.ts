@@ -74,8 +74,8 @@ export const WORK_EXPERIENCES: ReadonlyArray<ExperienceItem> = [
 		},
 		techStack: [
 			{ id: 'typescript', name: 'TypeScript', iconKey: 'typescript' },
-			{ id: 'vue', name: 'Vue 3', iconKey: 'vue' },
-			{ id: 'laravel', name: 'Laravel', iconKey: 'laravel' },
+			{ id: 'react', name: 'React', iconKey: 'react' },
+			{ id: 'fastapi', name: 'fastapi', iconKey: 'fastapi' },
 			{ id: 'websocket', name: 'WebSocket', iconKey: 'websocket' },
 			{ id: 'restapi', name: 'REST API', iconKey: 'restapi' }
 		],
