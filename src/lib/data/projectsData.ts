@@ -46,38 +46,38 @@ export const PROJECTS_CHROME = {
 
 export const PROJECTS_NARRATOR_LINES = {
 	en: [
-		'Welcome to the Workshop! First up: an Online Shopping System with separate customer and admin domains.',
-		'Next on the workbench: a single-domain POS System built for fast retail checkout and inventory tracking.',
+		'Welcome to the Workshop! First up: the 3D Developer Portfolio—an interactive WebGL room built for spatial exploration.',
+		'Next on the workbench: a single-domain POS Mini Mart built for fast retail checkout and inventory tracking.',
+		'Here is an Online Shopping System with separate customer and admin domains.',
 		'Behold the Course Management System—engineered with Express, TypeScript, PostgreSQL, Redis, and Bakong KHQR.',
-		'Step into culture with the Khmer Festival Digital Archive, built for browsing Cambodian festivals and stories.',
-		'Finally, enter the 3D Developer Portfolio—an interactive WebGL room built for spatial exploration.',
+		'Finally, step into culture with the Khmer Festival Digital Archive, built for browsing Cambodian festivals and stories.',
 		'Here is the complete Project Registry—all five personal builds with tech stacks, demos, and source links.'
 	],
 	ja: [
-		'工房へ ようこそ！最初は 顧客用と 管理者用の ドメインを 分離した オンラインショップシステムです。',
-		'次は 単一ドメインで 管理者と スタッフの ログインを 備えた POSシステムです。',
-		'こちらは コース管理システムです。Express、TypeScript、PostgreSQL、Redis、Bakong KHQRを 統合しています。',
-		'カンボジアの 伝統的な 祭りを 検索・閲覧できる クメール祭りデジタルアーカイブです。',
-		'最後は 3D開発者ポートフォリオです。カメラ操作で 探索できる 立体ルームを 構築しました。',
+		'工房へ ようこそ！最初は 3D開発者ポートフォリオです。カメラ操作で 探索できる 立体ルームを 構築しました。',
+		'次は 単一ドメインで 管理者と スタッフの ログインを 備えた POSミニマートです。',
+		'こちらは 顧客用と 管理者用の ドメインを 分離した オンラインショップシステムです。',
+		'続いて コース管理システムです。Express、TypeScript、PostgreSQL、Redis、Bakong KHQRを 統合しています。',
+		'最後は カンボジアの 伝統的な 祭りを 検索・閲覧できる クメール祭りデジタルアーカイブです。',
 		'全5作品の プロジェクト一覧です。技術スタック、デモ、ソースコードを確認できます。'
 	]
 } as const;
 
 export const PROJECTS_PAGE_TITLES = {
 	en: [
+		'3D DEVELOPER PORTFOLIO',
+		'POS MINI MART',
 		'ONLINE SHOPPING SYSTEM',
-		'POS SYSTEM',
 		'COURSE MANAGEMENT SYSTEM',
 		'KHMER FESTIVAL ARCHIVE',
-		'3D DEVELOPER PORTFOLIO',
 		'PROJECTS SUMMARY'
 	],
 	ja: [
+		'3D開発者ポートフォリオ',
+		'POSミニマート',
 		'オンラインショップシステム',
-		'POSシステム',
 		'コース管理システム',
 		'クメール祭りアーカイブ',
-		'3D開発者ポートフォリオ',
 		'プロジェクトまとめ'
 	]
 } as const;
@@ -183,8 +183,8 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 	{
 		id: 'course-management',
 		title: {
-			en: 'Course Management System (CMS)',
-			ja: 'コース管理システム（CMS）'
+			en: 'Course Management System',
+			ja: 'コース管理システム'
 		},
 		summary: {
 			en: 'A platform for managing online courses, video lessons, and student enrollments.',
@@ -227,7 +227,6 @@ export const PERSONAL_PROJECTS: ReadonlyArray<ProjectItem> = [
 		},
 		techStack: [
 			{ id: 'nextjs', name: 'Next.js', iconKey: 'nextjs' },
-			{ id: 'typescript', name: 'TypeScript', iconKey: 'typescript' },
 			{ id: 'supabase', name: 'Supabase', iconKey: 'supabase' }
 		],
 		highlights: {
